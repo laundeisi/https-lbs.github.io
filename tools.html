@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sensor Compatibility & ADC Tools | Sensor Selection Guide</title>
-  <meta name="description" content="Use our interactive engineering tools to check logic level compatibility and evaluate ADC resolution before selecting a sensor.">
+  <title>Sensor Compatibility & Power Tools | Sensor Selection Guide</title>
+  <meta name="description" content="Use our interactive engineering tools to calculate sensor battery life and evaluate ADC resolution for your hardware projects.">
   <link rel="canonical" href="https://laundeisi.github.io/https-ibs.github.io/tools.html">
 
   <!-- Yandex.Metrika counter -->
@@ -44,8 +44,8 @@
     .tool-card h2 { margin: 0 0 10px; font-size: 1.3rem; color: var(--accent); }
     .tool-desc { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 25px; }
     
-    .input-row { display: flex; gap: 15px; margin-bottom: 15px; }
-    .input-group { flex: 1; }
+    .input-row { display: flex; gap: 15px; margin-bottom: 15px; flex-wrap: wrap; }
+    .input-group { flex: 1; min-width: 120px; }
     .input-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; color: var(--ink-soft); }
     .input-group input, .input-group select { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 6px; font-size: 1rem; outline: none; background: var(--bg); color: var(--ink); font-family: inherit; }
     .input-group input:focus, .input-group select:focus { border-color: var(--accent); }
@@ -53,9 +53,7 @@
     .result-box { background: var(--bg); border: 1px solid var(--line); padding: 20px; border-radius: 8px; margin-top: 25px; }
     .result-box h4 { margin: 0 0 10px; font-size: 1rem; }
     .result-box p { margin: 5px 0; font-size: 0.95rem; }
-    .status-pass { color: var(--success); font-weight: bold; }
-    .status-fail { color: var(--danger); font-weight: bold; }
-    .status-warn { color: #ed6c02; font-weight: bold; }
+    .highlight-val { font-size: 1.5rem; font-weight: bold; color: var(--accent); }
 
     .site-footer { background: var(--bg-alt); border-top: 1px solid var(--line); padding: 40px 0; font-size: 0.88rem; color: var(--ink-soft); text-align: center; }
   </style>
@@ -79,8 +77,8 @@
   <main>
     <div class="hero">
       <div class="wrap">
-        <h1>Pre-Selection Compatibility Checkers</h1>
-        <p class="lede">Avoid design mistakes. Use our interactive tools to check logic level compatibility and evaluate ADC resolution before you buy components.</p>
+        <h1>Sensor Engineering Calculators</h1>
+        <p class="lede">Don't just read datasheets—calculate. Use our interactive tools to estimate battery life and evaluate ADC resolution for your exact use case.</p>
       </div>
     </div>
 
@@ -88,48 +86,62 @@
       <div class="wrap">
         <div class="tools-grid">
           
-          <!-- 工具一 -->
+          <!-- 全新工具一：电池续航计算器 -->
           <div class="tool-card">
-            <h2>Interface & Logic Checker</h2>
-            <p class="tool-desc">Checking if a 5V sensor can be safely connected to a 3.3V microcontroller (e.g., ESP32).</p>
+            <h2>Battery Life Estimator</h2>
+            <p class="tool-desc">IoT sensor selection is all about power. Calculate how many days your sensor node will run on a battery based on its active and sleep currents.</p>
+            
             <div class="input-row">
               <div class="input-group">
-                <label>MCU Voltage</label>
-                <select id="mcu-volt"><option value="3.3">3.3V</option><option value="5">5V</option></select>
-              </div>
-              <div class="input-group">
-                <label>Sensor Voltage</label>
-                <select id="sensor-volt"><option value="3.3">3.3V</option><option value="5">5V</option></select>
+                <label>Battery Capacity (mAh)</label>
+                <input type="number" id="batt-cap" value="2000" step="100">
               </div>
             </div>
             <div class="input-row">
               <div class="input-group">
-                <label>MCU Interface</label>
-                <select id="mcu-interface"><option value="I2C">I2C</option><option value="SPI">SPI</option><option value="Analog">Analog</option><option value="UART">UART</option></select>
+                <label>Active Current (mA)</label>
+                <input type="number" id="curr-active" value="20" step="0.1">
               </div>
               <div class="input-group">
-                <label>Sensor Interface</label>
-                <select id="sensor-interface"><option value="I2C">I2C</option><option value="SPI">SPI</option><option value="Analog">Analog</option><option value="UART">UART</option></select>
+                <label>Sleep Current (µA)</label>
+                <input type="number" id="curr-sleep" value="10" step="1">
               </div>
             </div>
-            <div class="result-box" id="interface-result"></div>
+            <div class="input-row">
+              <div class="input-group">
+                <label>Active Time per Hour (Seconds)</label>
+                <input type="number" id="active-time" value="30" step="1">
+              </div>
+            </div>
+            
+            <div class="result-box" id="batt-result">
+              <!-- 结果由 JS 动态生成 -->
+            </div>
           </div>
 
-          <!-- 工具二 -->
+          <!-- 工具二：ADC 分辨率评估器 (保留) -->
           <div class="tool-card">
             <h2>ADC Resolution Evaluator</h2>
-            <p class="tool-desc">Calculate the minimum voltage change (LSB) your MCU can detect.</p>
+            <p class="tool-desc">Calculate the minimum voltage change (LSB) your MCU can detect to ensure it's sensitive enough for your analog sensor.</p>
+            
             <div class="input-row">
               <div class="input-group">
                 <label>ADC Reference Voltage (V)</label>
                 <input type="number" id="adc-vref" value="3.3" step="0.1">
               </div>
               <div class="input-group">
-                <label>ADC Resolution</label>
-                <select id="adc-bits"><option value="10">10-bit (Arduino Uno)</option><option value="12" selected>12-bit (ESP32)</option><option value="16">16-bit (External ADC)</option></select>
+                <label>ADC Resolution (Bits)</label>
+                <select id="adc-bits">
+                  <option value="10">10-bit (Arduino Uno)</option>
+                  <option value="12" selected>12-bit (ESP32)</option>
+                  <option value="16">16-bit (External ADC)</option>
+                </select>
               </div>
             </div>
-            <div class="result-box" id="adc-result"></div>
+            
+            <div class="result-box" id="adc-result">
+              <!-- 结果由 JS 动态生成 -->
+            </div>
           </div>
 
         </div>
@@ -155,32 +167,61 @@
           document.getElementById('local-counter').innerText = views;
         } catch (e) {}
 
-        // 工具 1 逻辑
-        const mcuVolt = document.getElementById('mcu-volt'), sensorVolt = document.getElementById('sensor-volt');
-        const mcuInt = document.getElementById('mcu-interface'), sensorInt = document.getElementById('sensor-interface');
-        const intResult = document.getElementById('interface-result');
+        // 🔋 工具 1 逻辑：电池续航计算
+        const battCap = document.getElementById('batt-cap');
+        const currActive = document.getElementById('curr-active');
+        const currSleep = document.getElementById('curr-sleep');
+        const activeTime = document.getElementById('active-time');
+        const battResult = document.getElementById('batt-result');
 
-        function checkCompatibility() {
-          const mv = parseFloat(mcuVolt.value), sv = parseFloat(sensorVolt.value);
-          const mi = mcuInt.value, si = sensorInt.value;
-          let html = `<h4>Compatibility Report:</h4>`;
-          
-          if (mi !== si) html += `<p class="status-fail">❌ Interface Mismatch: MCU supports ${mi}, sensor needs ${si}.</p>`;
-          else html += `<p class="status-pass">✅ Interface Match: Both use ${mi}.</p>`;
+        function calculateBatteryLife() {
+          const cap = parseFloat(battCap.value); // mAh
+          const activeMa = parseFloat(currActive.value); // mA
+          const sleepUa = parseFloat(currSleep.value); // µA
+          const activeSec = parseFloat(activeTime.value); // seconds per hour
 
-          if (mv === sv) html += `<p class="status-pass">✅ Voltage Match: Both are ${mv}V. Safe to connect directly.</p>`;
-          else if (mv < sv) html += `<p class="status-fail">⚠️ Warning: Sensor is ${sv}V, MCU is ${mv}V. May burn MCU pin. Use a logic converter!</p>`;
-          else html += `<p class="status-warn">ℹ️ Note: MCU is ${mv}V, sensor is ${sv}V. Sensor might not be recognized reliably.</p>`;
-          
-          intResult.innerHTML = html;
+          if (cap > 0 && activeSec >= 0 && activeSec <= 3600) {
+            // 转换为毫安时 (mA)
+            const sleepMa = sleepUa / 1000;
+            
+            // 比例计算
+            const activeFraction = activeSec / 3600;
+            const sleepFraction = 1 - activeFraction;
+            
+            // 平均电流 = 活跃电流 * 活跃时间比 + 休眠电流 * 休眠时间比
+            const avgCurrent = (activeMa * activeFraction) + (sleepMa * sleepFraction);
+            
+            // 预计天数 = 电池容量 / 平均电流 / 24小时
+            const days = cap / avgCurrent / 24;
+            
+            let displayTime = "";
+            if (days > 365) {
+              displayTime = `${(days / 365).toFixed(1)} years`;
+            } else {
+              displayTime = `${days.toFixed(1)} days`;
+            }
+
+            battResult.innerHTML = `
+              <h4>Estimated Battery Life:</h4>
+              <p class="highlight-val">${displayTime}</p>
+              <p style="font-size: 0.85rem; color: var(--ink-soft); margin-top: 10px;">Average Current: ${avgCurrent.toFixed(3)} mA</p>
+            `;
+          } else {
+            battResult.innerHTML = `<p style="color: var(--danger);">Please enter valid positive numbers.</p>`;
+          }
         }
-        [mcuVolt, sensorVolt, mcuInt, sensorInt].forEach(el => el.addEventListener('change', checkCompatibility));
-        checkCompatibility();
 
-        // 工具 2 逻辑
-        const adcVref = document.getElementById('adc-vref'), adcBits = document.getElementById('adc-bits'), adcResult = document.getElementById('adc-result');
+        [battCap, currActive, currSleep, activeTime].forEach(el => el.addEventListener('input', calculateBatteryLife));
+        calculateBatteryLife();
+
+        // 📊 工具 2 逻辑：ADC 计算
+        const adcVref = document.getElementById('adc-vref');
+        const adcBits = document.getElementById('adc-bits');
+        const adcResult = document.getElementById('adc-result');
+        
         function calculateADC() {
-          const vref = parseFloat(adcVref.value), bits = parseInt(adcBits.value);
+          const vref = parseFloat(adcVref.value);
+          const bits = parseInt(adcBits.value);
           if (vref > 0) {
             const lsbMv = ((vref / (Math.pow(2, bits) - 1)) * 1000).toFixed(3);
             adcResult.innerHTML = `
