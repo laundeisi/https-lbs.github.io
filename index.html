@@ -17,79 +17,77 @@
   }
   </script>
 
-  
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114400970', 'ym');
+  <!-- Yandex.Metrika counter (ID: 114400970) -->
+  <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){
+          m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+          m[i].l=1*new Date();
+          for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+          k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+      })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114400970', 'ym');
 
-    ym(114400970, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/114400970" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
+      ym(114400970, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/114400970" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
 
   <style>
-    :root { --ink: #16202b; --ink-soft: #4a5a6a; --line: #dde4ea; --bg: #ffffff; --bg-alt: #f5f8fa; --accent: #0d6b6b; --accent-soft: #e6f2f2; --radius: 10px; --maxw: 1040px; }
+    :root {
+      --ink: #16202b; --ink-soft: #4a5a6a; --line: #dde4ea; --bg: #ffffff; --bg-alt: #f5f8fa;
+      --accent: #0d6b6b; --accent-soft: #e6f2f2; --radius: 10px; --maxw: 1040px;
+    }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.65; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+
     .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
     .site-header { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(255,255,255,0.94); backdrop-filter: blur(8px); z-index: 10; }
     .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; flex-wrap: wrap; }
-    .brand { font-weight: 700; font-size: 1.02rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 10px; }
-    .brand-mark { width: 26px; height: 26px; border-radius: 6px; background: var(--accent); display: grid; place-items: center; flex: none; }
-    .brand-mark svg { display: block; }
+    .brand { font-weight: 700; font-size: 1.02rem; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+    .brand-mark { width: 26px; height: 26px; border-radius: 6px; background: var(--accent); display: grid; place-items: center; }
     .site-nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
     .site-nav a { color: var(--ink-soft); text-decoration: none; font-size: 0.92rem; font-weight: 500; padding: 4px 0; border-bottom: 2px solid transparent; }
-    .site-nav a:hover, .site-nav a:focus-visible { color: var(--accent); border-bottom-color: var(--accent); }
+    .site-nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
     .hero { background: var(--bg-alt); border-bottom: 1px solid var(--line); padding: 72px 0 64px; }
-    .eyebrow { display: inline-block; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 5px 11px; border-radius: 999px; margin-bottom: 22px; }
-    h1 { font-size: clamp(1.95rem, 4.4vw, 2.85rem); line-height: 1.18; letter-spacing: -0.022em; margin: 0 0 20px; max-width: 22ch; }
+    .eyebrow { display: inline-block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 5px 11px; border-radius: 999px; margin-bottom: 22px; }
+    h1 { font-size: clamp(1.95rem, 4.4vw, 2.85rem); line-height: 1.18; margin: 0 0 20px; max-width: 22ch; }
     .lede { font-size: 1.1rem; color: var(--ink-soft); max-width: 62ch; margin: 0 0 30px; }
-    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
-    .btn { display: inline-block; padding: 12px 22px; border-radius: var(--radius); font-weight: 600; font-size: 0.94rem; text-decoration: none; transition: background 0.15s ease, color 0.15s ease; }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: #0a5555; }
-    .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
-    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-    section { padding: 64px 0; }
-    section + section { border-top: 1px solid var(--line); }
-    h2 { font-size: clamp(1.4rem, 2.6vw, 1.72rem); letter-spacing: -0.017em; line-height: 1.25; margin: 0 0 14px; }
+
+    section { padding: 64px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: clamp(1.4rem, 2.6vw, 1.72rem); margin: 0 0 14px; }
     .section-intro { color: var(--ink-soft); max-width: 62ch; margin: 0 0 38px; }
+
+    /* 🚀 工具区域通用样式 */
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    .tool-card { background: var(--bg-alt); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+    .tool-card h3 { margin: 0 0 8px; font-size: 1.2rem; color: var(--accent); }
+    .tool-desc { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 20px; }
+    .input-group { margin-bottom: 15px; }
+    .input-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+    .input-group input { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 6px; font-size: 1rem; outline: none; }
+    .input-group input:focus { border-color: var(--accent); }
+    .result-box { background: var(--bg); border: 1px dashed var(--accent); padding: 15px; border-radius: 6px; margin-top: 15px; font-weight: 600; text-align: center; color: var(--ink); font-size: 1.05rem; }
+
+    /* 卡片与表格 */
     .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(266px, 1fr)); gap: 22px; }
-    .card { border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px 24px; background: var(--bg); display: flex; flex-direction: column; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
-    .card:hover { border-color: #b9cdd6; box-shadow: 0 6px 20px rgba(22,32,43,0.06); }
-    .card-icon { width: 42px; height: 42px; border-radius: 9px; background: var(--accent-soft); display: grid; place-items: center; margin-bottom: 18px; flex: none; }
-    .card h3 { font-size: 1.06rem; margin: 0 0 10px; letter-spacing: -0.012em; }
-    .card p { color: var(--ink-soft); font-size: 0.94rem; margin: 0 0 18px; flex: 1; }
-    .card-link { font-size: 0.9rem; font-weight: 600; color: var(--accent); text-decoration: none; }
-    .card-link:hover { text-decoration: underline; }
+    .card { border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px; background: var(--bg); display: flex; flex-direction: column; }
+    .card h3 { font-size: 1.06rem; margin: 0 0 10px; }
+    .card p { color: var(--ink-soft); font-size: 0.94rem; margin: 0; flex: 1; }
+
     .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
     table { width: 100%; border-collapse: collapse; font-size: 0.93rem; min-width: 620px; }
-    caption { text-align: left; padding: 16px 20px; font-size: 0.84rem; color: var(--ink-soft); background: var(--bg-alt); border-bottom: 1px solid var(--line); font-weight: 500; }
-    thead th { text-align: left; background: var(--bg-alt); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); padding: 13px 20px; border-bottom: 1px solid var(--line); font-weight: 700; }
-    tbody th { text-align: left; font-weight: 600; padding: 14px 20px; border-bottom: 1px solid var(--line); color: var(--ink); width: 30%; }
-    tbody td { padding: 14px 20px; border-bottom: 1px solid var(--line); color: var(--ink-soft); }
-    tbody tr:last-child th, tbody tr:last-child td { border-bottom: none; }
+    th, td { padding: 14px 20px; border-bottom: 1px solid var(--line); text-align: left; color: var(--ink-soft); }
+    thead th { background: var(--bg-alt); font-weight: 700; color: var(--ink); }
+
     .faq-item { border-bottom: 1px solid var(--line); padding: 22px 0; }
-    .faq-item:first-of-type { border-top: 1px solid var(--line); }
-    .faq-item h3 { font-size: 1.02rem; margin: 0 0 8px; letter-spacing: -0.01em; }
-    .faq-item p { margin: 0; color: var(--ink-soft); font-size: 0.96rem; max-width: 78ch; }
+    .faq-item h3 { font-size: 1.02rem; margin: 0 0 8px; }
+    .faq-item p { margin: 0; color: var(--ink-soft); }
+
     .site-footer { background: var(--bg-alt); border-top: 1px solid var(--line); padding: 40px 0; font-size: 0.88rem; color: var(--ink-soft); text-align: center; }
     .site-footer p { margin: 0 0 10px; }
-    .site-footer a { color: var(--accent); text-decoration: none; }
-    .site-footer a:hover { text-decoration: underline; }
-    @media (max-width: 600px) {
-      body { font-size: 16px; }
-      .hero { padding: 52px 0 46px; }
-      section { padding: 48px 0; }
-      .site-header .wrap { min-height: 60px; padding-top: 12px; padding-bottom: 12px; }
-      .site-nav ul { gap: 18px; }
-    }
   </style>
 </head>
 <body>
@@ -97,17 +95,15 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round">
-            <path d="M4 18 L10 9 L15 14 L20 5"/>
-          </svg>
+        <span class="brand-mark">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 18 L10 9 L15 14 L20 5"/></svg>
         </span>
         Sensor Selection Guide
       </a>
-      <nav class="site-nav" aria-label="Main navigation">
+      <nav class="site-nav">
         <ul>
-          <li><a href="#categories">Categories</a></li>
-          <li><a href="#criteria">Selection Criteria</a></li>
+          <li><a href="#tools">Engineering Tools</a></li>
+          <li><a href="#criteria">Criteria</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </nav>
@@ -117,77 +113,68 @@
   <main id="top">
     <div class="hero">
       <div class="wrap">
-        <span class="eyebrow">Selection Knowledge Base</span>
+        <span class="eyebrow">Selection Knowledge Base &amp; Tools</span>
         <h1>How to Choose the Right Sensor for Your Project</h1>
         <p class="lede">
-          Sensor selection is a trade-off exercise. Whether you are deciding how to choose a sensor for Arduino projects, or comparing DS18B20 vs PT100 accuracy, this site compares technologies by the specifications that actually change a design decision. We also break down options like ultrasonic vs infrared distance sensor modules.
+          Sensor selection is a trade-off exercise. Whether you are deciding how to choose a sensor for Arduino projects, or comparing DS18B20 vs PT100 accuracy, this site compares technologies by the specifications that actually change a design decision.
         </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#categories">Browse Categories</a>
-          <a class="btn btn-ghost" href="#criteria">See Selection Criteria</a>
-        </div>
       </div>
     </div>
 
-    <section id="categories">
+    <!-- 🚀 两大硬核功能性工具 -->
+    <section id="tools">
       <div class="wrap">
-        <h2>Browse by sensor category</h2>
-        <p class="section-intro">
-          Each category page compares the technologies that dominate that measurement type,
-          using the same criteria: accuracy, range, interface, response time and cost.
-        </p>
+        <h2>Essential Engineering Tools</h2>
+        <p class="section-intro">Use our interactive calculators to quickly size resistors or convert units for your sensor design.</p>
+        
+        <div class="tools-grid">
+          
+          <!-- 功能一：分压电阻计算器 -->
+          <div class="tool-card">
+            <h3>Voltage Divider Calculator</h3>
+            <p class="tool-desc">Find the required resistor value when using analog sensors (like thermistors or photoresistors) with a microcontroller ADC.</p>
+            
+            <div class="input-group">
+              <label>Input Voltage (V_in)</label>
+              <input type="number" id="vin" value="5" step="0.1">
+            </div>
+            <div class="input-group">
+              <label>Sensor Max Resistance (R1 in Ohms)</label>
+              <input type="number" id="r1" value="10000" step="100">
+            </div>
+            <div class="input-group">
+              <label>Target Output Voltage (V_out)</label>
+              <input type="number" id="vout" value="2.5" step="0.1">
+            </div>
+            
+            <div class="result-box" id="divider-result">
+              Required Resistor (R2): 10,000 Ω
+            </div>
+          </div>
 
-        <div class="cards">
-          <article class="card">
-            <span class="card-icon" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0d6b6b" stroke-width="2" stroke-linecap="round">
-                <path d="M12 21a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v12a3 3 0 0 0 3 3z"/>
-                <path d="M12 9v9"/>
-              </svg>
-            </span>
-            <h3>Temperature Sensors</h3>
-            <p>
-              Thermocouples, RTDs, thermistors and digital sensors compared by range,
-              accuracy and response time.
-            </p>
-            <a class="card-link" href="#criteria">Compare criteria &rarr;</a>
-          </article>
+          <!-- 功能二：单位换算器 -->
+          <div class="tool-card">
+            <h3>Sensor Unit Converter</h3>
+            <p class="tool-desc">Instantly convert temperature and distance values. Type a number in any box to see the conversions.</p>
+            
+            <div class="input-group">
+              <label>Temperature (°C)</label>
+              <input type="number" id="temp-c" placeholder="Celsius">
+            </div>
+            <div class="input-group">
+              <label>Temperature (°F)</label>
+              <input type="number" id="temp-f" placeholder="Fahrenheit">
+            </div>
+            <div class="input-group" style="margin-top: 25px;">
+              <label>Distance (mm)</label>
+              <input type="number" id="dist-mm" placeholder="Millimeters">
+            </div>
+            <div class="input-group">
+              <label>Distance (inches)</label>
+              <input type="number" id="dist-in" placeholder="Inches">
+            </div>
+          </div>
 
-          <article class="card">
-            <span class="card-icon" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0d6b6b" stroke-width="2" stroke-linecap="round">
-                <path d="M3 12h3"/>
-                <path d="M18 12h3"/>
-                <path d="M7.5 8.5a5 5 0 0 1 0 7"/>
-                <path d="M16.5 8.5a5 5 0 0 0 0 7"/>
-                <circle cx="12" cy="12" r="1.6"/>
-              </svg>
-            </span>
-            <h3>Distance &amp; Ranging Sensors</h3>
-            <p>
-              Ultrasonic, infrared and laser modules compared by range, beam angle,
-              update rate and cost.
-            </p>
-            <a class="card-link" href="#criteria">Compare criteria &rarr;</a>
-          </article>
-
-          <article class="card">
-            <span class="card-icon" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0d6b6b" stroke-width="2" stroke-linecap="round">
-                <circle cx="12" cy="12" r="8"/>
-                <path d="M12 4v4"/>
-                <path d="M12 16v4"/>
-                <path d="M4 12h4"/>
-                <path d="M16 12h4"/>
-              </svg>
-            </span>
-            <h3>Inertial Measurement Units</h3>
-            <p>
-              IMUs compared by gyroscope drift, noise density, interface options and
-              fusion support.
-            </p>
-            <a class="card-link" href="#criteria">Compare criteria &rarr;</a>
-          </article>
         </div>
       </div>
     </section>
@@ -195,54 +182,15 @@
     <section id="criteria">
       <div class="wrap">
         <h2>Selection criteria that change a decision</h2>
-        <p class="section-intro">
-          Most selection mistakes come from comparing headline numbers instead of asking
-          which specification actually constrains the design. The table below shows how the
-          same criterion means different things across sensor types.
-        </p>
-
         <div class="table-scroll">
           <table>
-            <caption>How key specifications differ across sensor categories</caption>
             <thead>
-              <tr>
-                <th scope="col">Criterion</th>
-                <th scope="col">Temperature</th>
-                <th scope="col">Distance</th>
-                <th scope="col">IMU</th>
-              </tr>
+              <tr><th>Criterion</th><th>Temperature</th><th>Distance</th><th>IMU</th></tr>
             </thead>
             <tbody>
-              <tr>
-                <th scope="row">Accuracy</th>
-                <td>Deviation from true temperature, often specified per class</td>
-                <td>Absolute error in millimetres or percent of reading</td>
-                <td>Bias stability and drift over time and temperature</td>
-              </tr>
-              <tr>
-                <th scope="row">Range</th>
-                <td>Minimum and maximum measurable temperature</td>
-                <td>Minimum and maximum measurable distance</td>
-                <td>Full-scale acceleration and angular rate</td>
-              </tr>
-              <tr>
-                <th scope="row">Interface</th>
-                <td>Analog voltage, resistance, OneWire, I2C</td>
-                <td>Digital trigger/echo, I2C, UART, analog</td>
-                <td>I2C or SPI, with or without FIFO</td>
-              </tr>
-              <tr>
-                <th scope="row">Response time</th>
-                <td>Thermal mass and package-dependent settling</td>
-                <td>Update rate limited by time-of-flight or sampling</td>
-                <td>Output data rate and filter bandwidth</td>
-              </tr>
-              <tr>
-                <th scope="row">Cost driver</th>
-                <td>Precision class and calibration effort</td>
-                <td>Range and beam quality</td>
-                <td>Number of axes and fusion capability</td>
-              </tr>
+              <tr><td>Accuracy</td><td>Deviation from true temperature</td><td>Absolute error in millimetres</td><td>Bias stability and drift</td></tr>
+              <tr><td>Range</td><td>Min and max measurable temp</td><td>Min and max measurable distance</td><td>Full-scale acceleration</td></tr>
+              <tr><td>Interface</td><td>Analog, OneWire, I2C</td><td>Trigger/echo, I2C, UART</td><td>I2C or SPI</td></tr>
             </tbody>
           </table>
         </div>
@@ -252,34 +200,9 @@
     <section id="faq">
       <div class="wrap">
         <h2>Frequently asked questions</h2>
-
         <div class="faq-item">
           <h3>Is a more expensive sensor always more accurate?</h3>
-          <p>
-            No. Price often reflects packaging, calibration effort or interface complexity
-            rather than measurement accuracy alone. A lower-cost digital sensor with an
-            integrated ADC can outperform an analog sensor whose signal conditioning is
-            poorly designed.
-          </p>
-        </div>
-
-        <div class="faq-item">
-          <h3>What is the difference between accuracy and resolution?</h3>
-          <p>
-            Resolution is the smallest change a sensor can report; accuracy is how close
-            that report is to the true value. A sensor can have high resolution and poor
-            accuracy, which is why both specifications need to be checked against the
-            requirement.
-          </p>
-        </div>
-
-        <div class="faq-item">
-          <h3>Should I choose a sensor by interface first?</h3>
-          <p>
-            Interface is a reasonable first filter when the microcontroller is fixed,
-            because it determines whether the part can be used at all. Within the remaining
-            options, accuracy, range and response time should drive the decision.
-          </p>
+          <p>No. Price often reflects packaging or interface complexity rather than measurement accuracy alone.</p>
         </div>
       </div>
     </section>
@@ -288,27 +211,75 @@
   <footer class="site-footer">
     <div class="wrap" style="margin-bottom: 20px;">
       <p>Sensor Selection Guide &mdash; an educational resource built for a graduate course project.</p>
-      <p>Last updated: <time datetime="2026-11-13">13 November 2026</time></p>
     </div>
     
-    <!-- 自己写的 JS 计数器 -->
-    <div style="text-align: center; padding: 15px; font-size: 14px; color: #4a5a6a; background: #e6f2f2; border-radius: 10px; margin: 0 24px;">
-      👀 You have viewed this page <strong id="local-counter" style="color: #0d6b6b; font-size: 18px;">0</strong> times on this device.
+    <div style="text-align: center; padding: 15px; font-size: 14px; color: var(--ink-soft); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; margin: 0 24px;">
+      👀 You have viewed this page <strong id="local-counter" style="color: var(--accent); font-size: 18px;">0</strong> times on this device.
     </div>
+
+    <!-- JavaScript 交互逻辑 -->
     <script>
-      window.addEventListener('DOMContentLoaded', (event) => {
+      window.addEventListener('DOMContentLoaded', () => {
+        // 1. 本地计数器
         try {
           let views = localStorage.getItem('myPageViews');
-          if (views === null) { 
-            views = 1; 
-          } else { 
-            views = parseInt(views) + 1; 
-          }
+          views = views === null ? 1 : parseInt(views) + 1;
           localStorage.setItem('myPageViews', views);
           document.getElementById('local-counter').innerText = views;
-        } catch (e) {
-          console.log("Browser blocked localStorage");
+        } catch (e) { console.log("Blocked localStorage"); }
+
+        // 2. 🛠️ 分压电阻计算器逻辑
+        const vinInput = document.getElementById('vin');
+        const r1Input = document.getElementById('r1');
+        const voutInput = document.getElementById('vout');
+        const resultBox = document.getElementById('divider-result');
+
+        function calculateDivider() {
+          const vin = parseFloat(vinInput.value);
+          const r1 = parseFloat(r1Input.value);
+          const vout = parseFloat(voutInput.value);
+
+          // 公式: Vout = Vin * (R2 / (R1 + R2))  =>  R2 = (Vout * R1) / (Vin - Vout)
+          if (vin > vout && r1 > 0 && vin > 0) {
+            const r2 = (vout * r1) / (vin - vout);
+            // 格式化数字带逗号
+            resultBox.innerHTML = `Required Resistor (R2): <span style="color:var(--accent);">${Math.round(r2).toLocaleString()} Ω</span>`;
+          } else {
+            resultBox.innerHTML = `<span style="color:red; font-size:0.9rem;">Invalid input: V_in must be greater than V_out.</span>`;
+          }
         }
+        
+        // 实时监听输入
+        vinInput.addEventListener('input', calculateDivider);
+        r1Input.addEventListener('input', calculateDivider);
+        voutInput.addEventListener('input', calculateDivider);
+        calculateDivider(); // 初始化跑一次
+
+        // 3. 🌡️ 单位换算器逻辑
+        const tempC = document.getElementById('temp-c');
+        const tempF = document.getElementById('temp-f');
+        const distMM = document.getElementById('dist-mm');
+        const distIN = document.getElementById('dist-in');
+
+        // 温度联动
+        tempC.addEventListener('input', () => {
+          if(tempC.value === '') { tempF.value = ''; return; }
+          tempF.value = ((parseFloat(tempC.value) * 9/5) + 32).toFixed(1);
+        });
+        tempF.addEventListener('input', () => {
+          if(tempF.value === '') { tempC.value = ''; return; }
+          tempC.value = ((parseFloat(tempF.value) - 32) * 5/9).toFixed(1);
+        });
+
+        // 距离联动
+        distMM.addEventListener('input', () => {
+          if(distMM.value === '') { distIN.value = ''; return; }
+          distIN.value = (parseFloat(distMM.value) / 25.4).toFixed(3);
+        });
+        distIN.addEventListener('input', () => {
+          if(distIN.value === '') { distMM.value = ''; return; }
+          distMM.value = (parseFloat(distIN.value) * 25.4).toFixed(1);
+        });
       });
     </script>
   </footer>
