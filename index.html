@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sensor Selection Guide: How to Choose the Right Sensor</title>
-  <meta name="description" content="A practical guide on sensor selection. Learn how to choose a sensor for Arduino, compare DS18B20 vs PT100 accuracy, and check ultrasonic vs infrared distance sensor specs.">
+  <meta name="description" content="A practical guide on sensor selection. Learn how to choose a sensor for Arduino, compare DS18B20 vs PT100 accuracy, and check interface compatibility.">
   <link rel="canonical" href="https://laundeisi.github.io/https-ibs.github.io/">
 
   <script type="application/ld+json">
@@ -17,7 +17,7 @@
   }
   </script>
 
-  <!-- Yandex.Metrika counter (ID: 114400970) -->
+  <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
       (function(m,e,t,r,i,k,a){
           m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
@@ -35,6 +35,7 @@
     :root {
       --ink: #16202b; --ink-soft: #4a5a6a; --line: #dde4ea; --bg: #ffffff; --bg-alt: #f5f8fa;
       --accent: #0d6b6b; --accent-soft: #e6f2f2; --radius: 10px; --maxw: 1040px;
+      --danger: #d93838; --success: #2e7d32;
     }
 
     * { box-sizing: border-box; }
@@ -60,34 +61,30 @@
     h2 { font-size: clamp(1.4rem, 2.6vw, 1.72rem); margin: 0 0 14px; }
     .section-intro { color: var(--ink-soft); max-width: 62ch; margin: 0 0 38px; }
 
-    /* 🚀 工具区域通用样式 */
-    .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    /* 🚀 工具区域 */
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
     .tool-card { background: var(--bg-alt); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
     .tool-card h3 { margin: 0 0 8px; font-size: 1.2rem; color: var(--accent); }
     .tool-desc { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 20px; }
-    .input-group { margin-bottom: 15px; }
-    .input-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
-    .input-group input { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 6px; font-size: 1rem; outline: none; }
-    .input-group input:focus { border-color: var(--accent); }
-    .result-box { background: var(--bg); border: 1px dashed var(--accent); padding: 15px; border-radius: 6px; margin-top: 15px; font-weight: 600; text-align: center; color: var(--ink); font-size: 1.05rem; }
+    .input-row { display: flex; gap: 15px; margin-bottom: 15px; }
+    .input-group { flex: 1; }
+    .input-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--ink-soft); }
+    .input-group input, .input-group select { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 6px; font-size: 1rem; outline: none; background: var(--bg); color: var(--ink); }
+    .input-group input:focus, .input-group select:focus { border-color: var(--accent); }
+    
+    .result-box { background: var(--bg); border: 1px solid var(--line); padding: 20px; border-radius: 8px; margin-top: 20px; }
+    .result-box h4 { margin: 0 0 10px; font-size: 1rem; }
+    .status-pass { color: var(--success); font-weight: bold; }
+    .status-fail { color: var(--danger); font-weight: bold; }
+    .status-warn { color: #ed6c02; font-weight: bold; }
 
     /* 卡片与表格 */
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(266px, 1fr)); gap: 22px; }
-    .card { border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px; background: var(--bg); display: flex; flex-direction: column; }
-    .card h3 { font-size: 1.06rem; margin: 0 0 10px; }
-    .card p { color: var(--ink-soft); font-size: 0.94rem; margin: 0; flex: 1; }
-
     .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
     table { width: 100%; border-collapse: collapse; font-size: 0.93rem; min-width: 620px; }
     th, td { padding: 14px 20px; border-bottom: 1px solid var(--line); text-align: left; color: var(--ink-soft); }
     thead th { background: var(--bg-alt); font-weight: 700; color: var(--ink); }
 
-    .faq-item { border-bottom: 1px solid var(--line); padding: 22px 0; }
-    .faq-item h3 { font-size: 1.02rem; margin: 0 0 8px; }
-    .faq-item p { margin: 0; color: var(--ink-soft); }
-
     .site-footer { background: var(--bg-alt); border-top: 1px solid var(--line); padding: 40px 0; font-size: 0.88rem; color: var(--ink-soft); text-align: center; }
-    .site-footer p { margin: 0 0 10px; }
   </style>
 </head>
 <body>
@@ -102,9 +99,8 @@
       </a>
       <nav class="site-nav">
         <ul>
-          <li><a href="#tools">Engineering Tools</a></li>
+          <li><a href="#selection-tools">Selection Tools</a></li>
           <li><a href="#criteria">Criteria</a></li>
-          <li><a href="#faq">FAQ</a></li>
         </ul>
       </nav>
     </div>
@@ -113,65 +109,91 @@
   <main id="top">
     <div class="hero">
       <div class="wrap">
-        <span class="eyebrow">Selection Knowledge Base &amp; Tools</span>
+        <span class="eyebrow">Interactive Selection Tools</span>
         <h1>How to Choose the Right Sensor for Your Project</h1>
         <p class="lede">
-          Sensor selection is a trade-off exercise. Whether you are deciding how to choose a sensor for Arduino projects, or comparing DS18B20 vs PT100 accuracy, this site compares technologies by the specifications that actually change a design decision.
+          Sensor selection is a trade-off exercise. Use our interactive checkers below to verify logic level compatibility and evaluate ADC resolution before making a purchase.
         </p>
       </div>
     </div>
 
-    <!-- 🚀 两大硬核功能性工具 -->
-    <section id="tools">
+    <!-- 🚀 功能性工具区 -->
+    <section id="selection-tools">
       <div class="wrap">
-        <h2>Essential Engineering Tools</h2>
-        <p class="section-intro">Use our interactive calculators to quickly size resistors or convert units for your sensor design.</p>
+        <h2>Pre-Selection Compatibility Checkers</h2>
+        <p class="section-intro">Avoid design mistakes. Check if your microcontroller and sensor are compatible before you buy.</p>
         
         <div class="tools-grid">
           
-          <!-- 功能一：分压电阻计算器 -->
+          <!-- 工具一：逻辑电平与接口匹配器 -->
           <div class="tool-card">
-            <h3>Voltage Divider Calculator</h3>
-            <p class="tool-desc">Find the required resistor value when using analog sensors (like thermistors or photoresistors) with a microcontroller ADC.</p>
+            <h3>Interface & Logic Checker</h3>
+            <p class="tool-desc">Checking if a 5V sensor can be safely connected to a 3.3V microcontroller (e.g., ESP32).</p>
             
-            <div class="input-group">
-              <label>Input Voltage (V_in)</label>
-              <input type="number" id="vin" value="5" step="0.1">
+            <div class="input-row">
+              <div class="input-group">
+                <label>Microcontroller Voltage</label>
+                <select id="mcu-volt">
+                  <option value="3.3">3.3V</option>
+                  <option value="5">5V</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label>Sensor Voltage</label>
+                <select id="sensor-volt">
+                  <option value="3.3">3.3V</option>
+                  <option value="5">5V</option>
+                </select>
+              </div>
             </div>
-            <div class="input-group">
-              <label>Sensor Max Resistance (R1 in Ohms)</label>
-              <input type="number" id="r1" value="10000" step="100">
-            </div>
-            <div class="input-group">
-              <label>Target Output Voltage (V_out)</label>
-              <input type="number" id="vout" value="2.5" step="0.1">
+            <div class="input-row">
+              <div class="input-group">
+                <label>MCU Interface</label>
+                <select id="mcu-interface">
+                  <option value="I2C">I2C</option>
+                  <option value="SPI">SPI</option>
+                  <option value="Analog">Analog</option>
+                  <option value="UART">UART</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label>Sensor Interface</label>
+                <select id="sensor-interface">
+                  <option value="I2C">I2C</option>
+                  <option value="SPI">SPI</option>
+                  <option value="Analog">Analog</option>
+                  <option value="UART">UART</option>
+                </select>
+              </div>
             </div>
             
-            <div class="result-box" id="divider-result">
-              Required Resistor (R2): 10,000 Ω
+            <div class="result-box" id="interface-result">
+              <!-- 结果由 JS 动态生成 -->
             </div>
           </div>
 
-          <!-- 功能二：单位换算器 -->
+          <!-- 工具二：ADC 分辨率评估器 -->
           <div class="tool-card">
-            <h3>Sensor Unit Converter</h3>
-            <p class="tool-desc">Instantly convert temperature and distance values. Type a number in any box to see the conversions.</p>
+            <h3>ADC Resolution Evaluator</h3>
+            <p class="tool-desc">Calculate the minimum voltage change (LSB) your MCU can detect to ensure it's sensitive enough for your analog sensor.</p>
             
-            <div class="input-group">
-              <label>Temperature (°C)</label>
-              <input type="number" id="temp-c" placeholder="Celsius">
+            <div class="input-row">
+              <div class="input-group">
+                <label>ADC Reference Voltage (V)</label>
+                <input type="number" id="adc-vref" value="3.3" step="0.1">
+              </div>
+              <div class="input-group">
+                <label>ADC Resolution (Bits)</label>
+                <select id="adc-bits">
+                  <option value="10">10-bit (Arduino Uno)</option>
+                  <option value="12" selected>12-bit (ESP32, STM32)</option>
+                  <option value="16">16-bit (External ADC)</option>
+                </select>
+              </div>
             </div>
-            <div class="input-group">
-              <label>Temperature (°F)</label>
-              <input type="number" id="temp-f" placeholder="Fahrenheit">
-            </div>
-            <div class="input-group" style="margin-top: 25px;">
-              <label>Distance (mm)</label>
-              <input type="number" id="dist-mm" placeholder="Millimeters">
-            </div>
-            <div class="input-group">
-              <label>Distance (inches)</label>
-              <input type="number" id="dist-in" placeholder="Inches">
+            
+            <div class="result-box" id="adc-result">
+              <!-- 结果由 JS 动态生成 -->
             </div>
           </div>
 
@@ -196,28 +218,18 @@
         </div>
       </div>
     </section>
-
-    <section id="faq">
-      <div class="wrap">
-        <h2>Frequently asked questions</h2>
-        <div class="faq-item">
-          <h3>Is a more expensive sensor always more accurate?</h3>
-          <p>No. Price often reflects packaging or interface complexity rather than measurement accuracy alone.</p>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap" style="margin-bottom: 20px;">
-      <p>Sensor Selection Guide &mdash; an educational resource built for a graduate course project.</p>
+      <p>Sensor Selection Guide &mdash; built for a graduate course project.</p>
     </div>
     
     <div style="text-align: center; padding: 15px; font-size: 14px; color: var(--ink-soft); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; margin: 0 24px;">
       👀 You have viewed this page <strong id="local-counter" style="color: var(--accent); font-size: 18px;">0</strong> times on this device.
     </div>
 
-    <!-- JavaScript 交互逻辑 -->
+    <!-- JS 交互逻辑 -->
     <script>
       window.addEventListener('DOMContentLoaded', () => {
         // 1. 本地计数器
@@ -228,58 +240,75 @@
           document.getElementById('local-counter').innerText = views;
         } catch (e) { console.log("Blocked localStorage"); }
 
-        // 2. 🛠️ 分压电阻计算器逻辑
-        const vinInput = document.getElementById('vin');
-        const r1Input = document.getElementById('r1');
-        const voutInput = document.getElementById('vout');
-        const resultBox = document.getElementById('divider-result');
+        // 2. 🛠️ 功能一：逻辑电平与接口匹配器
+        const mcuVolt = document.getElementById('mcu-volt');
+        const sensorVolt = document.getElementById('sensor-volt');
+        const mcuInt = document.getElementById('mcu-interface');
+        const sensorInt = document.getElementById('sensor-interface');
+        const intResult = document.getElementById('interface-result');
 
-        function calculateDivider() {
-          const vin = parseFloat(vinInput.value);
-          const r1 = parseFloat(r1Input.value);
-          const vout = parseFloat(voutInput.value);
+        function checkCompatibility() {
+          const mv = parseFloat(mcuVolt.value);
+          const sv = parseFloat(sensorVolt.value);
+          const mi = mcuInt.value;
+          const si = sensorInt.value;
 
-          // 公式: Vout = Vin * (R2 / (R1 + R2))  =>  R2 = (Vout * R1) / (Vin - Vout)
-          if (vin > vout && r1 > 0 && vin > 0) {
-            const r2 = (vout * r1) / (vin - vout);
-            // 格式化数字带逗号
-            resultBox.innerHTML = `Required Resistor (R2): <span style="color:var(--accent);">${Math.round(r2).toLocaleString()} Ω</span>`;
+          let html = `<h4>Compatibility Report:</h4>`;
+
+          // 检查接口
+          if (mi !== si) {
+            html += `<p class="status-fail">❌ Interface Mismatch: Your MCU supports ${mi}, but the sensor needs ${si}. You might need a converter or a different sensor.</p>`;
           } else {
-            resultBox.innerHTML = `<span style="color:red; font-size:0.9rem;">Invalid input: V_in must be greater than V_out.</span>`;
+            html += `<p class="status-pass">✅ Interface Match: Both use ${mi}.</p>`;
+          }
+
+          // 检查电压逻辑
+          if (mv === sv) {
+            html += `<p class="status-pass">✅ Voltage Match: Both are ${mv}V. Safe to connect directly.</p>`;
+          } else if (mv < sv) {
+            html += `<p class="status-fail">⚠️ Voltage Warning: Sensor outputs ${sv}V, but MCU is ${mv}V. Direct connection may <strong>burn your MCU pin</strong>. A logic level converter is required!</p>`;
+          } else {
+            html += `<p class="status-warn">ℹ️ Note: MCU is ${mv}V and sensor is ${sv}V. The sensor might not be recognized reliably at lower voltage.</p>`;
+          }
+
+          intResult.innerHTML = html;
+        }
+
+        mcuVolt.addEventListener('change', checkCompatibility);
+        sensorVolt.addEventListener('change', checkCompatibility);
+        mcuInt.addEventListener('change', checkCompatibility);
+        sensorInt.addEventListener('change', checkCompatibility);
+        checkCompatibility(); // 初始化
+
+        // 3. 📊 功能二：ADC 分辨率评估器
+        const adcVref = document.getElementById('adc-vref');
+        const adcBits = document.getElementById('adc-bits');
+        const adcResult = document.getElementById('adc-result');
+
+        function calculateADC() {
+          const vref = parseFloat(adcVref.value);
+          const bits = parseInt(adcBits.value);
+
+          if (vref > 0) {
+            // LSB = Vref / (2^bits - 1)
+            const lsb = vref / (Math.pow(2, bits) - 1);
+            const lsbMv = (lsb * 1000).toFixed(3);
+            const steps = Math.pow(2, bits);
+
+            adcResult.innerHTML = `
+              <h4>Evaluation Result:</h4>
+              <p>Your ADC has <strong>${steps}</strong> discrete steps.</p>
+              <p>The minimum detectable voltage change (1 LSB) is <strong>${lsbMv} mV</strong>.</p>
+              <p style="font-size: 0.85rem; color: var(--ink-soft); margin-top: 10px;">
+                <em>Recommendation:</em> If your analog sensor's output changes by less than ${lsbMv} mV under your expected conditions, this MCU cannot read it accurately. Consider an external 16-bit ADC.
+              </p>
+            `;
           }
         }
-        
-        // 实时监听输入
-        vinInput.addEventListener('input', calculateDivider);
-        r1Input.addEventListener('input', calculateDivider);
-        voutInput.addEventListener('input', calculateDivider);
-        calculateDivider(); // 初始化跑一次
 
-        // 3. 🌡️ 单位换算器逻辑
-        const tempC = document.getElementById('temp-c');
-        const tempF = document.getElementById('temp-f');
-        const distMM = document.getElementById('dist-mm');
-        const distIN = document.getElementById('dist-in');
-
-        // 温度联动
-        tempC.addEventListener('input', () => {
-          if(tempC.value === '') { tempF.value = ''; return; }
-          tempF.value = ((parseFloat(tempC.value) * 9/5) + 32).toFixed(1);
-        });
-        tempF.addEventListener('input', () => {
-          if(tempF.value === '') { tempC.value = ''; return; }
-          tempC.value = ((parseFloat(tempF.value) - 32) * 5/9).toFixed(1);
-        });
-
-        // 距离联动
-        distMM.addEventListener('input', () => {
-          if(distMM.value === '') { distIN.value = ''; return; }
-          distIN.value = (parseFloat(distMM.value) / 25.4).toFixed(3);
-        });
-        distIN.addEventListener('input', () => {
-          if(distIN.value === '') { distMM.value = ''; return; }
-          distMM.value = (parseFloat(distIN.value) * 25.4).toFixed(1);
-        });
+        adcVref.addEventListener('input', calculateADC);
+        adcBits.addEventListener('change', calculateADC);
+        calculateADC(); // 初始化
       });
     </script>
   </footer>
