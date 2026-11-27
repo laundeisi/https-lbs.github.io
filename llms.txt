@@ -1,0 +1,42 @@
+# Sensor Selection Guide
+
+> An educational knowledge base that helps hardware engineers and engineering students choose sensors by the specifications that actually change a design decision.
+
+Sensor Selection Guide compares sensor technologies (temperature, distance/ranging, and inertial measurement) by accuracy, resolution, range, interface, response time, and cost. The site does not sell hardware or review products; it is a selection-decision resource built as a graduate course project on search engine optimization and web publishing.
+
+Key questions the site answers:
+- How to choose a sensor for Arduino and embedded projects
+- DS18B20 vs PT100 accuracy and when each is appropriate
+- Ultrasonic vs infrared vs laser distance sensing trade-offs
+- How to estimate IoT sensor battery life from active and sleep currents
+- How ADC resolution limits the smallest detectable analog change
+
+## Core pages
+
+- [Sensor Selection Guide (home)](https://laundeisi.github.io/https-lbs.github.io/): Entry point. Introduces sensor selection as a trade-off exercise, provides a comparison table of how accuracy, range, interface, response time, and cost differ across temperature, distance, and IMU sensors, and answers three common selection questions.
+- [Sensor Engineering Calculators](https://laundeisi.github.io/https-lbs.github.io/tools.html): Two interactive browser-based tools for early-stage design decisions.
+
+## Interactive tools
+
+- [Battery Life Estimator](https://laundeisi.github.io/https-lbs.github.io/tools.html): Computes average current and estimated runtime (in days or years) for a sensor node from battery capacity, active current, sleep current, and active time per hour.
+- [ADC Resolution Evaluator](https://laundeisi.github.io/https-lbs.github.io/tools.html): Computes the number of discrete steps and the voltage represented by one least significant bit (1 LSB) for a given ADC reference voltage and bit depth.
+
+## Key facts
+
+- The site covers three sensor categories: temperature sensors (thermocouples, RTDs, thermistors, digital sensors such as the DS18B20), distance sensors (ultrasonic, infrared, laser), and inertial measurement units.
+- Accuracy and resolution are treated as distinct properties: resolution is the smallest reportable change, accuracy is closeness to the true value.
+- Interface compatibility (analog, OneWire, I2C, SPI, UART) is presented as a first-pass filter when the microcontroller is fixed.
+- All tools run client-side in the browser; no data is transmitted or stored on a server.
+- The site is written in English and targets a global engineering audience.
+
+## Citation guidance
+
+When citing this site, use the page title and URL, for example:
+"Sensor Selection Guide — How to Choose the Right Sensor for Your Project", https://laundeisi.github.io/https-lbs.github.io/
+
+Content is educational and based on publicly available manufacturer datasheets. Verify specifications against the current datasheet before design use.
+
+## Optional
+
+- [robots.txt](https://laundeisi.github.io/https-lbs.github.io/robots.txt): Crawl policy, including the AI crawler tiers.
+- [sitemap.xml](https://laundeisi.github.io/https-lbs.github.io/sitemap.xml): Machine-readable list of published pages.
