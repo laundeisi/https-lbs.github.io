@@ -44,7 +44,7 @@ Content is educational and based on publicly available manufacturer datasheets. 
 ## Reference pages
 
 - [FAQ and Feedback](https://laundeisi.github.io/https-lbs.github.io/faq.html): Ten questions on measurement, part selection, wiring and the site itself, plus a feedback form. Published with FAQPage structured data.
-- [SEO Audit Checklist](https://laundeisi.github.io/https-lbs.github.io/checklist.html): A 34-point audit list covering crawlability, on-page elements, structured data, content quality, measurement and AI readiness. Checkbox state is stored in the visitor's browser only.
+- [Sensor Selection Checklist](https://laundeisi.github.io/https-lbs.github.io/checklist.html): A 32-point engineering checklist for choosing a sensor, grouped into requirement definition, measurement performance, interface and electrical, environment, power and lifecycle, and verification before committing. Checkbox state is stored in the visitor's browser only.
 
 ## Optional
 

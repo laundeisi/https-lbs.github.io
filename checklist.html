@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SEO Audit Checklist | Sensor Selection Guide</title>
-  <meta name="description" content="A 34-point SEO audit checklist for static sites: crawlability, on-page elements, structured data, content quality, measurement and AI readiness. Tick items as you fix them.">
+  <title>Sensor Selection Checklist | Sensor Selection Guide</title>
+  <meta name="description" content="A 32-point checklist for choosing a sensor: requirements, measurement performance, interface, environment, power budget and verification before you commit to a part.">
   <link rel="canonical" href="https://laundeisi.github.io/https-lbs.github.io/checklist.html">
 
-  <meta property="og:title" content="SEO Audit Checklist">
-  <meta property="og:description" content="A 34-point SEO audit checklist for static sites, with progress saved in your browser.">
+  <meta property="og:title" content="Sensor Selection Checklist">
+  <meta property="og:description" content="A 32-point engineering checklist for choosing a sensor, from requirement definition to verification.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://laundeisi.github.io/https-lbs.github.io/checklist.html">
 
@@ -16,8 +16,8 @@
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "SEO Audit Checklist",
-    "description": "A 34-point SEO audit checklist covering crawlability, on-page optimisation, structured data, content quality, measurement and AI readiness.",
+    "name": "Sensor Selection Checklist",
+    "description": "A 32-point engineering checklist for choosing a sensor, covering requirement definition, measurement performance, interface and power, environment, lifecycle and verification.",
     "url": "https://laundeisi.github.io/https-lbs.github.io/checklist.html"
   }
   </script>
@@ -72,7 +72,7 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="tools.html">Tools</a></li>
           <li><a href="blog.html">Blog</a></li>
-          <li><a href="checklist.html" class="active">SEO Checklist</a></li>
+          <li><a href="checklist.html" class="active">Checklist</a></li>
           <li><a href="faq.html">FAQ</a></li>
         </ul>
       </nav>
@@ -82,15 +82,15 @@
   <main>
     <div class="hero">
       <div class="wrap">
-        <h1>SEO Audit Checklist</h1>
-        <p class="lede">Thirty-four checks that separate a site that merely exists from a site that can be crawled, understood, ranked and measured. Tick an item when it is fixed on your own site; progress is stored in this browser only.</p>
+        <h1>Sensor Selection Checklist</h1>
+        <p class="lede">Thirty-two checks that stop a sensor from being chosen by headline specification alone. Work through them in order; most expensive mistakes are made in the first six. Progress is stored in this browser only.</p>
       </div>
     </div>
 
     <div class="wrap">
       <div class="progress-shell">
         <div class="progress-top">
-          <span id="progress-text">0 of 34 completed</span>
+          <span id="progress-text">0 of 32 completed</span>
           <span id="progress-pct">0%</span>
         </div>
         <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
@@ -99,83 +99,81 @@
 
     <section>
       <div class="wrap">
-        <h2>A. Crawlability and indexing</h2>
-        <p class="group-note">Can a search engine reach the pages at all?</p>
+        <h2>A. Define the requirement first</h2>
+        <p class="group-note">A sensor can only be wrong relative to a stated requirement. Write these down before opening a datasheet.</p>
 
-        <div class="item"><input type="checkbox" id="c1" data-key="c1"><label for="c1"><strong>robots.txt exists at the site root</strong><span class="why">It must return HTTP 200 with Content-Type text/plain, not an HTML error page.</span></label></div>
-        <div class="item"><input type="checkbox" id="c2" data-key="c2"><label for="c2"><strong>No stray Disallow rule blocks the whole site</strong><span class="why">A single misplaced <code>Disallow: /</code> deindexes everything. Check before publishing.</span></label></div>
-        <div class="item"><input type="checkbox" id="c3" data-key="c3"><label for="c3"><strong>sitemap.xml lists only pages that return 200</strong><span class="why">Dead URLs in a sitemap are reported as errors and waste crawl budget.</span></label></div>
-        <div class="item"><input type="checkbox" id="c4" data-key="c4"><label for="c4"><strong>robots.txt points at the sitemap</strong><span class="why">The <code>Sitemap:</code> line is how a crawler discovers the file without guessing.</span></label></div>
-        <div class="item"><input type="checkbox" id="c5" data-key="c5"><label for="c5"><strong>Search Console property verified</strong><span class="why">Ownership proof is the precondition for every other diagnostic.</span></label></div>
-        <div class="item"><input type="checkbox" id="c6" data-key="c6"><label for="c6"><strong>Sitemap submitted and status is Success</strong><span class="why">Submission is not the same as acceptance; check the status column, not the form.</span></label></div>
+        <div class="item"><input type="checkbox" id="s1" data-key="s1"><label for="s1"><strong>The quantity and its unit are written down</strong><span class="why">"Temperature" is not a requirement; "surface temperature of a pipe, in &deg;C" is.</span></label></div>
+        <div class="item"><input type="checkbox" id="s2" data-key="s2"><label for="s2"><strong>Accuracy is stated as a number with a sign</strong><span class="why">&plusmn;0.5 &deg;C or &plusmn;1 mm. A range alone is not an accuracy requirement.</span></label></div>
+        <div class="item"><input type="checkbox" id="s3" data-key="s3"><label for="s3"><strong>The operating range is stated, including the worst case</strong><span class="why">Design for the coldest startup and the hottest sustained condition, not the comfortable middle.</span></label></div>
+        <div class="item"><input type="checkbox" id="s4" data-key="s4"><label for="s4"><strong>The update rate or response time is stated</strong><span class="why">A part that settles in two seconds cannot control a loop that runs four times a second.</span></label></div>
+        <div class="item"><input type="checkbox" id="s5" data-key="s5"><label for="s5"><strong>The fail-safe behaviour is decided</strong><span class="why">What should the system do when the reading is invalid, out of range or missing?</span></label></div>
+        <div class="item"><input type="checkbox" id="s6" data-key="s6"><label for="s6"><strong>The environment is characterised</strong><span class="why">Temperature, humidity, dust, vibration, and the electromagnetic noise around the cable.</span></label></div>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <h2>B. On-page elements</h2>
-        <p class="group-note">Does each page say clearly what it is about?</p>
+        <h2>B. Measurement performance</h2>
+        <p class="group-note">Where datasheets mislead most often.</p>
 
-        <div class="item"><input type="checkbox" id="c7" data-key="c7"><label for="c7"><strong>Unique title on every page, 50-60 characters</strong><span class="why">Duplicates compete with each other; truncation cuts the keyword out.</span></label></div>
-        <div class="item"><input type="checkbox" id="c8" data-key="c8"><label for="c8"><strong>Unique meta description, 120-160 characters</strong><span class="why">Not a ranking factor, but it is the click-through copy.</span></label></div>
-        <div class="item"><input type="checkbox" id="c9" data-key="c9"><label for="c9"><strong>Exactly one h1 per page, containing the primary phrase</strong><span class="why">Two h1 elements flatten the document outline.</span></label></div>
-        <div class="item"><input type="checkbox" id="c10" data-key="c10"><label for="c10"><strong>Heading levels never skip</strong><span class="why">h1 to h2 to h3. Skipping breaks the outline screen readers rely on.</span></label></div>
-        <div class="item"><input type="checkbox" id="c11" data-key="c11"><label for="c11"><strong>Every page declares an absolute canonical URL</strong><span class="why">A canonical pointing at a dead address tells Google the real page is missing.</span></label></div>
-        <div class="item"><input type="checkbox" id="c12" data-key="c12"><label for="c12"><strong>URLs are lowercase, hyphenated and readable</strong><span class="why"><code>/ds18b20-vs-pt100.html</code> beats <code>/?p=1833</code>.</span></label></div>
-        <div class="item"><input type="checkbox" id="c13" data-key="c13"><label for="c13"><strong>Images have descriptive alt text</strong><span class="why">Decorative images take an empty alt, not a keyword dump.</span></label></div>
-        <div class="item"><input type="checkbox" id="c14" data-key="c14"><label for="c14"><strong>Internal links use descriptive anchor text</strong><span class="why">"Read the DS18B20 comparison" carries context; "click here" carries none.</span></label></div>
+        <div class="item"><input type="checkbox" id="s7" data-key="s7"><label for="s7"><strong>Accuracy and resolution are specified separately</strong><span class="why">High resolution with poor accuracy produces precise-looking wrong numbers.</span></label></div>
+        <div class="item"><input type="checkbox" id="s8" data-key="s8"><label for="s8"><strong>Accuracy is quoted over the range, not only at 25 &deg;C</strong><span class="why">A single-room figure says nothing about behaviour at the extremes.</span></label></div>
+        <div class="item"><input type="checkbox" id="s9" data-key="s9"><label for="s9"><strong>Long-term drift and the calibration interval are known</strong><span class="why">If the part needs recalibration every six months, that is a maintenance cost, not a specification.</span></label></div>
+        <div class="item"><input type="checkbox" id="s10" data-key="s10"><label for="s10"><strong>Linearity is checked, and curve fitting is planned if needed</strong><span class="why">Thermistors and infrared sensors are not linear; the conversion is part of the design work.</span></label></div>
+        <div class="item"><input type="checkbox" id="s11" data-key="s11"><label for="s11"><strong>Temperature coefficient or thermal drift is accounted for</strong><span class="why">Some parts drift more with their own temperature than with the quantity being measured.</span></label></div>
+        <div class="item"><input type="checkbox" id="s12" data-key="s12"><label for="s12"><strong>The stated resolution is above the noise floor</strong><span class="why">A 16-bit output with 3 bits of noise is a 13-bit sensor that costs more.</span></label></div>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <h2>C. Structured data</h2>
-        <p class="group-note">Does the machine-readable layer match the visible page?</p>
+        <h2>C. Interface and electrical</h2>
+        <p class="group-note">The part is unusable if it cannot talk to the board you already have.</p>
 
-        <div class="item"><input type="checkbox" id="c15" data-key="c15"><label for="c15"><strong>WebSite or WebPage schema on the home page</strong><span class="why">Establishes the site entity and its name.</span></label></div>
-        <div class="item"><input type="checkbox" id="c16" data-key="c16"><label for="c16"><strong>FAQPage schema matches the visible answers exactly</strong><span class="why">Mismatched schema is treated as spam, not as an enhancement.</span></label></div>
-        <div class="item"><input type="checkbox" id="c17" data-key="c17"><label for="c17"><strong>BlogPosting schema on articles, with both dates</strong><span class="why">datePublished and dateModified are separate signals.</span></label></div>
-        <div class="item"><input type="checkbox" id="c18" data-key="c18"><label for="c18"><strong>Validated in Rich Results Test with no errors</strong><span class="why">Screenshot the result; "I wrote schema" is unverifiable without it.</span></label></div>
+        <div class="item"><input type="checkbox" id="s13" data-key="s13"><label for="s13"><strong>The interface exists on the chosen microcontroller</strong><span class="why">Check pin count and whether the peripheral is already committed elsewhere.</span></label></div>
+        <div class="item"><input type="checkbox" id="s14" data-key="s14"><label for="s14"><strong>Logic levels match</strong><span class="why">A 5 V output into a 3.3 V input is a reliability problem, not a software problem.</span></label></div>
+        <div class="item"><input type="checkbox" id="s15" data-key="s15"><label for="s15"><strong>Supply voltage range covers the real supply</strong><span class="why">Include the tolerance and the brown-out behaviour at battery end of life.</span></label></div>
+        <div class="item"><input type="checkbox" id="s16" data-key="s16"><label for="s16"><strong>Current is known in every state</strong><span class="why">Active, idle, sleep and power-down are four different numbers.</span></label></div>
+        <div class="item"><input type="checkbox" id="s17" data-key="s17"><label for="s17"><strong>Pull-up and pull-down requirements are met</strong><span class="why">I2C and one-wire buses fail quietly when the bus capacitance is too high for the resistor value.</span></label></div>
+        <div class="item"><input type="checkbox" id="s18" data-key="s18"><label for="s18"><strong>Address conflicts are resolved</strong><span class="why">Two identical sensors on one bus need a multiplexer or an address pin that actually works.</span></label></div>
+        <div class="item"><input type="checkbox" id="s19" data-key="s19"><label for="s19"><strong>Power-up time to first valid reading is acceptable</strong><span class="why">Some parts need tens of milliseconds before the first value is trustworthy.</span></label></div>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <h2>D. Content and E-E-A-T</h2>
-        <p class="group-note">Would a reader trust this page over the manufacturer's own?</p>
+        <h2>D. Environment and mechanical</h2>
+        <p class="group-note">The failure that shows up three months after installation.</p>
 
-        <div class="item"><input type="checkbox" id="c19" data-key="c19"><label for="c19"><strong>At least three pages of substantive content</strong><span class="why">Thin sites with two pages rarely rank for competitive phrases.</span></label></div>
-        <div class="item"><input type="checkbox" id="c20" data-key="c20"><label for="c20"><strong>Author box with name and affiliation on articles</strong><span class="why">Expertise is a documented signal, not an implicit one.</span></label></div>
-        <div class="item"><input type="checkbox" id="c21" data-key="c21"><label for="c21"><strong>Claims link to primary sources</strong><span class="why">Specifications should point at the datasheet, not at another blog.</span></label></div>
-        <div class="item"><input type="checkbox" id="c22" data-key="c22"><label for="c22"><strong>Visible "last updated" date</strong><span class="why">And it must match dateModified in the schema.</span></label></div>
-        <div class="item"><input type="checkbox" id="c23" data-key="c23"><label for="c23"><strong>Each page answers one clear search intent</strong><span class="why">One page, one job. Mixed intent pages rank for neither.</span></label></div>
-        <div class="item"><input type="checkbox" id="c24" data-key="c24"><label for="c24"><strong>Target phrase appears naturally, not stuffed</strong><span class="why">If the phrase appears more often than a reader would say it, cut it.</span></label></div>
+        <div class="item"><input type="checkbox" id="s20" data-key="s20"><label for="s20"><strong>Operating temperature covers the inside of the enclosure, not the room</strong><span class="why">A sealed box in sunlight runs far hotter than ambient air.</span></label></div>
+        <div class="item"><input type="checkbox" id="s21" data-key="s21"><label for="s21"><strong>Ingress protection is specified, or a membrane is planned</strong><span class="why">Dust and condensation destroy unprotected sensing elements.</span></label></div>
+        <div class="item"><input type="checkbox" id="s22" data-key="s22"><label for="s22"><strong>Mounting and orientation are defined</strong><span class="why">Mechanical stress on the package translates directly into offset on many parts.</span></label></div>
+        <div class="item"><input type="checkbox" id="s23" data-key="s23"><label for="s23"><strong>Wetted materials are compatible with the medium</strong><span class="why">Relevant for anything measuring liquid, gas or food.</span></label></div>
+        <div class="item"><input type="checkbox" id="s24" data-key="s24"><label for="s24"><strong>Cable length limits and strain relief are planned</strong><span class="why">Resistance-based sensors need compensation; digital buses have capacitance limits.</span></label></div>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <h2>E. Measurement and performance</h2>
-        <p class="group-note">Can you prove any of the above with numbers?</p>
+        <h2>E. Power and lifecycle</h2>
+        <p class="group-note">Where battery-powered designs are actually decided.</p>
 
-        <div class="item"><input type="checkbox" id="c25" data-key="c25"><label for="c25"><strong>Analytics counter installed on every page</strong><span class="why">A counter on the home page only measures nothing useful.</span></label></div>
-        <div class="item"><input type="checkbox" id="c26" data-key="c26"><label for="c26"><strong>A second, independent counter implemented</strong><span class="why">Two sources let you detect when one silently breaks.</span></label></div>
-        <div class="item"><input type="checkbox" id="c27" data-key="c27"><label for="c27"><strong>PageSpeed Insights score recorded</strong><span class="why">Take the mobile score; that is the one that matches real traffic.</span></label></div>
-        <div class="item"><input type="checkbox" id="c28" data-key="c28"><label for="c28"><strong>Core Web Vitals within thresholds</strong><span class="why">LCP under 2.5 s, CLS under 0.1, INP under 200 ms.</span></label></div>
-        <div class="item"><input type="checkbox" id="c29" data-key="c29"><label for="c29"><strong>HTTPS active with no mixed content</strong><span class="why">One http:// asset downgrades the padlock and the trust signal.</span></label></div>
-        <div class="item"><input type="checkbox" id="c30" data-key="c30"><label for="c30"><strong>Layout checked at 375 px width</strong><span class="why">Tables and code blocks are the usual overflow offenders.</span></label></div>
+        <div class="item"><input type="checkbox" id="s25" data-key="s25"><label for="s25"><strong>Average current is budgeted, not peak current</strong><span class="why">Use the battery estimator on the tools page instead of guessing.</span></label></div>
+        <div class="item"><input type="checkbox" id="s26" data-key="s26"><label for="s26"><strong>Battery life is estimated at the worst-case temperature</strong><span class="why">Capacity drops and sleep current rises in the cold.</span></label></div>
+        <div class="item"><input type="checkbox" id="s27" data-key="s27"><label for="s27"><strong>Duty cycling is possible and the wake-up time is known</strong><span class="why">If waking takes longer than the measurement, duty cycling saves nothing.</span></label></div>
+        <div class="item"><input type="checkbox" id="s28" data-key="s28"><label for="s28"><strong>Lifecycle status of the part is checked</strong><span class="why">A part marked not recommended for new designs will be unavailable before the product ships.</span></label></div>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <h2>F. AI and answer-engine readiness</h2>
-        <p class="group-note">Will this page be quotable when the answer is generated?</p>
+        <h2>F. Verify before committing</h2>
+        <p class="group-note">The step that is always skipped and always pays for itself.</p>
 
-        <div class="item"><input type="checkbox" id="c31" data-key="c31"><label for="c31"><strong>llms.txt published at the site root</strong><span class="why">A Markdown summary of the site: purpose, pages, key facts, citation format.</span></label></div>
-        <div class="item"><input type="checkbox" id="c32" data-key="c32"><label for="c32"><strong>Retrieval AI crawlers explicitly allowed</strong><span class="why">Search and answer agents are separate from training crawlers; decide each on purpose.</span></label></div>
-        <div class="item"><input type="checkbox" id="c33" data-key="c33"><label for="c33"><strong>Key facts stated in the first 200 words</strong><span class="why">Extractable opening paragraphs are what get quoted.</span></label></div>
-        <div class="item"><input type="checkbox" id="c34" data-key="c34"><label for="c34"><strong>Site registered in Yandex Webmaster</strong><span class="why">In this region it is the primary index, not a secondary one.</span></label></div>
+        <div class="item"><input type="checkbox" id="s29" data-key="s29"><label for="s29"><strong>Application notes and errata are read, not just page one</strong><span class="why">Known issues live in the footnotes and the revision history.</span></label></div>
+        <div class="item"><input type="checkbox" id="s30" data-key="s30"><label for="s30"><strong>A bring-up test against a known reference is planned</strong><span class="why">Ice bath for temperature, gauge block for distance, a known weight for force.</span></label></div>
+        <div class="item"><input type="checkbox" id="s31" data-key="s31"><label for="s31"><strong>Raw values are logged and compared to the stated accuracy</strong><span class="why">Convert after logging, so the conversion can be corrected without repeating the test.</span></label></div>
+        <div class="item"><input type="checkbox" id="s32" data-key="s32"><label for="s32"><strong>A second source or drop-in alternative is identified</strong><span class="why">Single-source parts turn a supply delay into a schedule slip.</span></label></div>
 
         <div class="actions">
           <button class="btn btn-primary" id="print-btn" type="button">Print / save as PDF</button>
@@ -194,7 +192,7 @@
 
   <script>
     (function () {
-      var STORE = 'seoChecklistState';
+      var STORE = 'sensorSelectionChecklist';
       var boxes = Array.prototype.slice.call(document.querySelectorAll('.item input[type=checkbox]'));
       var total = boxes.length;
       var text = document.getElementById('progress-text');
