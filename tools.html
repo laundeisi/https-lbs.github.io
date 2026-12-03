@@ -25,7 +25,7 @@
     html { scroll-behavior: smooth; }
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.65; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
     .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
-
+    
     .site-header { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(255,255,255,0.94); backdrop-filter: blur(8px); z-index: 10; }
     .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; flex-wrap: wrap; }
     .brand { font-weight: 700; font-size: 1.02rem; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 10px; }
@@ -43,13 +43,13 @@
     .tool-card { background: var(--bg-alt); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; }
     .tool-card h2 { margin: 0 0 10px; font-size: 1.3rem; color: var(--accent); }
     .tool-desc { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 25px; }
-
+    
     .input-row { display: flex; gap: 15px; margin-bottom: 15px; flex-wrap: wrap; }
     .input-group { flex: 1; min-width: 120px; }
     .input-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; color: var(--ink-soft); }
     .input-group input, .input-group select { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 6px; font-size: 1rem; outline: none; background: var(--bg); color: var(--ink); font-family: inherit; }
     .input-group input:focus, .input-group select:focus { border-color: var(--accent); }
-
+    
     .result-box { background: var(--bg); border: 1px solid var(--line); padding: 20px; border-radius: 8px; margin-top: 25px; }
     .result-box h4 { margin: 0 0 10px; font-size: 1rem; }
     .result-box p { margin: 5px 0; font-size: 0.95rem; }
@@ -69,6 +69,9 @@
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="tools.html" class="active">Engineering Tools</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="checklist.html">SEO Checklist</a></li>
+          <li><a href="faq.html">FAQ</a></li>
         </ul>
       </nav>
     </div>
@@ -85,12 +88,12 @@
     <section id="tools">
       <div class="wrap">
         <div class="tools-grid">
-
-          <!-- 工具一：电池续航计算器 -->
+          
+          <!-- 全新工具一：电池续航计算器 -->
           <div class="tool-card">
             <h2>Battery Life Estimator</h2>
             <p class="tool-desc">IoT sensor selection is all about power. Calculate how many days your sensor node will run on a battery based on its active and sleep currents.</p>
-
+            
             <div class="input-row">
               <div class="input-group">
                 <label>Battery Capacity (mAh)</label>
@@ -113,17 +116,17 @@
                 <input type="number" id="active-time" value="30" step="1">
               </div>
             </div>
-
+            
             <div class="result-box" id="batt-result">
               <!-- 结果由 JS 动态生成 -->
             </div>
           </div>
 
-          <!-- 工具二：ADC 分辨率评估器 -->
+          <!-- 工具二：ADC 分辨率评估器 (保留) -->
           <div class="tool-card">
             <h2>ADC Resolution Evaluator</h2>
             <p class="tool-desc">Calculate the minimum voltage change (LSB) your MCU can detect to ensure it's sensitive enough for your analog sensor.</p>
-
+            
             <div class="input-row">
               <div class="input-group">
                 <label>ADC Reference Voltage (V)</label>
@@ -138,7 +141,7 @@
                 </select>
               </div>
             </div>
-
+            
             <div class="result-box" id="adc-result">
               <!-- 结果由 JS 动态生成 -->
             </div>
@@ -167,7 +170,7 @@
           document.getElementById('local-counter').innerText = views;
         } catch (e) {}
 
-        // 工具 1 逻辑：电池续航计算
+        // 🔋 工具 1 逻辑：电池续航计算
         const battCap = document.getElementById('batt-cap');
         const currActive = document.getElementById('curr-active');
         const currSleep = document.getElementById('curr-sleep');
@@ -181,12 +184,19 @@
           const activeSec = parseFloat(activeTime.value); // seconds per hour
 
           if (cap > 0 && activeSec >= 0 && activeSec <= 3600) {
+            // 转换为毫安时 (mA)
             const sleepMa = sleepUa / 1000;
+            
+            // 比例计算
             const activeFraction = activeSec / 3600;
             const sleepFraction = 1 - activeFraction;
+            
+            // 平均电流 = 活跃电流 * 活跃时间比 + 休眠电流 * 休眠时间比
             const avgCurrent = (activeMa * activeFraction) + (sleepMa * sleepFraction);
+            
+            // 预计天数 = 电池容量 / 平均电流 / 24小时
             const days = cap / avgCurrent / 24;
-
+            
             let displayTime = "";
             if (days > 365) {
               displayTime = `${(days / 365).toFixed(1)} years`;
@@ -207,11 +217,11 @@
         [battCap, currActive, currSleep, activeTime].forEach(el => el.addEventListener('input', calculateBatteryLife));
         calculateBatteryLife();
 
-        // 工具 2 逻辑：ADC 计算
+        // 📊 工具 2 逻辑：ADC 计算
         const adcVref = document.getElementById('adc-vref');
         const adcBits = document.getElementById('adc-bits');
         const adcResult = document.getElementById('adc-result');
-
+        
         function calculateADC() {
           const vref = parseFloat(adcVref.value);
           const bits = parseInt(adcBits.value);

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sensor Selection FAQ &amp; Feedback | Sensor Selection Guide</title>
+  <meta name="description" content="Answers to the most common sensor selection questions: accuracy vs resolution, interface choice, temperature sensor types, ADC limits and power budgeting. Send feedback here.">
+  <link rel="canonical" href="https://laundeisi.github.io/https-lbs.github.io/faq.html">
+
+  <meta property="og:title" content="Sensor Selection FAQ &amp; Feedback">
+  <meta property="og:description" content="Answers to common sensor selection questions, plus a feedback form.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://laundeisi.github.io/https-lbs.github.io/faq.html">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the difference between sensor accuracy and resolution?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Resolution is the smallest change a sensor can report. Accuracy is how close that report is to the true value. A sensor can have 16-bit resolution and still be off by two degrees, so both specifications must be checked against the requirement." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is a more expensive sensor always more accurate?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Price usually reflects packaging, calibration effort or interface complexity rather than measurement accuracy alone. A low-cost digital sensor with an integrated ADC can outperform an analog sensor whose signal conditioning is poorly designed." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does battery life matter more than headline accuracy in IoT designs?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Because average current, not peak accuracy, usually decides whether a node is deployable. A sensor that is accurate to 0.1 degrees but draws 20 mA continuously cannot run for a year on a coin cell, while a 0.5 degree sensor sampling once a minute can." }
+      },
+      {
+        "@type": "Question",
+        "name": "What does 1 LSB mean and why does it limit my sensor reading?",
+        "acceptedAnswer": { "@type": "Answer", "text": "One LSB is the voltage represented by the smallest step of an analog-to-digital converter, equal to the reference voltage divided by two to the power of the bit depth, minus one. A sensor whose full-scale output change is smaller than one LSB cannot be resolved, no matter how accurate it is." }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I choose a sensor by interface first?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Interface is a reasonable first filter when the microcontroller is already fixed, because it decides whether the part can be used at all. Among the remaining options, accuracy, range and response time should drive the decision." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I choose between a thermocouple, an RTD, a thermistor and a digital temperature sensor?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Thermocouples cover the widest range and are fastest but need cold-junction compensation. RTDs such as PT100 are the most accurate over a wide range. Thermistors are cheap and sensitive but non-linear and limited in range. Digital sensors such as the DS18B20 trade accuracy for a one-wire interface and no analog design work." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I connect a 5 V sensor to a 3.3 V microcontroller?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Only with level shifting. A 5 V digital output can exceed the absolute maximum rating of a 3.3 V input. Use a level shifter or a resistor divider for outputs, and check whether the sensor input accepts 3.3 V logic before wiring it directly." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I connect two I2C sensors that share the same address?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Use a bus multiplexer such as the TCA9548A, or select parts that expose an address pin. Some sensors also allow the address to be changed in registers, which is cheaper than adding a multiplexer if the part supports it." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this site affiliated with any sensor manufacturer?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. This is an educational resource built as a graduate course project. It does not sell hardware, and specifications are taken from publicly available manufacturer datasheets." }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I suggest a correction or ask a question?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Use the feedback form on this page. Include the page name and the specification you believe is wrong, together with a datasheet reference if possible." }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root { --ink:#16202b; --ink-soft:#4a5a6a; --line:#dde4ea; --bg:#fff; --bg-alt:#f5f8fa; --accent:#0d6b6b; --accent-soft:#e6f2f2; --radius:10px; --maxw:1040px; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size:17px; line-height:1.65; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; }
+    .wrap { max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+    .site-header { border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(255,255,255,.94); backdrop-filter:blur(8px); z-index:10; }
+    .site-header .wrap { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:68px; flex-wrap:wrap; }
+    .brand { font-weight:700; font-size:1.02rem; color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:10px; }
+    .brand-mark { width:26px; height:26px; border-radius:6px; background:var(--accent); display:grid; place-items:center; }
+    .site-nav ul { display:flex; gap:22px; list-style:none; margin:0; padding:0; flex-wrap:wrap; }
+    .site-nav a { color:var(--ink-soft); text-decoration:none; font-size:.92rem; font-weight:500; padding:4px 0; border-bottom:2px solid transparent; }
+    .site-nav a:hover, .site-nav a.active { color:var(--accent); border-bottom-color:var(--accent); }
+    .hero { background:var(--bg-alt); border-bottom:1px solid var(--line); padding:56px 0 48px; }
+    h1 { font-size:clamp(1.8rem,4vw,2.5rem); line-height:1.2; letter-spacing:-.02em; margin:0 0 16px; }
+    .lede { font-size:1.08rem; color:var(--ink-soft); max-width:62ch; margin:0; }
+    section { padding:56px 0; }
+    section + section { border-top:1px solid var(--line); }
+    h2 { font-size:clamp(1.35rem,2.6vw,1.7rem); letter-spacing:-.017em; margin:0 0 10px; }
+    h3 { font-size:1.03rem; margin:0 0 8px; letter-spacing:-.01em; }
+    .section-intro { color:var(--ink-soft); max-width:62ch; margin:0 0 34px; }
+    .faq-group { margin-bottom:38px; }
+    .faq-group h2 { font-size:1.15rem; color:var(--accent); margin-bottom:4px; }
+    .faq-item { border-bottom:1px solid var(--line); padding:20px 0; }
+    .faq-group .faq-item:first-of-type { border-top:1px solid var(--line); margin-top:12px; }
+    .faq-item p { margin:0; color:var(--ink-soft); font-size:.97rem; max-width:80ch; }
+    .form-grid { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+    .field { display:flex; flex-direction:column; gap:7px; }
+    .field.full { grid-column:1/-1; }
+    label { font-size:.86rem; font-weight:600; color:var(--ink-soft); }
+    input, select, textarea { width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:8px; font-size:1rem; font-family:inherit; color:var(--ink); background:var(--bg); outline:none; }
+    input:focus, select:focus, textarea:focus { border-color:var(--accent); }
+    textarea { min-height:130px; resize:vertical; }
+    .hint { font-size:.82rem; color:var(--ink-soft); }
+    .btn { display:inline-block; padding:13px 26px; border-radius:var(--radius); font-weight:600; font-size:.95rem; text-decoration:none; border:none; cursor:pointer; font-family:inherit; }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-primary:hover { background:#0a5555; }
+    .form-note { margin-top:18px; padding:16px 18px; background:var(--accent-soft); border-radius:8px; font-size:.9rem; color:var(--ink); }
+    .site-footer { background:var(--bg-alt); border-top:1px solid var(--line); padding:36px 0; font-size:.88rem; color:var(--ink-soft); text-align:center; }
+    .site-footer a { color:var(--accent); text-decoration:none; }
+    @media (max-width:600px){ body{font-size:16px;} section{padding:44px 0;} }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark"></span>Sensor Selection Guide</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tools.html">Tools</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="checklist.html">SEO Checklist</a></li>
+          <li><a href="faq.html" class="active">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <h1>Frequently Asked Questions &amp; Feedback</h1>
+        <p class="lede">The questions that come up most often when choosing a sensor, plus a way to tell us what is wrong, missing or unclear.</p>
+      </div>
+    </div>
+
+    <section id="faq">
+      <div class="wrap">
+
+        <div class="faq-group">
+          <h2>Measurement and specifications</h2>
+
+          <div class="faq-item">
+            <h3>What is the difference between sensor accuracy and resolution?</h3>
+            <p>Resolution is the smallest change a sensor can report. Accuracy is how close that report is to the true value. A sensor can have 16-bit resolution and still be off by two degrees, so both specifications must be checked against the requirement.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Is a more expensive sensor always more accurate?</h3>
+            <p>No. Price usually reflects packaging, calibration effort or interface complexity rather than measurement accuracy alone. A low-cost digital sensor with an integrated ADC can outperform an analog sensor whose signal conditioning is poorly designed.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Why does battery life matter more than headline accuracy in IoT designs?</h3>
+            <p>Because average current, not peak accuracy, usually decides whether a node is deployable. A sensor that is accurate to 0.1 degrees but draws 20 mA continuously cannot run for a year on a coin cell, while a 0.5 degree sensor sampling once a minute can.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>What does 1 LSB mean and why does it limit my sensor reading?</h3>
+            <p>One LSB is the voltage represented by the smallest step of an analog-to-digital converter, equal to the reference voltage divided by 2 to the power of the bit depth, minus one. A sensor whose full-scale output change is smaller than one LSB cannot be resolved, no matter how accurate it is.</p>
+          </div>
+        </div>
+
+        <div class="faq-group">
+          <h2>Choosing a part</h2>
+
+          <div class="faq-item">
+            <h3>Should I choose a sensor by interface first?</h3>
+            <p>Interface is a reasonable first filter when the microcontroller is already fixed, because it decides whether the part can be used at all. Among the remaining options, accuracy, range and response time should drive the decision.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>How do I choose between a thermocouple, an RTD, a thermistor and a digital temperature sensor?</h3>
+            <p>Thermocouples cover the widest range and are fastest but need cold-junction compensation. RTDs such as PT100 are the most accurate over a wide range. Thermistors are cheap and sensitive but non-linear and limited in range. Digital sensors such as the DS18B20 trade accuracy for a one-wire interface and no analog design work.</p>
+          </div>
+        </div>
+
+        <div class="faq-group">
+          <h2>Wiring and integration</h2>
+
+          <div class="faq-item">
+            <h3>Can I connect a 5 V sensor to a 3.3 V microcontroller?</h3>
+            <p>Only with level shifting. A 5 V digital output can exceed the absolute maximum rating of a 3.3 V input. Use a level shifter or a resistor divider for outputs, and check whether the sensor input accepts 3.3 V logic before wiring it directly.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>How do I connect two I2C sensors that share the same address?</h3>
+            <p>Use a bus multiplexer such as the TCA9548A, or select parts that expose an address pin. Some sensors also allow the address to be changed in registers, which is cheaper than adding a multiplexer if the part supports it.</p>
+          </div>
+        </div>
+
+        <div class="faq-group">
+          <h2>About this site</h2>
+
+          <div class="faq-item">
+            <h3>Is this site affiliated with any sensor manufacturer?</h3>
+            <p>No. This is an educational resource built as a graduate course project. It does not sell hardware, and specifications are taken from publicly available manufacturer datasheets.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>How can I suggest a correction or ask a question?</h3>
+            <p>Use the feedback form on this page. Include the page name and the specification you believe is wrong, together with a datasheet reference if possible.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="feedback">
+      <div class="wrap">
+        <h2>Send feedback</h2>
+        <p class="section-intro">Found an error, a missing case, or something badly explained? Tell us. Fields marked with an asterisk are required.</p>
+
+        <form id="feedback-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="fb-name">Your name (optional)</label>
+              <input type="text" id="fb-name" name="name" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="fb-role">I am a *</label>
+              <select id="fb-role" name="role" required>
+                <option value="">Select one</option>
+                <option>Engineering student</option>
+                <option>Hardware engineer</option>
+                <option>Hobbyist / maker</option>
+                <option>Lecturer</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fb-page">Page you are commenting on</label>
+              <input type="text" id="fb-page" name="page" placeholder="e.g. tools.html">
+            </div>
+            <div class="field">
+              <label for="fb-rating">How useful was the page? *</label>
+              <select id="fb-rating" name="rating" required>
+                <option value="">Select one</option>
+                <option>5 - Very useful</option>
+                <option>4 - Useful</option>
+                <option>3 - Average</option>
+                <option>2 - Not very useful</option>
+                <option>1 - Not useful at all</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="fb-message">Your message *</label>
+              <textarea id="fb-message" name="message" required placeholder="What is wrong or missing? Please include a datasheet reference if you are reporting a specification."></textarea>
+            </div>
+            <div class="field full">
+              <button type="submit" class="btn btn-primary">Send feedback</button>
+              <span class="hint">Your message opens in your own email client - no data is stored on this site.</span>
+            </div>
+          </div>
+        </form>
+
+        <div id="form-status" class="form-note" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Sensor Selection Guide &mdash; an educational resource. &copy; 2026</p>
+      <p><a href="index.html">Home</a> &middot; <a href="tools.html">Tools</a> &middot; <a href="blog.html">Blog</a> &middot; <a href="checklist.html">SEO Checklist</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // 静态站没有后端，反馈表单用 mailto 提交。
+    // 想换成真实收集：去 formspree.io 注册，把下面 MAIL_ADDRESS 换成你的邮箱，
+    // 或者改成 <form action="https://formspree.io/f/你的ID" method="POST">。
+    var MAIL_ADDRESS = "REPLACE_ME@example.com";
+
+    document.getElementById('feedback-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var status = document.getElementById('form-status');
+      var role = document.getElementById('fb-role').value;
+      var rating = document.getElementById('fb-rating').value;
+      var message = document.getElementById('fb-message').value.trim();
+      var name = document.getElementById('fb-name').value.trim();
+      var page = document.getElementById('fb-page').value.trim();
+
+      if (!role || !rating || !message) {
+        status.hidden = false;
+        status.textContent = 'Please fill in the required fields: role, rating and message.';
+        return;
+      }
+
+      var subject = 'Feedback on Sensor Selection Guide' + (page ? ' - ' + page : '');
+      var body = 'Name: ' + (name || '(not given)') + '\n'
+               + 'Role: ' + role + '\n'
+               + 'Page: ' + (page || '(not given)') + '\n'
+               + 'Rating: ' + rating + '\n\n'
+               + message;
+
+      window.location.href = 'mailto:' + MAIL_ADDRESS
+        + '?subject=' + encodeURIComponent(subject)
+        + '&body=' + encodeURIComponent(body);
+
+      status.hidden = false;
+      status.textContent = 'Your email client is opening with the message prepared. Send it to complete the feedback.';
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>

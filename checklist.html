@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Audit Checklist | Sensor Selection Guide</title>
+  <meta name="description" content="A 34-point SEO audit checklist for static sites: crawlability, on-page elements, structured data, content quality, measurement and AI readiness. Tick items as you fix them.">
+  <link rel="canonical" href="https://laundeisi.github.io/https-lbs.github.io/checklist.html">
+
+  <meta property="og:title" content="SEO Audit Checklist">
+  <meta property="og:description" content="A 34-point SEO audit checklist for static sites, with progress saved in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://laundeisi.github.io/https-lbs.github.io/checklist.html">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "SEO Audit Checklist",
+    "description": "A 34-point SEO audit checklist covering crawlability, on-page optimisation, structured data, content quality, measurement and AI readiness.",
+    "url": "https://laundeisi.github.io/https-lbs.github.io/checklist.html"
+  }
+  </script>
+
+  <style>
+    :root { --ink:#16202b; --ink-soft:#4a5a6a; --line:#dde4ea; --bg:#fff; --bg-alt:#f5f8fa; --accent:#0d6b6b; --accent-soft:#e6f2f2; --radius:10px; --maxw:940px; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size:17px; line-height:1.65; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; }
+    .wrap { max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+    .site-header { border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(255,255,255,.94); backdrop-filter:blur(8px); z-index:10; }
+    .site-header .wrap { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:68px; max-width:1040px; flex-wrap:wrap; }
+    .brand { font-weight:700; font-size:1.02rem; color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:10px; }
+    .brand-mark { width:26px; height:26px; border-radius:6px; background:var(--accent); display:grid; place-items:center; }
+    .site-nav ul { display:flex; gap:20px; list-style:none; margin:0; padding:0; flex-wrap:wrap; }
+    .site-nav a { color:var(--ink-soft); text-decoration:none; font-size:.92rem; font-weight:500; padding:4px 0; border-bottom:2px solid transparent; }
+    .site-nav a:hover, .site-nav a.active { color:var(--accent); border-bottom-color:var(--accent); }
+    .hero { background:var(--bg-alt); border-bottom:1px solid var(--line); padding:54px 0 44px; }
+    h1 { font-size:clamp(1.8rem,4vw,2.4rem); line-height:1.2; letter-spacing:-.02em; margin:0 0 14px; }
+    .lede { font-size:1.06rem; color:var(--ink-soft); max-width:64ch; margin:0; }
+    section { padding:44px 0; }
+    h2 { font-size:1.2rem; color:var(--accent); margin:0 0 4px; letter-spacing:-.01em; }
+    .group-note { font-size:.88rem; color:var(--ink-soft); margin:0 0 16px; }
+    .progress-shell { position:sticky; top:68px; z-index:9; background:var(--bg); border:1px solid var(--line); border-radius:var(--radius); padding:16px 20px; margin:28px 0 8px; }
+    .progress-top { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; font-size:.9rem; font-weight:600; }
+    .bar { height:8px; background:var(--bg-alt); border-radius:99px; overflow:hidden; margin-top:10px; }
+    .bar-fill { height:100%; width:0; background:var(--accent); transition:width .25s ease; }
+    .item { display:flex; gap:13px; align-items:flex-start; padding:13px 0; border-bottom:1px solid var(--line); }
+    .item:first-of-type { border-top:1px solid var(--line); }
+    .item input { width:19px; height:19px; margin:3px 0 0; accent-color:var(--accent); flex:none; cursor:pointer; }
+    .item label { cursor:pointer; font-size:.97rem; }
+    .item label strong { font-weight:600; }
+    .item .why { display:block; color:var(--ink-soft); font-size:.87rem; margin-top:3px; }
+    .item input:checked + label { color:var(--ink-soft); }
+    .item input:checked + label strong { text-decoration:line-through; text-decoration-thickness:1px; }
+    .actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:26px; }
+    .btn { padding:12px 22px; border-radius:var(--radius); font-weight:600; font-size:.93rem; border:1px solid var(--line); background:var(--bg); color:var(--ink); cursor:pointer; font-family:inherit; }
+    .btn:hover { border-color:var(--accent); color:var(--accent); }
+    .btn-primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .btn-primary:hover { background:#0a5555; color:#fff; }
+    .site-footer { background:var(--bg-alt); border-top:1px solid var(--line); padding:34px 0; font-size:.88rem; color:var(--ink-soft); text-align:center; }
+    .site-footer a { color:var(--accent); text-decoration:none; }
+    @media (max-width:600px){ body{font-size:16px;} .progress-shell{top:0;} }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark"></span>Sensor Selection Guide</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tools.html">Tools</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="checklist.html" class="active">SEO Checklist</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <h1>SEO Audit Checklist</h1>
+        <p class="lede">Thirty-four checks that separate a site that merely exists from a site that can be crawled, understood, ranked and measured. Tick an item when it is fixed on your own site; progress is stored in this browser only.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="progress-shell">
+        <div class="progress-top">
+          <span id="progress-text">0 of 34 completed</span>
+          <span id="progress-pct">0%</span>
+        </div>
+        <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <h2>A. Crawlability and indexing</h2>
+        <p class="group-note">Can a search engine reach the pages at all?</p>
+
+        <div class="item"><input type="checkbox" id="c1" data-key="c1"><label for="c1"><strong>robots.txt exists at the site root</strong><span class="why">It must return HTTP 200 with Content-Type text/plain, not an HTML error page.</span></label></div>
+        <div class="item"><input type="checkbox" id="c2" data-key="c2"><label for="c2"><strong>No stray Disallow rule blocks the whole site</strong><span class="why">A single misplaced <code>Disallow: /</code> deindexes everything. Check before publishing.</span></label></div>
+        <div class="item"><input type="checkbox" id="c3" data-key="c3"><label for="c3"><strong>sitemap.xml lists only pages that return 200</strong><span class="why">Dead URLs in a sitemap are reported as errors and waste crawl budget.</span></label></div>
+        <div class="item"><input type="checkbox" id="c4" data-key="c4"><label for="c4"><strong>robots.txt points at the sitemap</strong><span class="why">The <code>Sitemap:</code> line is how a crawler discovers the file without guessing.</span></label></div>
+        <div class="item"><input type="checkbox" id="c5" data-key="c5"><label for="c5"><strong>Search Console property verified</strong><span class="why">Ownership proof is the precondition for every other diagnostic.</span></label></div>
+        <div class="item"><input type="checkbox" id="c6" data-key="c6"><label for="c6"><strong>Sitemap submitted and status is Success</strong><span class="why">Submission is not the same as acceptance; check the status column, not the form.</span></label></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>B. On-page elements</h2>
+        <p class="group-note">Does each page say clearly what it is about?</p>
+
+        <div class="item"><input type="checkbox" id="c7" data-key="c7"><label for="c7"><strong>Unique title on every page, 50-60 characters</strong><span class="why">Duplicates compete with each other; truncation cuts the keyword out.</span></label></div>
+        <div class="item"><input type="checkbox" id="c8" data-key="c8"><label for="c8"><strong>Unique meta description, 120-160 characters</strong><span class="why">Not a ranking factor, but it is the click-through copy.</span></label></div>
+        <div class="item"><input type="checkbox" id="c9" data-key="c9"><label for="c9"><strong>Exactly one h1 per page, containing the primary phrase</strong><span class="why">Two h1 elements flatten the document outline.</span></label></div>
+        <div class="item"><input type="checkbox" id="c10" data-key="c10"><label for="c10"><strong>Heading levels never skip</strong><span class="why">h1 to h2 to h3. Skipping breaks the outline screen readers rely on.</span></label></div>
+        <div class="item"><input type="checkbox" id="c11" data-key="c11"><label for="c11"><strong>Every page declares an absolute canonical URL</strong><span class="why">A canonical pointing at a dead address tells Google the real page is missing.</span></label></div>
+        <div class="item"><input type="checkbox" id="c12" data-key="c12"><label for="c12"><strong>URLs are lowercase, hyphenated and readable</strong><span class="why"><code>/ds18b20-vs-pt100.html</code> beats <code>/?p=1833</code>.</span></label></div>
+        <div class="item"><input type="checkbox" id="c13" data-key="c13"><label for="c13"><strong>Images have descriptive alt text</strong><span class="why">Decorative images take an empty alt, not a keyword dump.</span></label></div>
+        <div class="item"><input type="checkbox" id="c14" data-key="c14"><label for="c14"><strong>Internal links use descriptive anchor text</strong><span class="why">"Read the DS18B20 comparison" carries context; "click here" carries none.</span></label></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>C. Structured data</h2>
+        <p class="group-note">Does the machine-readable layer match the visible page?</p>
+
+        <div class="item"><input type="checkbox" id="c15" data-key="c15"><label for="c15"><strong>WebSite or WebPage schema on the home page</strong><span class="why">Establishes the site entity and its name.</span></label></div>
+        <div class="item"><input type="checkbox" id="c16" data-key="c16"><label for="c16"><strong>FAQPage schema matches the visible answers exactly</strong><span class="why">Mismatched schema is treated as spam, not as an enhancement.</span></label></div>
+        <div class="item"><input type="checkbox" id="c17" data-key="c17"><label for="c17"><strong>BlogPosting schema on articles, with both dates</strong><span class="why">datePublished and dateModified are separate signals.</span></label></div>
+        <div class="item"><input type="checkbox" id="c18" data-key="c18"><label for="c18"><strong>Validated in Rich Results Test with no errors</strong><span class="why">Screenshot the result; "I wrote schema" is unverifiable without it.</span></label></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>D. Content and E-E-A-T</h2>
+        <p class="group-note">Would a reader trust this page over the manufacturer's own?</p>
+
+        <div class="item"><input type="checkbox" id="c19" data-key="c19"><label for="c19"><strong>At least three pages of substantive content</strong><span class="why">Thin sites with two pages rarely rank for competitive phrases.</span></label></div>
+        <div class="item"><input type="checkbox" id="c20" data-key="c20"><label for="c20"><strong>Author box with name and affiliation on articles</strong><span class="why">Expertise is a documented signal, not an implicit one.</span></label></div>
+        <div class="item"><input type="checkbox" id="c21" data-key="c21"><label for="c21"><strong>Claims link to primary sources</strong><span class="why">Specifications should point at the datasheet, not at another blog.</span></label></div>
+        <div class="item"><input type="checkbox" id="c22" data-key="c22"><label for="c22"><strong>Visible "last updated" date</strong><span class="why">And it must match dateModified in the schema.</span></label></div>
+        <div class="item"><input type="checkbox" id="c23" data-key="c23"><label for="c23"><strong>Each page answers one clear search intent</strong><span class="why">One page, one job. Mixed intent pages rank for neither.</span></label></div>
+        <div class="item"><input type="checkbox" id="c24" data-key="c24"><label for="c24"><strong>Target phrase appears naturally, not stuffed</strong><span class="why">If the phrase appears more often than a reader would say it, cut it.</span></label></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>E. Measurement and performance</h2>
+        <p class="group-note">Can you prove any of the above with numbers?</p>
+
+        <div class="item"><input type="checkbox" id="c25" data-key="c25"><label for="c25"><strong>Analytics counter installed on every page</strong><span class="why">A counter on the home page only measures nothing useful.</span></label></div>
+        <div class="item"><input type="checkbox" id="c26" data-key="c26"><label for="c26"><strong>A second, independent counter implemented</strong><span class="why">Two sources let you detect when one silently breaks.</span></label></div>
+        <div class="item"><input type="checkbox" id="c27" data-key="c27"><label for="c27"><strong>PageSpeed Insights score recorded</strong><span class="why">Take the mobile score; that is the one that matches real traffic.</span></label></div>
+        <div class="item"><input type="checkbox" id="c28" data-key="c28"><label for="c28"><strong>Core Web Vitals within thresholds</strong><span class="why">LCP under 2.5 s, CLS under 0.1, INP under 200 ms.</span></label></div>
+        <div class="item"><input type="checkbox" id="c29" data-key="c29"><label for="c29"><strong>HTTPS active with no mixed content</strong><span class="why">One http:// asset downgrades the padlock and the trust signal.</span></label></div>
+        <div class="item"><input type="checkbox" id="c30" data-key="c30"><label for="c30"><strong>Layout checked at 375 px width</strong><span class="why">Tables and code blocks are the usual overflow offenders.</span></label></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>F. AI and answer-engine readiness</h2>
+        <p class="group-note">Will this page be quotable when the answer is generated?</p>
+
+        <div class="item"><input type="checkbox" id="c31" data-key="c31"><label for="c31"><strong>llms.txt published at the site root</strong><span class="why">A Markdown summary of the site: purpose, pages, key facts, citation format.</span></label></div>
+        <div class="item"><input type="checkbox" id="c32" data-key="c32"><label for="c32"><strong>Retrieval AI crawlers explicitly allowed</strong><span class="why">Search and answer agents are separate from training crawlers; decide each on purpose.</span></label></div>
+        <div class="item"><input type="checkbox" id="c33" data-key="c33"><label for="c33"><strong>Key facts stated in the first 200 words</strong><span class="why">Extractable opening paragraphs are what get quoted.</span></label></div>
+        <div class="item"><input type="checkbox" id="c34" data-key="c34"><label for="c34"><strong>Site registered in Yandex Webmaster</strong><span class="why">In this region it is the primary index, not a secondary one.</span></label></div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="print-btn" type="button">Print / save as PDF</button>
+          <button class="btn" id="reset-btn" type="button">Reset all</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Sensor Selection Guide &mdash; an educational resource. &copy; 2026</p>
+      <p><a href="index.html">Home</a> &middot; <a href="tools.html">Tools</a> &middot; <a href="blog.html">Blog</a> &middot; <a href="faq.html">FAQ</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var STORE = 'seoChecklistState';
+      var boxes = Array.prototype.slice.call(document.querySelectorAll('.item input[type=checkbox]'));
+      var total = boxes.length;
+      var text = document.getElementById('progress-text');
+      var pct = document.getElementById('progress-pct');
+      var fill = document.getElementById('bar-fill');
+
+      function load() {
+        try { return JSON.parse(localStorage.getItem(STORE) || '{}'); } catch (e) { return {}; }
+      }
+      function save(state) {
+        try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {}
+      }
+      function render() {
+        var done = boxes.filter(function (b) { return b.checked; }).length;
+        var p = Math.round((done / total) * 100);
+        text.textContent = done + ' of ' + total + ' completed';
+        pct.textContent = p + '%';
+        fill.style.width = p + '%';
+      }
+
+      var state = load();
+      boxes.forEach(function (b) { b.checked = !!state[b.dataset.key]; });
+      render();
+
+      boxes.forEach(function (b) {
+        b.addEventListener('change', function () {
+          var s = load();
+          if (b.checked) { s[b.dataset.key] = true; } else { delete s[b.dataset.key]; }
+          save(s);
+          render();
+        });
+      });
+
+      document.getElementById('reset-btn').addEventListener('click', function () {
+        save({});
+        boxes.forEach(function (b) { b.checked = false; });
+        render();
+      });
+
+      document.getElementById('print-btn').addEventListener('click', function () { window.print(); });
+    })();
+  </script>
+
+</body>
+</html>

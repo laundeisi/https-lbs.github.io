@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ultrasonic vs Infrared vs Laser: Ranging Sensor Comparison</title>
+  <meta name="description" content="Ultrasonic, infrared or laser? Compare ranging sensors by range, accuracy, beam angle and surface dependence, and see what each technology fails at.">
+  <link rel="canonical" href="https://laundeisi.github.io/https-lbs.github.io/post-ranging-sensors.html">
+
+  <meta property="og:title" content="Ultrasonic vs Infrared vs Laser: Ranging Sensor Comparison">
+  <meta property="og:description" content="How the three common ranging technologies differ, and the failure mode of each.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://laundeisi.github.io/https-lbs.github.io/post-ranging-sensors.html">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Ultrasonic vs Infrared vs Laser: Ranging Sensor Comparison",
+    "description": "A comparison of ultrasonic, infrared and laser ranging sensors by range, accuracy, beam angle, update rate and surface dependence, including the characteristic failure mode of each technology.",
+    "datePublished": "2026-11-28",
+    "dateModified": "2026-11-28",
+    "author": { "@type": "Person", "name": "Course project author", "affiliation": { "@type": "Organization", "name": "Graduate SEO course project" } },
+    "publisher": { "@type": "Organization", "name": "Sensor Selection Guide", "url": "https://laundeisi.github.io/https-lbs.github.io/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://laundeisi.github.io/https-lbs.github.io/post-ranging-sensors.html" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which ranging sensor is most accurate?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Time-of-flight laser modules are the most accurate and repeatable, typically to a few millimetres. Ultrasonic sensors are usually accurate to a centimetre or so but vary with temperature. Infrared proximity sensors are the least linear, because their output depends on the reflectivity of the target." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does my ultrasonic sensor give wrong readings on soft materials?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Ultrasonic ranging depends on reflected sound. Soft, porous or angled surfaces absorb or scatter the echo, so the sensor either reports no target or reports a shorter distance from a secondary echo. Hard flat surfaces at a right angle give the most reliable results." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can an infrared sensor measure distance accurately?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Only approximately. Most inexpensive infrared modules estimate distance from the angle of the reflected beam, which depends on the target's reflectivity and colour. They are better treated as proximity detectors with a rough distance output." }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://laundeisi.github.io/https-lbs.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://laundeisi.github.io/https-lbs.github.io/blog.html" },
+      { "@type": "ListItem", "position": 3, "name": "Ranging Sensor Comparison", "item": "https://laundeisi.github.io/https-lbs.github.io/post-ranging-sensors.html" }
+    ]
+  }
+  </script>
+
+  <style>
+    :root { --ink:#16202b; --ink-soft:#4a5a6a; --line:#dde4ea; --bg:#fff; --bg-alt:#f5f8fa; --accent:#0d6b6b; --accent-soft:#e6f2f2; --radius:10px; --maxw:820px; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size:17px; line-height:1.7; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; }
+    .wrap { max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+    .site-header { border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(255,255,255,.94); backdrop-filter:blur(8px); z-index:10; }
+    .site-header .wrap { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:68px; max-width:1040px; flex-wrap:wrap; }
+    .brand { font-weight:700; font-size:1.02rem; color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:10px; }
+    .brand-mark { width:26px; height:26px; border-radius:6px; background:var(--accent); display:grid; place-items:center; }
+    .site-nav ul { display:flex; gap:20px; list-style:none; margin:0; padding:0; flex-wrap:wrap; }
+    .site-nav a { color:var(--ink-soft); text-decoration:none; font-size:.92rem; font-weight:500; padding:4px 0; border-bottom:2px solid transparent; }
+    .site-nav a:hover, .site-nav a.active { color:var(--accent); border-bottom-color:var(--accent); }
+    .crumb { font-size:.84rem; color:var(--ink-soft); padding:22px 0 0; }
+    .crumb ol { list-style:none; display:flex; gap:8px; padding:0; margin:0; flex-wrap:wrap; }
+    .crumb a { color:var(--ink-soft); text-decoration:none; }
+    .crumb a:hover { color:var(--accent); }
+    .crumb li + li::before { content:"/"; margin-right:8px; color:#b9cdd6; }
+    article { padding:18px 0 50px; }
+    h1 { font-size:clamp(1.75rem,3.8vw,2.3rem); line-height:1.22; letter-spacing:-.02em; margin:14px 0 12px; }
+    .byline { font-size:.88rem; color:var(--ink-soft); margin:0 0 28px; padding-bottom:20px; border-bottom:1px solid var(--line); }
+    h2 { font-size:1.28rem; letter-spacing:-.015em; margin:38px 0 12px; }
+    h3 { font-size:1.04rem; margin:26px 0 8px; }
+    p { margin:0 0 16px; }
+    ul { margin:0 0 16px; padding-left:22px; }
+    li { margin-bottom:8px; }
+    .table-scroll { overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); margin:20px 0 26px; }
+    table { width:100%; border-collapse:collapse; font-size:.92rem; min-width:640px; }
+    caption { text-align:left; padding:14px 18px; font-size:.83rem; color:var(--ink-soft); background:var(--bg-alt); border-bottom:1px solid var(--line); }
+    thead th { text-align:left; background:var(--bg-alt); font-size:.77rem; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft); padding:12px 16px; border-bottom:1px solid var(--line); }
+    tbody th { text-align:left; font-weight:600; padding:12px 16px; border-bottom:1px solid var(--line); width:26%; }
+    tbody td { padding:12px 16px; border-bottom:1px solid var(--line); color:var(--ink-soft); }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom:none; }
+    .author { background:var(--bg-alt); border:1px solid var(--line); border-radius:var(--radius); padding:22px 24px; margin:44px 0 0; font-size:.92rem; }
+    .author h2 { font-size:1rem; margin:0 0 8px; }
+    .author p { margin:0 0 10px; color:var(--ink-soft); }
+    .author ul { margin:0; padding-left:20px; }
+    .author a { color:var(--accent); }
+    .site-footer { background:var(--bg-alt); border-top:1px solid var(--line); padding:34px 0; font-size:.88rem; color:var(--ink-soft); text-align:center; }
+    .site-footer a { color:var(--accent); text-decoration:none; }
+    @media (max-width:600px){ body{font-size:16px;} }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark"></span>Sensor Selection Guide</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tools.html">Tools</a></li>
+          <li><a href="blog.html" class="active">Blog</a></li>
+          <li><a href="checklist.html">SEO Checklist</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li aria-current="page">Ranging Sensor Comparison</li>
+      </ol>
+    </nav>
+
+    <article>
+      <h1>Ultrasonic vs Infrared vs Laser: Choosing a Ranging Sensor</h1>
+      <p class="byline">Published <time datetime="2026-11-28">28 November 2026</time> &middot; Distance sensors &middot; 6 min read</p>
+
+      <p>All three technologies answer the same question - how far away is that surface - and they fail in completely different ways. That difference, not the headline range figure, is what decides most real installations. A sensor that reports a confident wrong number is worse than one that reports nothing, because the failure is invisible until the machine behaves strangely.</p>
+
+      <h2>The comparison</h2>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Ultrasonic, infrared and laser ranging compared</caption>
+          <thead>
+            <tr><th scope="col">Property</th><th scope="col">Ultrasonic</th><th scope="col">Infrared</th><th scope="col">Laser (ToF)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Typical range</th><td>0.02 to 4 m</td><td>0.02 to 0.8 m</td><td>0.05 to 12 m or more</td></tr>
+            <tr><th scope="row">Accuracy</th><td>Around 1 cm</td><td>Rough, non-linear</td><td>Millimetres</td></tr>
+            <tr><th scope="row">Beam</th><td>Wide, 15&deg; or more</td><td>Moderate, 10-30&deg;</td><td>Very narrow, a few degrees</td></tr>
+            <tr><th scope="row">Output</th><td>Time of flight, trigger/echo or I2C</td><td>Analog voltage or digital threshold</td><td>I2C or UART, direct distance</td></tr>
+            <tr><th scope="row">Update rate</th><td>Slower, limited by sound speed</td><td>Fast</td><td>Fast, tens of Hz</td></tr>
+            <tr><th scope="row">Depends on target surface</th><td>Strongly: soft and angled surfaces fail</td><td>Strongly: colour and reflectivity change the reading</td><td>Weakly: needs some diffuse reflection</td></tr>
+            <tr><th scope="row">Typical cost</th><td>Low</td><td>Very low</td><td>Higher</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>How ultrasonic fails</h2>
+      <p>Ultrasonic ranging times an echo. The consequence is that anything which absorbs or scatters the echo looks like empty space: curtains, foam, clothing, and any surface at a steep angle. A wide beam also means the sensor reports the nearest object inside a cone rather than the object you aimed at, so a raised edge or a side wall can dominate the reading without appearing in the design at all.</p>
+      <p>It still earns its place where the target is hard, flat and close, and where the wide beam is a feature - detecting a human presence, checking a tank level, or guarding a robot bumper.</p>
+
+      <h2>How infrared fails</h2>
+      <p>Inexpensive infrared modules infer distance from the angle at which the reflected beam arrives. That angle depends on the reflectivity of the target, so a white wall and a black mat at the same distance produce different numbers. Treat these parts as proximity detectors with a rough distance output, not as measuring instruments. They are excellent for line following, edge detection and short-range triggering, and unsuitable for anything that needs a distance value in a datasheet table.</p>
+
+      <h2>How laser time-of-flight fails</h2>
+      <p>A time-of-flight laser module measures the travel time of a light pulse directly, which is why its accuracy holds up across the range and why the beam is narrow enough to target a specific object. Its limitations are optical: a very dark surface or a transparent one returns too little light, and direct sunlight can overwhelm the receiver. Field of view also matters - the narrow beam means a small target can be missed entirely if the aim is off by a few centimetres at range.</p>
+
+      <h2>Choosing, in practice</h2>
+      <ul>
+        <li><strong>Level or presence detection in a tank or bin:</strong> ultrasonic, because it works through the air gap and does not care about the colour of the contents.</li>
+        <li><strong>Obstacle avoidance on a small robot:</strong> ultrasonic for the wide cone, or a laser module if the geometry is tight and the budget allows.</li>
+        <li><strong>Line following, edge detection, short-range triggering:</strong> infrared, which is the cheapest part that does the job.</li>
+        <li><strong>Measuring a distance that goes into a report:</strong> laser time-of-flight. Nothing cheaper produces a number worth writing down.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+
+      <h3>Which ranging sensor is most accurate?</h3>
+      <p>Time-of-flight laser modules are the most accurate and repeatable, typically to a few millimetres. Ultrasonic sensors are usually accurate to about a centimetre and vary with temperature. Infrared proximity sensors are the least linear, because their output depends on the reflectivity of the target.</p>
+
+      <h3>Why does my ultrasonic sensor give wrong readings on soft materials?</h3>
+      <p>Ultrasonic ranging depends on reflected sound. Soft, porous or angled surfaces absorb or scatter the echo, so the sensor either reports no target or reports a shorter distance from a secondary echo.</p>
+
+      <h3>Can an infrared sensor measure distance accurately?</h3>
+      <p>Only approximately. Most inexpensive infrared modules estimate distance from the angle of the reflected beam, which depends on the target's reflectivity and colour. They are better treated as proximity detectors.</p>
+
+      <aside class="author" aria-label="About the author and sources">
+        <h2>About this article</h2>
+        <p>Written as part of a graduate course project on search engine optimization and technical writing. Ranges and accuracies quoted are typical values for common hobby and industrial modules, not guarantees for any specific part.</p>
+        <h3>Sources</h3>
+        <ul>
+          <li><a href="https://www.st.com/resource/en/datasheet/vl53l0x.pdf" target="_blank" rel="nofollow noopener">STMicroelectronics VL53L0X time-of-flight ranging datasheet</a></li>
+          <li><a href="https://www.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf" target="_blank" rel="nofollow noopener">HC-SR04 ultrasonic module datasheet</a></li>
+          <li><a href="https://www.vishay.com/docs/83760/tcr1000.pdf" target="_blank" rel="nofollow noopener">Vishay TCRT1000 reflective optical sensor datasheet</a></li>
+        </ul>
+        <p style="margin-top:14px"><a href="blog.html">&larr; All posts</a></p>
+      </aside>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Sensor Selection Guide &mdash; an educational resource. &copy; 2026</p>
+      <p><a href="index.html">Home</a> &middot; <a href="tools.html">Tools</a> &middot; <a href="checklist.html">SEO Checklist</a> &middot; <a href="faq.html">FAQ</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

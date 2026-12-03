@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- SEO 优化：标题与描述 -->
   <title>Sensor Selection Guide: How to Choose the Right Sensor</title>
   <meta name="description" content="A practical guide on sensor selection. Learn how to choose a sensor for Arduino, compare DS18B20 vs PT100 accuracy, and check ultrasonic vs infrared distance sensor specs.">
   <link rel="canonical" href="https://laundeisi.github.io/https-lbs.github.io/">
   <meta name="google-site-verification" content="u9z0NgIMroKY4KElBO81hk2uUR0pCIUpEo60aUShbEc" />
+
   <meta property="og:title" content="Sensor Selection Guide: How to Choose the Right Sensor">
   <meta property="og:description" content="A practical guide on sensor selection. Learn how to choose a sensor for Arduino, compare DS18B20 vs PT100 accuracy, and check ultrasonic vs infrared distance sensor specs.">
   <meta property="og:type" content="website">
@@ -22,7 +24,7 @@
   }
   </script>
 
-  <!-- Yandex.Metrika counter -->
+  <!-- Yandex.Metrika counter (已完美整合) -->
   <script type="text/javascript">
       (function(m,e,t,r,i,k,a){
           m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
@@ -63,6 +65,7 @@
 
     .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
 
+    /* Header */
     .site-header { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(255,255,255,0.94); backdrop-filter: blur(8px); z-index: 10; }
     .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; flex-wrap: wrap; }
     .brand { font-weight: 700; font-size: 1.02rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 10px; }
@@ -72,6 +75,7 @@
     .site-nav a { color: var(--ink-soft); text-decoration: none; font-size: 0.92rem; font-weight: 500; padding: 4px 0; border-bottom: 2px solid transparent; }
     .site-nav a:hover, .site-nav a:focus-visible { color: var(--accent); border-bottom-color: var(--accent); }
 
+    /* Hero */
     .hero { background: var(--bg-alt); border-bottom: 1px solid var(--line); padding: 72px 0 64px; }
     .eyebrow { display: inline-block; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 5px 11px; border-radius: 999px; margin-bottom: 22px; }
     h1 { font-size: clamp(1.95rem, 4.4vw, 2.85rem); line-height: 1.18; letter-spacing: -0.022em; margin: 0 0 20px; max-width: 22ch; }
@@ -83,11 +87,13 @@
     .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
     .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
+    /* Sections */
     section { padding: 64px 0; }
     section + section { border-top: 1px solid var(--line); }
     h2 { font-size: clamp(1.4rem, 2.6vw, 1.72rem); letter-spacing: -0.017em; line-height: 1.25; margin: 0 0 14px; }
     .section-intro { color: var(--ink-soft); max-width: 62ch; margin: 0 0 38px; }
 
+    /* Cards */
     .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(266px, 1fr)); gap: 22px; }
     .card { border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px 24px; background: var(--bg); display: flex; flex-direction: column; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
     .card:hover { border-color: #b9cdd6; box-shadow: 0 6px 20px rgba(22,32,43,0.06); }
@@ -97,6 +103,7 @@
     .card-link { font-size: 0.9rem; font-weight: 600; color: var(--accent); text-decoration: none; }
     .card-link:hover { text-decoration: underline; }
 
+    /* Table */
     .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
     table { width: 100%; border-collapse: collapse; font-size: 0.93rem; min-width: 620px; }
     caption { text-align: left; padding: 16px 20px; font-size: 0.84rem; color: var(--ink-soft); background: var(--bg-alt); border-bottom: 1px solid var(--line); font-weight: 500; }
@@ -105,11 +112,13 @@
     tbody td { padding: 14px 20px; border-bottom: 1px solid var(--line); color: var(--ink-soft); }
     tbody tr:last-child th, tbody tr:last-child td { border-bottom: none; }
 
+    /* FAQ */
     .faq-item { border-bottom: 1px solid var(--line); padding: 22px 0; }
     .faq-item:first-of-type { border-top: 1px solid var(--line); }
     .faq-item h3 { font-size: 1.02rem; margin: 0 0 8px; letter-spacing: -0.01em; }
     .faq-item p { margin: 0; color: var(--ink-soft); font-size: 0.96rem; max-width: 78ch; }
 
+    /* Footer */
     .site-footer { background: var(--bg-alt); border-top: 1px solid var(--line); padding: 40px 0; font-size: 0.88rem; color: var(--ink-soft); text-align: center; }
     .site-footer p { margin: 0 0 10px; }
     .site-footer a { color: var(--accent); text-decoration: none; }
@@ -138,10 +147,12 @@
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         <ul>
+          <!-- 新增：指向工具页的链接 -->
           <li><a href="tools.html" style="color: var(--accent); font-weight: 700;">Interactive Tools ↗</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="checklist.html">SEO Checklist</a></li>
+          <li><a href="faq.html">FAQ</a></li>
           <li><a href="#categories">Categories</a></li>
-          <li><a href="#criteria">Selection Criteria</a></li>
-          <li><a href="#faq">FAQ</a></li>
         </ul>
       </nav>
     </div>
@@ -151,11 +162,13 @@
     <div class="hero">
       <div class="wrap">
         <span class="eyebrow">Selection Knowledge Base</span>
+        <!-- 植入长尾关键词 -->
         <h1>How to Choose the Right Sensor for Your Project</h1>
         <p class="lede">
           Sensor selection is a trade-off exercise. Whether you are deciding how to choose a sensor for Arduino projects, or comparing DS18B20 vs PT100 accuracy, this site compares technologies by the specifications that actually change a design decision. We also break down options like ultrasonic vs infrared distance sensor modules.
         </p>
         <div class="hero-actions">
+          <!-- 新增：指向工具页的醒目按钮 -->
           <a class="btn btn-primary" href="tools.html">Try Compatibility Checker &rarr;</a>
           <a class="btn btn-ghost" href="#categories">Browse Categories</a>
         </div>
@@ -183,7 +196,7 @@
               Thermocouples, RTDs, thermistors and digital sensors compared by range,
               accuracy and response time.
             </p>
-            <a class="card-link" href="#criteria">Compare criteria &rarr;</a>
+            <a class="card-link" href="post-ds18b20-vs-pt100.html">Read the DS18B20 vs PT100 comparison &rarr;</a>
           </article>
 
           <article class="card">
@@ -201,7 +214,7 @@
               Ultrasonic, infrared and laser modules compared by range, beam angle,
               update rate and cost.
             </p>
-            <a class="card-link" href="#criteria">Compare criteria &rarr;</a>
+            <a class="card-link" href="post-ranging-sensors.html">Read the ranging sensor comparison &rarr;</a>
           </article>
 
           <article class="card">
@@ -321,9 +334,10 @@
   <footer class="site-footer">
     <div class="wrap" style="margin-bottom: 20px;">
       <p>Sensor Selection Guide &mdash; an educational resource built for a graduate course project.</p>
+      <p><a href="tools.html">Tools</a> &middot; <a href="blog.html">Blog</a> &middot; <a href="checklist.html">SEO Checklist</a> &middot; <a href="faq.html">FAQ</a></p>
       <p>Last updated: <time datetime="2026-11-13">13 November 2026</time></p>
     </div>
-
+    
     <!-- 自己写的 JS 计数器 -->
     <div style="text-align: center; padding: 15px; font-size: 14px; color: #4a5a6a; background: #e6f2f2; border-radius: 10px; margin: 0 24px;">
       👀 You have viewed this page <strong id="local-counter" style="color: #0d6b6b; font-size: 18px;">0</strong> times on this device.
@@ -332,10 +346,10 @@
       window.addEventListener('DOMContentLoaded', (event) => {
         try {
           let views = localStorage.getItem('myPageViews');
-          if (views === null) {
-            views = 1;
-          } else {
-            views = parseInt(views) + 1;
+          if (views === null) { 
+            views = 1; 
+          } else { 
+            views = parseInt(views) + 1; 
           }
           localStorage.setItem('myPageViews', views);
           document.getElementById('local-counter').innerText = views;

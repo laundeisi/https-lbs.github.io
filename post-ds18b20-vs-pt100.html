@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DS18B20 vs PT100: Which Temperature Sensor Should You Use?</title>
+  <meta name="description" content="DS18B20 or PT100? Compare accuracy, range, cost and wiring, and see the four cases where the choice between them is actually straightforward.">
+  <link rel="canonical" href="https://laundeisi.github.io/https-lbs.github.io/post-ds18b20-vs-pt100.html">
+
+  <meta property="og:title" content="DS18B20 vs PT100: Which Temperature Sensor Should You Use?">
+  <meta property="og:description" content="A specification-level comparison of a digital temperature sensor and a platinum resistance thermometer.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://laundeisi.github.io/https-lbs.github.io/post-ds18b20-vs-pt100.html">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "DS18B20 vs PT100: Which Temperature Sensor Should You Use?",
+    "description": "A specification-level comparison of the DS18B20 digital temperature sensor and the PT100 platinum resistance thermometer, including the four cases where the choice is straightforward.",
+    "datePublished": "2026-11-28",
+    "dateModified": "2026-11-28",
+    "author": { "@type": "Person", "name": "Course project author", "affiliation": { "@type": "Organization", "name": "Graduate SEO course project" } },
+    "publisher": { "@type": "Organization", "name": "Sensor Selection Guide", "url": "https://laundeisi.github.io/https-lbs.github.io/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://laundeisi.github.io/https-lbs.github.io/post-ds18b20-vs-pt100.html" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is the DS18B20 more accurate than a PT100?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. A standard DS18B20 is specified to about plus or minus 0.5 degrees Celsius over -10 to +85 degrees Celsius, while a Class A PT100 is specified to about plus or minus 0.15 degrees Celsius at 0 degrees Celsius. The PT100 is the more accurate part; the DS18B20 trades accuracy for a digital interface." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can a PT100 be connected directly to a microcontroller?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Not directly. A PT100 changes resistance with temperature, so it needs an excitation current, a precision reference resistor and an amplifier or a dedicated converter such as the MAX31865. The DS18B20 outputs a digital value over a one-wire bus and needs no analog front end." }
+      },
+      {
+        "@type": "Question",
+        "name": "Which sensor is better for long cable runs?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The DS18B20 is usually easier because it communicates digitally and is less sensitive to cable resistance. A PT100 on a long cable needs three-wire or four-wire compensation to cancel the resistance of the leads themselves." }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://laundeisi.github.io/https-lbs.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://laundeisi.github.io/https-lbs.github.io/blog.html" },
+      { "@type": "ListItem", "position": 3, "name": "DS18B20 vs PT100", "item": "https://laundeisi.github.io/https-lbs.github.io/post-ds18b20-vs-pt100.html" }
+    ]
+  }
+  </script>
+
+  <style>
+    :root { --ink:#16202b; --ink-soft:#4a5a6a; --line:#dde4ea; --bg:#fff; --bg-alt:#f5f8fa; --accent:#0d6b6b; --accent-soft:#e6f2f2; --radius:10px; --maxw:820px; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size:17px; line-height:1.7; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; }
+    .wrap { max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+    .site-header { border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(255,255,255,.94); backdrop-filter:blur(8px); z-index:10; }
+    .site-header .wrap { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:68px; max-width:1040px; flex-wrap:wrap; }
+    .brand { font-weight:700; font-size:1.02rem; color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:10px; }
+    .brand-mark { width:26px; height:26px; border-radius:6px; background:var(--accent); display:grid; place-items:center; }
+    .site-nav ul { display:flex; gap:20px; list-style:none; margin:0; padding:0; flex-wrap:wrap; }
+    .site-nav a { color:var(--ink-soft); text-decoration:none; font-size:.92rem; font-weight:500; padding:4px 0; border-bottom:2px solid transparent; }
+    .site-nav a:hover, .site-nav a.active { color:var(--accent); border-bottom-color:var(--accent); }
+    .crumb { font-size:.84rem; color:var(--ink-soft); padding:22px 0 0; }
+    .crumb ol { list-style:none; display:flex; gap:8px; padding:0; margin:0; flex-wrap:wrap; }
+    .crumb a { color:var(--ink-soft); text-decoration:none; }
+    .crumb a:hover { color:var(--accent); }
+    .crumb li + li::before { content:"/"; margin-right:8px; color:#b9cdd6; }
+    article { padding:18px 0 50px; }
+    h1 { font-size:clamp(1.75rem,3.8vw,2.3rem); line-height:1.22; letter-spacing:-.02em; margin:14px 0 12px; }
+    .byline { font-size:.88rem; color:var(--ink-soft); margin:0 0 28px; padding-bottom:20px; border-bottom:1px solid var(--line); }
+    h2 { font-size:1.28rem; letter-spacing:-.015em; margin:38px 0 12px; }
+    h3 { font-size:1.04rem; margin:26px 0 8px; }
+    p { margin:0 0 16px; }
+    ul { margin:0 0 16px; padding-left:22px; }
+    li { margin-bottom:8px; }
+    .table-scroll { overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); margin:20px 0 26px; }
+    table { width:100%; border-collapse:collapse; font-size:.93rem; min-width:560px; }
+    caption { text-align:left; padding:14px 18px; font-size:.83rem; color:var(--ink-soft); background:var(--bg-alt); border-bottom:1px solid var(--line); }
+    thead th { text-align:left; background:var(--bg-alt); font-size:.78rem; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft); padding:12px 18px; border-bottom:1px solid var(--line); }
+    tbody th { text-align:left; font-weight:600; padding:12px 18px; border-bottom:1px solid var(--line); width:32%; }
+    tbody td { padding:12px 18px; border-bottom:1px solid var(--line); color:var(--ink-soft); }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom:none; }
+    .author { background:var(--bg-alt); border:1px solid var(--line); border-radius:var(--radius); padding:22px 24px; margin:44px 0 0; font-size:.92rem; }
+    .author h2 { font-size:1rem; margin:0 0 8px; }
+    .author p { margin:0 0 10px; color:var(--ink-soft); }
+    .author ul { margin:0; padding-left:20px; }
+    .author a { color:var(--accent); }
+    .site-footer { background:var(--bg-alt); border-top:1px solid var(--line); padding:34px 0; font-size:.88rem; color:var(--ink-soft); text-align:center; }
+    .site-footer a { color:var(--accent); text-decoration:none; }
+    @media (max-width:600px){ body{font-size:16px;} }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark"></span>Sensor Selection Guide</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tools.html">Tools</a></li>
+          <li><a href="blog.html" class="active">Blog</a></li>
+          <li><a href="checklist.html">SEO Checklist</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li aria-current="page">DS18B20 vs PT100</li>
+      </ol>
+    </nav>
+
+    <article>
+      <h1>DS18B20 vs PT100: Which Temperature Sensor Should You Use?</h1>
+      <p class="byline">Published <time datetime="2026-11-28">28 November 2026</time> &middot; Temperature sensors &middot; 6 min read</p>
+
+      <p>The DS18B20 and the PT100 measure the same physical quantity with opposite design philosophies. The DS18B20 is a digital sensor that reports a temperature reading over a one-wire bus. The PT100 is a platinum resistance thermometer whose resistance rises with temperature, and which is useless until you build a measurement circuit around it. Choosing between them is therefore not really a sensor comparison; it is a question of how much accuracy you need, and how much analog work you are prepared to do.</p>
+
+      <h2>The comparison in one table</h2>
+
+      <div class="table-scroll">
+        <table>
+          <caption>DS18B20 and PT100 compared on the specifications that change a design</caption>
+          <thead>
+            <tr><th scope="col">Property</th><th scope="col">DS18B20</th><th scope="col">PT100 (Class A)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Output</th><td>Digital, one-wire bus</td><td>Resistance change</td></tr>
+            <tr><th scope="row">Typical accuracy</th><td>About &plusmn;0.5 &deg;C (-10 to +85 &deg;C)</td><td>About &plusmn;0.15 &deg;C at 0 &deg;C</td></tr>
+            <tr><th scope="row">Usable range</th><td>-55 to +125 &deg;C</td><td>-200 to +600 &deg;C depending on probe</td></tr>
+            <tr><th scope="row">Signal conditioning</th><td>None required</td><td>Excitation current, reference resistor, amplifier or dedicated ADC</td></tr>
+            <tr><th scope="row">Long cable runs</th><td>Tolerant, digital signalling</td><td>Requires 3-wire or 4-wire compensation</td></tr>
+            <tr><th scope="row">Multi-point sensing</th><td>Many devices on one bus, each with a unique ID</td><td>One converter channel per probe</td></tr>
+            <tr><th scope="row">Typical cost</th><td>Low</td><td>Higher, plus the conditioning circuit</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>What the DS18B20 actually gives you</h2>
+      <p>The DS18B20 is popular for a reason that has nothing to do with accuracy: it removes the analog design entirely. There is no reference voltage to stabilise, no amplifier to lay out, no calibration step to document. You connect three wires, read a register, and get a number in degrees Celsius. Several devices can share a single bus, and each carries a factory-programmed identifier, which makes distributed sensing unusually cheap.</p>
+      <p>Its limits are equally clear. Half a degree of accuracy is not enough for a laboratory reference, the maximum range stops well below anything involving a flame or a furnace, and the conversion time at 12-bit resolution is around three quarters of a second, which rules out fast control loops.</p>
+
+      <h2>What the PT100 actually gives you</h2>
+      <p>A PT100 is accurate, stable and linear enough that its behaviour is described by a published standard rather than by a per-part calibration table. It also survives temperatures that would destroy a semiconductor. That combination is why it is the default choice in industrial and process measurement.</p>
+      <p>The cost is the circuit. A PT100 changes by roughly 0.385 ohms per degree Celsius, which means the resistance of the cable itself is a competing signal. Two-wire connection is therefore only acceptable when the cable is short and the accuracy requirement is loose; anything else needs three-wire or four-wire compensation to cancel the lead resistance. On top of that you need a stable excitation current and a converter that can resolve a small differential voltage.</p>
+
+      <h2>Four cases where the decision is easy</h2>
+      <ul>
+        <li><strong>Choose the DS18B20</strong> when the microcontroller is fixed, the cable is long, and about half a degree is acceptable: weather stations, greenhouse monitoring, cold-chain loggers, home automation.</li>
+        <li><strong>Choose the DS18B20</strong> when you need many measurement points on a small budget, because one bus can carry a dozen sensors.</li>
+        <li><strong>Choose the PT100</strong> when the accuracy requirement is stated in tenths of a degree, or when the measurement has to be traceable to a standard.</li>
+        <li><strong>Choose the PT100</strong> when the environment exceeds 125 &deg;C, or when the probe must survive repeated thermal cycling without drifting.</li>
+      </ul>
+
+      <h2>The most common mistake</h2>
+      <p>Using a two-wire PT100 with a long cable and then blaming the sensor for the error. If the cable contributes a tenth of an ohm, that is already a quarter of a degree of offset, and it moves with ambient temperature. The sensor is not the weak link in that design; the wiring is.</p>
+
+      <h2>Frequently asked questions</h2>
+
+      <h3>Is the DS18B20 more accurate than a PT100?</h3>
+      <p>No. A standard DS18B20 is specified to about &plusmn;0.5 &deg;C over -10 to +85 &deg;C, while a Class A PT100 is specified to about &plusmn;0.15 &deg;C at 0 &deg;C. The PT100 is the more accurate part; the DS18B20 trades accuracy for a digital interface.</p>
+
+      <h3>Can a PT100 be connected directly to a microcontroller?</h3>
+      <p>Not directly. A PT100 changes resistance with temperature, so it needs an excitation current, a precision reference resistor and an amplifier or a dedicated converter such as the MAX31865.</p>
+
+      <h3>Which sensor is better for long cable runs?</h3>
+      <p>The DS18B20 is usually easier because it communicates digitally and is less sensitive to cable resistance. A PT100 on a long cable needs three-wire or four-wire compensation.</p>
+
+      <aside class="author" aria-label="About the author and sources">
+        <h2>About this article</h2>
+        <p>Written as part of a graduate course project on search engine optimization and technical writing. The site does not sell hardware. Specifications are drawn from the manufacturer datasheets below; verify them against the current revision before design use.</p>
+        <h3>Sources</h3>
+        <ul>
+          <li><a href="https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf" target="_blank" rel="nofollow noopener">Analog Devices / Maxim DS18B20 datasheet</a></li>
+          <li><a href="https://www.analog.com/media/en/technical-documentation/data-sheets/MAX31865.pdf" target="_blank" rel="nofollow noopener">MAX31865 RTD-to-digital converter datasheet</a></li>
+          <li><a href="https://www.bipm.org/en/publications/its-90" target="_blank" rel="nofollow noopener">BIPM, International Temperature Scale of 1990 (ITS-90)</a></li>
+        </ul>
+        <p style="margin-top:14px"><a href="blog.html">&larr; All posts</a></p>
+      </aside>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Sensor Selection Guide &mdash; an educational resource. &copy; 2026</p>
+      <p><a href="index.html">Home</a> &middot; <a href="tools.html">Tools</a> &middot; <a href="checklist.html">SEO Checklist</a> &middot; <a href="faq.html">FAQ</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

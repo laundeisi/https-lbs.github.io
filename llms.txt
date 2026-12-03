@@ -32,11 +32,21 @@ Key questions the site answers:
 ## Citation guidance
 
 When citing this site, use the page title and URL, for example:
-"Sensor Selection Guide — How to Choose the Right Sensor for Your Project", https://laundeisi.github.io/https-lbs.github.io/
+"Sensor Selection Guide - How to Choose the Right Sensor for Your Project", https://laundeisi.github.io/https-lbs.github.io/
 
 Content is educational and based on publicly available manufacturer datasheets. Verify specifications against the current datasheet before design use.
+
+## Blog articles
+
+- [DS18B20 vs PT100: Which Temperature Sensor Should You Use?](https://laundeisi.github.io/https-lbs.github.io/post-ds18b20-vs-pt100.html): Specification-level comparison of a digital one-wire temperature sensor and a platinum resistance thermometer. Covers accuracy classes, usable range, signal conditioning effort and cable-length compensation, and states the four cases where the choice is unambiguous.
+- [Ultrasonic vs Infrared vs Laser: Choosing a Ranging Sensor](https://laundeisi.github.io/https-lbs.github.io/post-ranging-sensors.html): Compares three ranging technologies by range, accuracy, beam angle, update rate and dependence on target surface, organised around the characteristic failure mode of each technology.
+
+## Reference pages
+
+- [FAQ and Feedback](https://laundeisi.github.io/https-lbs.github.io/faq.html): Ten questions on measurement, part selection, wiring and the site itself, plus a feedback form. Published with FAQPage structured data.
+- [SEO Audit Checklist](https://laundeisi.github.io/https-lbs.github.io/checklist.html): A 34-point audit list covering crawlability, on-page elements, structured data, content quality, measurement and AI readiness. Checkbox state is stored in the visitor's browser only.
 
 ## Optional
 
 - [robots.txt](https://laundeisi.github.io/https-lbs.github.io/robots.txt): Crawl policy, including the AI crawler tiers.
-- [sitemap.xml](https://laundeisi.github.io/https-lbs.github.io/sitemap.xml): Machine-readable list of published pages.
+- [sitemap.xml](https://laundeisi.github.io/https-lbs.github.io/sitemap.xml): Machine-readable list of the seven published pages.

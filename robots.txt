@@ -1,17 +1,15 @@
-# robots.txt — Sensor Selection Guide
+# robots.txt - Sensor Selection Guide
 # Site:    https://laundeisi.github.io/https-lbs.github.io/
 # Updated: 2026-11-28
 #
 # POLICY SUMMARY
-# 1. Public educational site — all content is crawlable by default.
+# 1. Public educational site - all content crawlable by default.
 # 2. AI retrieval agents (answer engines) are explicitly ALLOWED:
 #    they cite the page and send a click back to the site.
 # 3. AI training-only crawlers are DISALLOWED:
-#    the text is authored course work, and training use brings no traffic.
-# 4. robots.txt is advisory, not access control. Private paths would need
-#    real authentication, not a Disallow rule.
-# 5. Directives are grouped by purpose, not by vendor, so the policy stays
-#    readable as more crawlers appear.
+#    the text is authored course work and training use brings no traffic.
+# 4. robots.txt is advisory, not access control.
+# 5. Directives are grouped by purpose, not by vendor.
 
 # ---------------------------------------------------------------
 # Default: everything public
@@ -19,13 +17,12 @@
 User-agent: *
 Allow: /
 
-# Placeholder for future private paths (uncomment when these exist):
+# Placeholder for future private paths (uncomment when they exist):
 # Disallow: /drafts/
 # Disallow: /admin/
 
 # ---------------------------------------------------------------
-# TIER 1 — AI retrieval / answer engines  → ALLOW
-# These fetch a page in response to a user question and cite it.
+# TIER 1 - AI retrieval / answer engines -> ALLOW
 # ---------------------------------------------------------------
 User-agent: OAI-SearchBot
 Allow: /
@@ -43,9 +40,8 @@ User-agent: Claude-SearchBot
 Allow: /
 
 # ---------------------------------------------------------------
-# TIER 2 — AI training crawlers  → DISALLOW
-# Corpus collection only; produces no referring traffic.
-# To allow training as well, change "Disallow: /" to "Allow: /" below.
+# TIER 2 - AI training crawlers -> DISALLOW
+# To allow training as well, change "Disallow: /" to "Allow: /".
 # ---------------------------------------------------------------
 User-agent: GPTBot
 Disallow: /
@@ -75,5 +71,5 @@ Sitemap: https://laundeisi.github.io/https-lbs.github.io/sitemap.xml
 
 # NOTE ON UNUSED DIRECTIVES
 # Crawl-delay is intentionally omitted: Google ignores it, and rate control
-# belongs in server configuration or the search engine's own webmaster tools.
-# Host: is also omitted — Yandex deprecated it in favour of Yandex Webmaster.
+# belongs in server configuration or webmaster tools.
+# Host: is omitted - Yandex deprecated it in favour of Yandex Webmaster.
