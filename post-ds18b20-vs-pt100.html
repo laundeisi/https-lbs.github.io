@@ -94,6 +94,11 @@
     tbody th { text-align:left; font-weight:600; padding:12px 18px; border-bottom:1px solid var(--line); width:32%; }
     tbody td { padding:12px 18px; border-bottom:1px solid var(--line); color:var(--ink-soft); }
     tbody tr:last-child th, tbody tr:last-child td { border-bottom:none; }
+    .next { display:block; text-decoration:none; border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; margin:34px 0 0; background:var(--bg-alt); }
+    .next:hover { border-color:var(--accent); }
+    .next-label { display:block; font-size:.74rem; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); font-weight:700; margin-bottom:5px; }
+    .next strong { display:block; font-size:1rem; color:var(--ink); margin-bottom:3px; }
+    .next-desc { font-size:.88rem; color:var(--ink-soft); }
     .author { background:var(--bg-alt); border:1px solid var(--line); border-radius:var(--radius); padding:22px 24px; margin:44px 0 0; font-size:.92rem; }
     .author h2 { font-size:1rem; margin:0 0 8px; }
     .author p { margin:0 0 10px; color:var(--ink-soft); }
@@ -188,6 +193,12 @@
 
       <h3>Which sensor is better for long cable runs?</h3>
       <p>The DS18B20 is usually easier because it communicates digitally and is less sensitive to cable resistance. A PT100 on a long cable needs three-wire or four-wire compensation.</p>
+
+      <a class="next" href="post-pt100-wiring.html">
+        <span class="next-label">Child page &darr;</span>
+        <strong>PT100 Wiring: 2-Wire, 3-Wire and 4-Wire Explained</strong>
+        <span class="next-desc">The implementation detail below this comparison</span>
+      </a>
 
       <aside class="author" aria-label="About the author and sources">
         <h2>About this article</h2>

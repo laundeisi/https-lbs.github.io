@@ -68,6 +68,8 @@
     .tier-2 a { background:var(--accent-soft); color:var(--ink); max-width:86%; margin:0 auto; border:1px solid #cfe3e3; }
     .tier-3 a { background:var(--bg); color:var(--ink-soft); max-width:72%; margin:0 auto; border:1px solid var(--line); }
     .tier-3 a:hover, .tier-2 a:hover { border-color:var(--accent); }
+    .tier-static { display:block; padding:11px 14px; border-radius:8px; background:var(--bg); border:1px dashed var(--line); color:var(--ink-soft); max-width:72%; margin:0 auto; font-size:.92rem; font-weight:600; }
+    .next-note { font-size:.9rem; color:var(--ink-soft); }
     .tier-note { display:block; font-size:.78rem; font-weight:500; color:var(--ink-soft); margin-top:6px; text-align:center; }
     .table-scroll { overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); margin:20px 0 26px; }
     table { width:100%; border-collapse:collapse; font-size:.9rem; min-width:620px; }
@@ -123,10 +125,10 @@
       <p>Four sensor families dominate temperature measurement, and the choice between them is decided by range, accuracy, linearity and how much support circuitry the design can absorb. This page is the entry point for the topic: it maps the families against each other and links to the detailed comparisons underneath.</p>
 
       <div class="pyramid">
-        <h2>Topic structure</h2>
+        <h2>Content silo</h2>
         <div class="tier tier-1"><a href="temperature-sensors.html">Temperature Sensor Selection Guide</a><span class="tier-note">Cornerstone - you are here</span></div>
-        <div class="tier tier-2"><a href="post-ds18b20-vs-pt100.html">DS18B20 vs PT100 comparison</a></div>
-        <div class="tier tier-3"><a href="post-pt100-wiring.html">PT100 wiring: 2, 3 and 4 wire</a></div>
+        <div class="tier tier-2"><a href="post-ds18b20-vs-pt100.html">DS18B20 vs PT100 comparison</a><span class="tier-note">Child - subtopic</span></div>
+        <div class="tier tier-3"><span class="tier-static">PT100 wiring: 2, 3 and 4 wire</span><span class="tier-note">Grandchild - long-tail detail, reached from the child</span></div>
       </div>
 
       <h2>The four families</h2>
@@ -170,14 +172,9 @@
           <a href="post-ds18b20-vs-pt100.html">DS18B20 vs PT100: Which Temperature Sensor Should You Use?</a>
           <p>The most common decision point in practice: the cheap digital sensor against the accurate analog one. Accuracy classes, usable range, conditioning effort and cable-length behaviour, with the four cases where the answer is unambiguous.</p>
         </li>
-        <li>
-          <a href="post-pt100-wiring.html">PT100 Wiring: 2-Wire, 3-Wire and 4-Wire Explained</a>
-          <p>Below the comparison: the wiring detail that decides whether the accuracy you paid for survives the cable. Lead resistance arithmetic, and when two-wire is acceptable.</p>
-        </li>
       </ul>
 
-      <h2>Related topics</h2>
-      <p>Ranging and inertial sensors follow the same structure in their own topics: see the <a href="distance-sensors.html">ranging sensor selection guide</a>. For power budgeting, the <a href="tools.html">battery life estimator</a> uses the same average-current method described here.</p>
+      <p class="next-note">One level below that comparison sits <em>PT100 Wiring: 2-Wire, 3-Wire and 4-Wire Explained</em>. It is reached from the comparison page, not from here, so the pyramid stays level by level.</p>
 
       <aside class="author" aria-label="About this page">
         <h2>About this topic</h2>

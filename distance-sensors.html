@@ -68,6 +68,8 @@
     .tier-2 a { background:var(--accent-soft); color:var(--ink); max-width:86%; margin:0 auto; border:1px solid #cfe3e3; }
     .tier-3 a { background:var(--bg); color:var(--ink-soft); max-width:72%; margin:0 auto; border:1px solid var(--line); }
     .tier-3 a:hover, .tier-2 a:hover { border-color:var(--accent); }
+    .tier-static { display:block; padding:11px 14px; border-radius:8px; background:var(--bg); border:1px dashed var(--line); color:var(--ink-soft); max-width:72%; margin:0 auto; font-size:.92rem; font-weight:600; }
+    .next-note { font-size:.9rem; color:var(--ink-soft); }
     .tier-note { display:block; font-size:.78rem; font-weight:500; color:var(--ink-soft); margin-top:6px; }
     .table-scroll { overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); margin:20px 0 26px; }
     table { width:100%; border-collapse:collapse; font-size:.9rem; min-width:620px; }
@@ -123,10 +125,10 @@
       <p>Three technologies answer the question "how far away is that surface", and they fail in completely different ways. The failure mode matters more than the headline range, because a sensor that reports a confident wrong number is worse than one that reports nothing. This page is the entry point for the topic.</p>
 
       <div class="pyramid">
-        <h2>Topic structure</h2>
+        <h2>Content silo</h2>
         <div class="tier tier-1"><a href="distance-sensors.html">Ranging Sensor Selection Guide</a><span class="tier-note">Cornerstone - you are here</span></div>
-        <div class="tier tier-2"><a href="post-ranging-sensors.html">Ultrasonic vs infrared vs laser</a></div>
-        <div class="tier tier-3"><a href="post-ultrasonic-accuracy.html">Why ultrasonic readings drift</a></div>
+        <div class="tier tier-2"><a href="post-ranging-sensors.html">Ultrasonic vs infrared vs laser</a><span class="tier-note">Child - subtopic</span></div>
+        <div class="tier tier-3"><span class="tier-static">Why ultrasonic readings drift</span><span class="tier-note">Grandchild - long-tail detail, reached from the child</span></div>
       </div>
 
       <h2>The three technologies</h2>
@@ -169,14 +171,9 @@
           <a href="post-ranging-sensors.html">Ultrasonic vs Infrared vs Laser: Choosing a Ranging Sensor</a>
           <p>The three technologies side by side, organised around the characteristic failure mode of each, with the four situations where the choice is straightforward.</p>
         </li>
-        <li>
-          <a href="post-ultrasonic-accuracy.html">Why Ultrasonic Distance Readings Drift</a>
-          <p>Below the comparison: the mechanism behind the drift. Speed of sound against temperature, echo timing, crosstalk between sensors and the surfaces that quietly return nothing.</p>
-        </li>
       </ul>
 
-      <h2>Related topics</h2>
-      <p>Temperature sensors follow the same structure in their own topic: see the <a href="temperature-sensors.html">temperature sensor selection guide</a>. Beam angle and update rate are defined in the <a href="faq.html">FAQ</a>.</p>
+      <p class="next-note">One level below that comparison sits <em>Why Ultrasonic Distance Readings Drift</em>. It is reached from the comparison page, not from here, so the pyramid stays level by level.</p>
 
       <aside class="author" aria-label="About this page">
         <h2>About this topic</h2>

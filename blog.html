@@ -18,7 +18,7 @@
     "@type": "Blog",
     "name": "Sensor Selection Notes",
     "url": "https://laundeisi.github.io/https-lbs.github.io/blog.html",
-    "description": "Technical notes on sensor selection, organised as topic pyramids.",
+    "description": "Technical notes on sensor selection, organised as two content silos.",
     "blogPost": [
       { "@type": "BlogPosting", "headline": "DS18B20 vs PT100: Which Temperature Sensor Should You Use?", "url": "https://laundeisi.github.io/https-lbs.github.io/post-ds18b20-vs-pt100.html", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "author": { "@type": "Person", "name": "Course project author" } },
       { "@type": "BlogPosting", "headline": "PT100 Wiring: 2-Wire, 3-Wire and 4-Wire Explained", "url": "https://laundeisi.github.io/https-lbs.github.io/post-pt100-wiring.html", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": { "@type": "Person", "name": "Course project author" } },
@@ -84,7 +84,7 @@
     <div class="hero">
       <div class="wrap">
         <h1>Sensor Selection Notes</h1>
-        <p class="lede">Two independent topic pyramids. Each has one cornerstone guide that covers the whole topic, then supporting articles that go deeper. Follow a pyramid from the top down, or jump straight to the level you need.</p>
+        <p class="lede">Two independent content silos. Each has one cornerstone guide that covers the whole topic, then supporting articles that go deeper. Follow a silo from the top down, or jump straight to the level you need.</p>
       </div>
     </div>
 
@@ -92,26 +92,26 @@
       <div class="wrap">
         <div class="topic-head">
           <h2>Temperature sensors</h2>
-          <span class="level">Pyramid 1</span>
+          <span class="level">Silo 1</span>
         </div>
-        <p class="topic-note">Cornerstone, then comparison, then wiring detail. Every supporting page links back up to the cornerstone.</p>
+        <p class="topic-note">Cornerstone, then child, then grandchild. Every level links up to its parent, and every parent links down to its children.</p>
 
         <a class="post-card corner" href="temperature-sensors.html">
-          <div class="post-meta">Cornerstone &middot; Topic overview</div>
+          <div class="post-meta">Cornerstone &middot; Topic</div>
           <h3>Temperature Sensor Selection Guide</h3>
           <p>Thermocouples, RTDs, thermistors and digital sensors compared by range, accuracy, linearity and support circuitry. The entry point for the topic.</p>
           <span class="read">Start here &rarr;</span>
         </a>
 
         <a class="post-card" href="post-ds18b20-vs-pt100.html">
-          <div class="post-meta">Supporting &middot; Comparison</div>
+          <div class="post-meta">Child &middot; Subtopic</div>
           <h3>DS18B20 vs PT100: Which Temperature Sensor Should You Use?</h3>
           <p>The most common decision point in practice: the cheap digital sensor against the accurate analog one, with the four cases where the answer is unambiguous.</p>
           <span class="read">Read the comparison &rarr;</span>
         </a>
 
         <a class="post-card" href="post-pt100-wiring.html">
-          <div class="post-meta">Detail &middot; Implementation</div>
+          <div class="post-meta">Grandchild &middot; Long-tail detail</div>
           <h3>PT100 Wiring: 2-Wire, 3-Wire and 4-Wire Explained</h3>
           <p>Lead resistance arithmetic, and the wiring decision that determines whether the accuracy you paid for survives the cable.</p>
           <span class="read">Read the detail &rarr;</span>
@@ -123,26 +123,26 @@
       <div class="wrap">
         <div class="topic-head">
           <h2>Ranging sensors</h2>
-          <span class="level">Pyramid 2</span>
+          <span class="level">Silo 2</span>
         </div>
-        <p class="topic-note">An independent pyramid. It shares the site but not the structure of the temperature topic.</p>
+        <p class="topic-note">An independent silo. It shares the site but not the structure of the temperature silo.</p>
 
         <a class="post-card corner" href="distance-sensors.html">
-          <div class="post-meta">Cornerstone &middot; Topic overview</div>
+          <div class="post-meta">Cornerstone &middot; Topic</div>
           <h3>Ranging Sensor Selection Guide</h3>
           <p>Ultrasonic, infrared and laser compared by range, accuracy, beam width and surface dependence, organised around the failure mode of each.</p>
           <span class="read">Start here &rarr;</span>
         </a>
 
         <a class="post-card" href="post-ranging-sensors.html">
-          <div class="post-meta">Supporting &middot; Comparison</div>
+          <div class="post-meta">Child &middot; Subtopic</div>
           <h3>Ultrasonic vs Infrared vs Laser: Choosing a Ranging Sensor</h3>
           <p>What each technology fails at, and how that failure shows up in a real installation.</p>
           <span class="read">Read the comparison &rarr;</span>
         </a>
 
         <a class="post-card" href="post-ultrasonic-accuracy.html">
-          <div class="post-meta">Detail &middot; Implementation</div>
+          <div class="post-meta">Grandchild &middot; Long-tail detail</div>
           <h3>Why Ultrasonic Distance Readings Drift</h3>
           <p>Speed of sound against temperature, echo timing, crosstalk and the surfaces that quietly return nothing.</p>
           <span class="read">Read the detail &rarr;</span>
