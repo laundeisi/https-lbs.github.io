@@ -218,24 +218,6 @@
             </p>
             <a class="card-link" href="distance-sensors.html">Start with the ranging guide &rarr;</a>
           </article>
-
-          <article class="card">
-            <span class="card-icon" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0d6b6b" stroke-width="2" stroke-linecap="round">
-                <circle cx="12" cy="12" r="8"/>
-                <path d="M12 4v4"/>
-                <path d="M12 16v4"/>
-                <path d="M4 12h4"/>
-                <path d="M16 12h4"/>
-              </svg>
-            </span>
-            <h3>Inertial Measurement Units</h3>
-            <p>
-              IMUs compared by gyroscope drift, noise density, interface options and
-              fusion support.
-            </p>
-            <a class="card-link" href="#criteria">Compare criteria &rarr;</a>
-          </article>
         </div>
       </div>
     </section>
@@ -251,13 +233,12 @@
 
         <div class="table-scroll">
           <table>
-            <caption>How key specifications differ across sensor categories</caption>
+            <caption>How key specifications differ between the two sensor topics</caption>
             <thead>
               <tr>
                 <th scope="col">Criterion</th>
                 <th scope="col">Temperature</th>
                 <th scope="col">Distance</th>
-                <th scope="col">IMU</th>
               </tr>
             </thead>
             <tbody>
@@ -265,31 +246,26 @@
                 <th scope="row">Accuracy</th>
                 <td>Deviation from true temperature, often specified per class</td>
                 <td>Absolute error in millimetres or percent of reading</td>
-                <td>Bias stability and drift over time and temperature</td>
               </tr>
               <tr>
                 <th scope="row">Range</th>
                 <td>Minimum and maximum measurable temperature</td>
                 <td>Minimum and maximum measurable distance</td>
-                <td>Full-scale acceleration and angular rate</td>
               </tr>
               <tr>
                 <th scope="row">Interface</th>
                 <td>Analog voltage, resistance, OneWire, I2C</td>
                 <td>Digital trigger/echo, I2C, UART, analog</td>
-                <td>I2C or SPI, with or without FIFO</td>
               </tr>
               <tr>
                 <th scope="row">Response time</th>
                 <td>Thermal mass and package-dependent settling</td>
                 <td>Update rate limited by time-of-flight or sampling</td>
-                <td>Output data rate and filter bandwidth</td>
               </tr>
               <tr>
                 <th scope="row">Cost driver</th>
                 <td>Precision class and calibration effort</td>
                 <td>Range and beam quality</td>
-                <td>Number of axes and fusion capability</td>
               </tr>
             </tbody>
           </table>

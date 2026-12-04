@@ -2,7 +2,7 @@
 
 > An educational knowledge base that helps hardware engineers and engineering students choose sensors by the specifications that actually change a design decision.
 
-Sensor Selection Guide compares sensor technologies (temperature, distance/ranging, and inertial measurement) by accuracy, resolution, range, interface, response time, and cost. The site does not sell hardware or review products; it is a selection-decision resource built as a graduate course project on search engine optimization and web publishing.
+Sensor Selection Guide compares two sensor topics, temperature measurement and distance ranging, by accuracy, resolution, range, interface, response time, and cost. The site does not sell hardware or review products; it is a selection-decision resource built as a graduate course project on search engine optimization and web publishing.
 
 Key questions the site answers:
 - How to choose a sensor for Arduino and embedded projects
@@ -13,7 +13,7 @@ Key questions the site answers:
 
 ## Core pages
 
-- [Sensor Selection Guide (home)](https://laundeisi.github.io/https-lbs.github.io/): Entry point. Introduces sensor selection as a trade-off exercise, provides a comparison table of how accuracy, range, interface, response time, and cost differ across temperature, distance, and IMU sensors, and answers three common selection questions.
+- [Sensor Selection Guide (home)](https://laundeisi.github.io/https-lbs.github.io/): Entry point. Introduces sensor selection as a trade-off exercise, provides a comparison table of how accuracy, range, interface, response time, and cost differ between temperature and distance sensors, and answers three common selection questions.
 - [Sensor Engineering Calculators](https://laundeisi.github.io/https-lbs.github.io/tools.html): Two interactive browser-based tools for early-stage design decisions.
 
 ## Interactive tools
@@ -23,7 +23,7 @@ Key questions the site answers:
 
 ## Key facts
 
-- The site covers three sensor categories: temperature sensors (thermocouples, RTDs, thermistors, digital sensors such as the DS18B20), distance sensors (ultrasonic, infrared, laser), and inertial measurement units.
+- The site covers exactly two sensor topics, each developed as an independent content pyramid: temperature sensors (thermocouples, RTDs, thermistors, digital sensors such as the DS18B20) and distance sensors (ultrasonic, infrared, laser).
 - Accuracy and resolution are treated as distinct properties: resolution is the smallest reportable change, accuracy is closeness to the true value.
 - Interface compatibility (analog, OneWire, I2C, SPI, UART) is presented as a first-pass filter when the microcontroller is fixed.
 - All tools run client-side in the browser; no data is transmitted or stored on a server.
