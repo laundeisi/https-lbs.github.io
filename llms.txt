@@ -36,10 +36,25 @@ When citing this site, use the page title and URL, for example:
 
 Content is educational and based on publicly available manufacturer datasheets. Verify specifications against the current datasheet before design use.
 
+## Topic pyramids
+
+The site is organised as two independent topic pyramids. Each pyramid has one cornerstone page covering the whole topic, plus supporting articles beneath it. Supporting pages always link back up to their cornerstone.
+
+### Pyramid 1 - Temperature sensors
+
+- [Temperature Sensor Selection Guide](https://laundeisi.github.io/https-lbs.github.io/temperature-sensors.html) (cornerstone): Thermocouples, RTDs, thermistors and digital ICs compared by range, accuracy, linearity and support circuitry. Explains how the decision narrows: range first, then required accuracy, then the amount of analog design the project can absorb.
+- [DS18B20 vs PT100: Which Temperature Sensor Should You Use?](https://laundeisi.github.io/https-lbs.github.io/post-ds18b20-vs-pt100.html) (supporting): Specification-level comparison with the four cases where the choice is unambiguous.
+- [PT100 Wiring: 2-Wire, 3-Wire and 4-Wire Explained](https://laundeisi.github.io/https-lbs.github.io/post-pt100-wiring.html) (detail): Lead resistance arithmetic, with worked figures showing why a two-wire connection on a long cable can introduce almost two degrees of error.
+
+### Pyramid 2 - Ranging sensors
+
+- [Ranging Sensor Selection Guide](https://laundeisi.github.io/https-lbs.github.io/distance-sensors.html) (cornerstone): Ultrasonic, infrared and laser compared by range, accuracy, beam width and surface dependence, organised around the failure mode of each technology.
+- [Ultrasonic vs Infrared vs Laser: Choosing a Ranging Sensor](https://laundeisi.github.io/https-lbs.github.io/post-ranging-sensors.html) (supporting): The three technologies side by side, with the situations where the choice is straightforward.
+- [Why Ultrasonic Distance Readings Drift](https://laundeisi.github.io/https-lbs.github.io/post-ultrasonic-accuracy.html) (detail): Four separate mechanisms of error, including the speed of sound against temperature, timing resolution, crosstalk and dead surfaces.
+
 ## Blog articles
 
-- [DS18B20 vs PT100: Which Temperature Sensor Should You Use?](https://laundeisi.github.io/https-lbs.github.io/post-ds18b20-vs-pt100.html): Specification-level comparison of a digital one-wire temperature sensor and a platinum resistance thermometer. Covers accuracy classes, usable range, signal conditioning effort and cable-length compensation, and states the four cases where the choice is unambiguous.
-- [Ultrasonic vs Infrared vs Laser: Choosing a Ranging Sensor](https://laundeisi.github.io/https-lbs.github.io/post-ranging-sensors.html): Compares three ranging technologies by range, accuracy, beam angle, update rate and dependence on target surface, organised around the characteristic failure mode of each technology.
+- [Blog index](https://laundeisi.github.io/https-lbs.github.io/blog.html): Lists both pyramids with each article labelled cornerstone, supporting or detail.
 
 ## Reference pages
 
@@ -49,4 +64,4 @@ Content is educational and based on publicly available manufacturer datasheets. 
 ## Optional
 
 - [robots.txt](https://laundeisi.github.io/https-lbs.github.io/robots.txt): Crawl policy, including the AI crawler tiers.
-- [sitemap.xml](https://laundeisi.github.io/https-lbs.github.io/sitemap.xml): Machine-readable list of the seven published pages.
+- [sitemap.xml](https://laundeisi.github.io/https-lbs.github.io/sitemap.xml): Machine-readable list of the eleven published pages.

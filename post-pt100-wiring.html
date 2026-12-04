@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PT100 Wiring: 2-Wire, 3-Wire and 4-Wire Explained</title>
+  <meta name="description" content="Why PT100 wiring changes your accuracy: lead resistance arithmetic for two-, three- and four-wire circuits, and when two-wire connection is acceptable.">
+  <link rel="canonical" href="https://laundeisi.github.io/https-lbs.github.io/post-pt100-wiring.html">
+
+  <meta property="og:title" content="PT100 Wiring: 2-Wire, 3-Wire and 4-Wire Explained">
+  <meta property="og:description" content="Lead resistance arithmetic and when each PT100 wiring scheme is acceptable.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://laundeisi.github.io/https-lbs.github.io/post-pt100-wiring.html">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "PT100 Wiring: 2-Wire, 3-Wire and 4-Wire Explained",
+    "description": "Lead resistance arithmetic for two-, three- and four-wire PT100 circuits, and the conditions under which a two-wire connection is acceptable.",
+    "datePublished": "2026-12-04",
+    "dateModified": "2026-12-04",
+    "author": { "@type": "Person", "name": "Course project author", "affiliation": { "@type": "Organization", "name": "Graduate course project" } },
+    "publisher": { "@type": "Organization", "name": "Sensor Selection Guide", "url": "https://laundeisi.github.io/https-lbs.github.io/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://laundeisi.github.io/https-lbs.github.io/post-pt100-wiring.html" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://laundeisi.github.io/https-lbs.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "Temperature Sensors", "item": "https://laundeisi.github.io/https-lbs.github.io/temperature-sensors.html" },
+      { "@type": "ListItem", "position": 3, "name": "PT100 Wiring", "item": "https://laundeisi.github.io/https-lbs.github.io/post-pt100-wiring.html" }
+    ]
+  }
+  </script>
+
+  <style>
+    :root { --ink:#16202b; --ink-soft:#4a5a6a; --line:#dde4ea; --bg:#fff; --bg-alt:#f5f8fa; --accent:#0d6b6b; --accent-soft:#e6f2f2; --radius:10px; --maxw:820px; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size:17px; line-height:1.7; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; }
+    .wrap { max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+    .site-header { border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(255,255,255,.94); backdrop-filter:blur(8px); z-index:10; }
+    .site-header .wrap { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:68px; max-width:1040px; flex-wrap:wrap; }
+    .brand { font-weight:700; font-size:1.02rem; color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:10px; }
+    .brand-mark { width:26px; height:26px; border-radius:6px; background:var(--accent); display:grid; place-items:center; }
+    .site-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; flex-wrap:wrap; }
+    .site-nav a { color:var(--ink-soft); text-decoration:none; font-size:.92rem; font-weight:500; padding:4px 0; border-bottom:2px solid transparent; }
+    .site-nav a:hover, .site-nav a.active { color:var(--accent); border-bottom-color:var(--accent); }
+    .crumb { font-size:.84rem; color:var(--ink-soft); padding:22px 0 0; }
+    .crumb ol { list-style:none; display:flex; gap:8px; padding:0; margin:0; flex-wrap:wrap; }
+    .crumb a { color:var(--ink-soft); text-decoration:none; }
+    .crumb li + li::before { content:"/"; margin-right:8px; color:#b9cdd6; }
+    article { padding:18px 0 50px; }
+    h1 { font-size:clamp(1.7rem,3.6vw,2.2rem); line-height:1.24; letter-spacing:-.02em; margin:14px 0 12px; }
+    .byline { font-size:.88rem; color:var(--ink-soft); margin:0 0 26px; padding-bottom:20px; border-bottom:1px solid var(--line); }
+    h2 { font-size:1.24rem; letter-spacing:-.015em; margin:36px 0 12px; }
+    h3 { font-size:1.02rem; margin:24px 0 8px; }
+    p { margin:0 0 16px; }
+    ul, ol { margin:0 0 16px; padding-left:22px; }
+    li { margin-bottom:8px; }
+    .up { display:inline-block; font-size:.84rem; color:var(--accent); text-decoration:none; margin-bottom:6px; font-weight:600; }
+    .up:hover { text-decoration:underline; }
+    .calc { background:var(--bg-alt); border-left:3px solid var(--accent); border-radius:0 8px 8px 0; padding:16px 20px; margin:20px 0 24px; font-size:.94rem; }
+    .calc strong { display:block; margin-bottom:6px; }
+    code { background:var(--bg-alt); padding:1px 5px; border-radius:4px; font-size:.9em; }
+    .table-scroll { overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); margin:20px 0 26px; }
+    table { width:100%; border-collapse:collapse; font-size:.91rem; min-width:540px; }
+    caption { text-align:left; padding:14px 18px; font-size:.83rem; color:var(--ink-soft); background:var(--bg-alt); border-bottom:1px solid var(--line); }
+    thead th { text-align:left; background:var(--bg-alt); font-size:.76rem; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft); padding:12px 16px; border-bottom:1px solid var(--line); }
+    tbody th { text-align:left; font-weight:600; padding:12px 16px; border-bottom:1px solid var(--line); width:26%; }
+    tbody td { padding:12px 16px; border-bottom:1px solid var(--line); color:var(--ink-soft); }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom:none; }
+    .author { background:var(--bg-alt); border:1px solid var(--line); border-radius:var(--radius); padding:22px 24px; margin:40px 0 0; font-size:.92rem; }
+    .author h2 { font-size:1rem; margin:0 0 8px; }
+    .author p { margin:0 0 10px; color:var(--ink-soft); }
+    .author ul { margin:0; padding-left:20px; }
+    .author a { color:var(--accent); }
+    .site-footer { background:var(--bg-alt); border-top:1px solid var(--line); padding:34px 0; font-size:.88rem; color:var(--ink-soft); text-align:center; }
+    .site-footer a { color:var(--accent); text-decoration:none; }
+    @media (max-width:600px){ body{font-size:16px;} }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark"></span>Sensor Selection Guide</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="temperature-sensors.html" class="active">Temperature</a></li>
+          <li><a href="distance-sensors.html">Distance</a></li>
+          <li><a href="tools.html">Tools</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="checklist.html">Checklist</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="temperature-sensors.html">Temperature Sensors</a></li>
+        <li aria-current="page">PT100 Wiring</li>
+      </ol>
+    </nav>
+
+    <article>
+      <a class="up" href="temperature-sensors.html">&uarr; Temperature Sensor Selection Guide</a>
+      <h1>PT100 Wiring: 2-Wire, 3-Wire and 4-Wire Explained</h1>
+      <p class="byline">Detail page &middot; Updated <time datetime="2026-12-04">4 December 2026</time> &middot; 4 min read</p>
+
+      <p>A PT100 is a resistor. That single fact explains every wiring problem it has. The measurement circuit cannot distinguish between the resistance of the sensing element and the resistance of the cable that connects it, and copper cable changes resistance with temperature just as platinum does. Wiring schemes exist to separate those two resistances.</p>
+
+      <h2>Why a metre of cable matters</h2>
+
+      <p>A PT100 changes by approximately <strong>0.385 &Omega; per &deg;C</strong>. Copper wire of 0.5 mm&sup2; cross-section has a resistance of about 0.035 &Omega; per metre at room temperature, per conductor. That sounds negligible until the cable gets long and the loop gets counted twice.</p>
+
+      <div class="calc">
+        <strong>Two-wire, 10 m run, 0.5 mm&sup2; copper</strong>
+        Loop resistance = 10 m &times; 0.035 &Omega;/m &times; 2 conductors &asymp; 0.7 &Omega;<br>
+        Error = 0.7 &Omega; &divide; 0.385 &Omega;/&deg;C &asymp; <strong>1.8 &deg;C</strong><br>
+        And it drifts, because the cable's own temperature changes.
+      </div>
+
+      <p>That is the arithmetic behind the advice. A tenth of an ohm is already a quarter of a degree. In a two-wire circuit, everything the designer paid for in sensor accuracy is spent on the cable.</p>
+
+      <h2>The three schemes</h2>
+
+      <div class="table-scroll">
+        <table>
+          <caption>PT100 wiring schemes and what each one can correct</caption>
+          <thead>
+            <tr><th scope="col">Scheme</th><th scope="col">Conductors</th><th scope="col">Corrects</th><th scope="col">Typical use</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Two-wire</th><td>2</td><td>Nothing</td><td>Very short cable, loose accuracy requirement only</td></tr>
+            <tr><th scope="row">Three-wire</th><td>3</td><td>Lead resistance, assuming all leads match</td><td>Industrial default; most transmitters assume this</td></tr>
+            <tr><th scope="row">Four-wire</th><td>4</td><td>Lead resistance, independently, by force-sense</td><td>Laboratory and reference measurement</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Two-wire</h3>
+      <p>One conductor carries the excitation current in, the other returns it. The voltage measured across the pair includes both lead resistances. Acceptable when the cable is under about a metre, when the accuracy requirement is no tighter than a degree, or when a single-point calibration can absorb a fixed offset. It cannot absorb drift, because the offset moves with the cable's temperature.</p>
+
+      <h3>Three-wire</h3>
+      <p>The third conductor lets the measurement circuit subtract one lead resistance by assuming the other two are equal. That assumption is usually good enough, because the conductors are in the same cable and share the same thermal environment. It fails when the conductors differ in length or in resistance, which is why damaged or mixed cable runs are a common source of quiet error.</p>
+
+      <h3>Four-wire</h3>
+      <p>Two conductors carry the current, two more sense the voltage across the element only. Because no current flows in the sense pair, the voltage drop across their resistance is irrelevant, and the lead resistance cancels exactly rather than approximately. This is why four-wire is the reference configuration, and why it costs an extra conductor and a converter with separate force and sense terminals.</p>
+
+      <h2>The converter is part of the decision</h2>
+      <p>The wiring scheme has to match the front end. A MAX31865, for example, is configured for two-, three- or four-wire operation, and the configuration has to agree with the physical wiring; a three-wire setting on a four-wire probe will still work but gives away the benefit. Whatever the part, the reference resistor tolerance and its temperature coefficient set a floor on the achievable accuracy, so a precision probe behind an ordinary resistor is money spent twice.</p>
+
+      <h2>The practical rule</h2>
+      <ul>
+        <li>If the probe is within a metre of the board and a one-degree error is acceptable: two-wire, and calibrate the offset once.</li>
+        <li>If the probe is in the field: three-wire, with matched conductors in a single cable.</li>
+        <li>If the measurement goes into a report, a calibration certificate or a standard: four-wire, and pay for the reference resistor too.</li>
+      </ul>
+
+      <p>For when a PT100 is worth the effort at all, see the <a href="post-ds18b20-vs-pt100.html">DS18B20 vs PT100 comparison</a>, or return to the <a href="temperature-sensors.html">temperature sensor selection guide</a>.</p>
+
+      <aside class="author" aria-label="About the author and sources">
+        <h2>About this article</h2>
+        <p>Detail page in the temperature topic. Resistance figures are typical values for standard copper cable and a Class A element; check the actual cable datasheet before relying on the arithmetic.</p>
+        <h3>Sources</h3>
+        <ul>
+          <li><a href="https://www.analog.com/media/en/technical-documentation/data-sheets/MAX31865.pdf" target="_blank" rel="nofollow noopener">Analog Devices MAX31865 RTD converter datasheet</a></li>
+          <li><a href="https://www.bipm.org/en/publications/its-90" target="_blank" rel="nofollow noopener">BIPM, International Temperature Scale of 1990 (ITS-90)</a></li>
+        </ul>
+        <p style="margin-top:14px"><a href="temperature-sensors.html">&uarr; Back to the temperature topic</a></p>
+      </aside>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Sensor Selection Guide &mdash; an educational resource. &copy; 2026</p>
+      <p><a href="index.html">Home</a> &middot; <a href="distance-sensors.html">Distance</a> &middot; <a href="tools.html">Tools</a> &middot; <a href="blog.html">Blog</a> &middot; <a href="checklist.html">Checklist</a> &middot; <a href="faq.html">FAQ</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

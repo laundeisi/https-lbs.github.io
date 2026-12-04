@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ranging Sensor Selection Guide: Choosing a Distance Sensor</title>
+  <meta name="description" content="Ultrasonic, infrared and laser ranging compared by range, accuracy, beam width and surface dependence, with the failure mode of each technology.">
+  <link rel="canonical" href="https://laundeisi.github.io/https-lbs.github.io/distance-sensors.html">
+
+  <meta property="og:title" content="Ranging Sensor Selection Guide">
+  <meta property="og:description" content="How to choose between ultrasonic, infrared and laser ranging sensors.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://laundeisi.github.io/https-lbs.github.io/distance-sensors.html">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Ranging Sensor Selection Guide: Choosing a Distance Sensor",
+    "description": "Ultrasonic, infrared and laser ranging compared by range, accuracy, beam width and surface dependence, as the cornerstone page for the distance sensor topic.",
+    "datePublished": "2026-12-04",
+    "dateModified": "2026-12-04",
+    "author": { "@type": "Person", "name": "Course project author", "affiliation": { "@type": "Organization", "name": "Graduate course project" } },
+    "publisher": { "@type": "Organization", "name": "Sensor Selection Guide", "url": "https://laundeisi.github.io/https-lbs.github.io/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://laundeisi.github.io/https-lbs.github.io/distance-sensors.html" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://laundeisi.github.io/https-lbs.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "Distance Sensors", "item": "https://laundeisi.github.io/https-lbs.github.io/distance-sensors.html" }
+    ]
+  }
+  </script>
+
+  <style>
+    :root { --ink:#16202b; --ink-soft:#4a5a6a; --line:#dde4ea; --bg:#fff; --bg-alt:#f5f8fa; --accent:#0d6b6b; --accent-soft:#e6f2f2; --radius:10px; --maxw:820px; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size:17px; line-height:1.7; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; }
+    .wrap { max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+    .site-header { border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(255,255,255,.94); backdrop-filter:blur(8px); z-index:10; }
+    .site-header .wrap { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:68px; max-width:1040px; flex-wrap:wrap; }
+    .brand { font-weight:700; font-size:1.02rem; color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:10px; }
+    .brand-mark { width:26px; height:26px; border-radius:6px; background:var(--accent); display:grid; place-items:center; }
+    .site-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; flex-wrap:wrap; }
+    .site-nav a { color:var(--ink-soft); text-decoration:none; font-size:.92rem; font-weight:500; padding:4px 0; border-bottom:2px solid transparent; }
+    .site-nav a:hover, .site-nav a.active { color:var(--accent); border-bottom-color:var(--accent); }
+    .crumb { font-size:.84rem; color:var(--ink-soft); padding:22px 0 0; }
+    .crumb ol { list-style:none; display:flex; gap:8px; padding:0; margin:0; flex-wrap:wrap; }
+    .crumb a { color:var(--ink-soft); text-decoration:none; }
+    .crumb li + li::before { content:"/"; margin-right:8px; color:#b9cdd6; }
+    article { padding:18px 0 50px; }
+    h1 { font-size:clamp(1.75rem,3.8vw,2.3rem); line-height:1.22; letter-spacing:-.02em; margin:14px 0 12px; }
+    .byline { font-size:.88rem; color:var(--ink-soft); margin:0 0 26px; padding-bottom:20px; border-bottom:1px solid var(--line); }
+    h2 { font-size:1.26rem; letter-spacing:-.015em; margin:36px 0 12px; }
+    h3 { font-size:1.03rem; margin:24px 0 8px; }
+    p { margin:0 0 16px; }
+    ul { margin:0 0 16px; padding-left:22px; }
+    li { margin-bottom:8px; }
+    .pyramid { background:var(--bg-alt); border:1px solid var(--line); border-radius:var(--radius); padding:24px 22px 20px; margin:24px 0 30px; }
+    .pyramid h2 { font-size:.86rem; text-transform:uppercase; letter-spacing:.09em; color:var(--ink-soft); margin:0 0 18px; }
+    .tier { text-align:center; margin:0 auto 10px; }
+    .tier a { display:block; padding:11px 14px; border-radius:8px; text-decoration:none; font-size:.92rem; font-weight:600; }
+    .tier-1 a { background:var(--accent); color:#fff; }
+    .tier-2 a { background:var(--accent-soft); color:var(--ink); max-width:86%; margin:0 auto; border:1px solid #cfe3e3; }
+    .tier-3 a { background:var(--bg); color:var(--ink-soft); max-width:72%; margin:0 auto; border:1px solid var(--line); }
+    .tier-3 a:hover, .tier-2 a:hover { border-color:var(--accent); }
+    .tier-note { display:block; font-size:.78rem; font-weight:500; color:var(--ink-soft); margin-top:6px; }
+    .table-scroll { overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); margin:20px 0 26px; }
+    table { width:100%; border-collapse:collapse; font-size:.9rem; min-width:620px; }
+    caption { text-align:left; padding:14px 18px; font-size:.83rem; color:var(--ink-soft); background:var(--bg-alt); border-bottom:1px solid var(--line); }
+    thead th { text-align:left; background:var(--bg-alt); font-size:.76rem; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft); padding:12px 15px; border-bottom:1px solid var(--line); }
+    tbody th { text-align:left; font-weight:600; padding:12px 15px; border-bottom:1px solid var(--line); width:22%; }
+    tbody td { padding:12px 15px; border-bottom:1px solid var(--line); color:var(--ink-soft); }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom:none; }
+    .children { list-style:none; padding:0; margin:18px 0 0; }
+    .children li { border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; margin-bottom:14px; }
+    .children a { color:var(--accent); font-weight:600; text-decoration:none; font-size:1rem; }
+    .children p { margin:6px 0 0; font-size:.92rem; color:var(--ink-soft); }
+    .author { background:var(--bg-alt); border:1px solid var(--line); border-radius:var(--radius); padding:22px 24px; margin:40px 0 0; font-size:.92rem; }
+    .author h2 { font-size:1rem; margin:0 0 8px; }
+    .author p { margin:0 0 10px; color:var(--ink-soft); }
+    .author a { color:var(--accent); }
+    .site-footer { background:var(--bg-alt); border-top:1px solid var(--line); padding:34px 0; font-size:.88rem; color:var(--ink-soft); text-align:center; }
+    .site-footer a { color:var(--accent); text-decoration:none; }
+    @media (max-width:600px){ body{font-size:16px;} .tier-2 a{max-width:100%;} .tier-3 a{max-width:100%;} }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark"></span>Sensor Selection Guide</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="temperature-sensors.html">Temperature</a></li>
+          <li><a href="distance-sensors.html" class="active">Distance</a></li>
+          <li><a href="tools.html">Tools</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="checklist.html">Checklist</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li aria-current="page">Distance Sensors</li>
+      </ol>
+    </nav>
+
+    <article>
+      <h1>Ranging Sensor Selection Guide</h1>
+      <p class="byline">Topic overview &middot; Updated <time datetime="2026-12-04">4 December 2026</time> &middot; Start here</p>
+
+      <p>Three technologies answer the question "how far away is that surface", and they fail in completely different ways. The failure mode matters more than the headline range, because a sensor that reports a confident wrong number is worse than one that reports nothing. This page is the entry point for the topic.</p>
+
+      <div class="pyramid">
+        <h2>Topic structure</h2>
+        <div class="tier tier-1"><a href="distance-sensors.html">Ranging Sensor Selection Guide</a><span class="tier-note">Cornerstone - you are here</span></div>
+        <div class="tier tier-2"><a href="post-ranging-sensors.html">Ultrasonic vs infrared vs laser</a></div>
+        <div class="tier tier-3"><a href="post-ultrasonic-accuracy.html">Why ultrasonic readings drift</a></div>
+      </div>
+
+      <h2>The three technologies</h2>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Ranging technologies compared on the properties that decide a design</caption>
+          <thead>
+            <tr>
+              <th scope="col">Technology</th>
+              <th scope="col">Range</th>
+              <th scope="col">Accuracy</th>
+              <th scope="col">Beam</th>
+              <th scope="col">Main weakness</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Ultrasonic</th><td>0.02 to 4 m</td><td>Around 1 cm</td><td>Wide, 15&deg; or more</td><td>Soft and angled surfaces absorb the echo</td></tr>
+            <tr><th scope="row">Infrared</th><td>0.02 to 0.8 m</td><td>Rough, non-linear</td><td>Moderate</td><td>Reading depends on target reflectivity</td></tr>
+            <tr><th scope="row">Laser (ToF)</th><td>0.05 to 12 m or more</td><td>Millimetres</td><td>Very narrow</td><td>Very dark or transparent targets; sunlight</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>How the decision usually goes</h2>
+
+      <h3>Start with the target, not the sensor</h3>
+      <p>What is being measured decides more than the datasheet does. A hard flat wall, a tank of liquid, a person, a black mat and a glass pane each eliminate different technologies. Writing the target down first removes most of the field.</p>
+
+      <h3>Then decide whether the number has to be trustworthy</h3>
+      <p>If the distance feeds a report, a calibration or a safety decision, only a time-of-flight laser produces a figure worth writing down. If it merely triggers a behaviour, a much cheaper part is adequate.</p>
+
+      <h3>Then check the beam against the geometry</h3>
+      <p>A wide beam reports the nearest object inside a cone, not the object you aimed at. In a narrow corridor that is useful. Next to a side wall it is a defect. Beam width is the specification most often ignored and most often responsible for a wrong reading.</p>
+
+      <h2>Detailed comparisons</h2>
+
+      <ul class="children">
+        <li>
+          <a href="post-ranging-sensors.html">Ultrasonic vs Infrared vs Laser: Choosing a Ranging Sensor</a>
+          <p>The three technologies side by side, organised around the characteristic failure mode of each, with the four situations where the choice is straightforward.</p>
+        </li>
+        <li>
+          <a href="post-ultrasonic-accuracy.html">Why Ultrasonic Distance Readings Drift</a>
+          <p>Below the comparison: the mechanism behind the drift. Speed of sound against temperature, echo timing, crosstalk between sensors and the surfaces that quietly return nothing.</p>
+        </li>
+      </ul>
+
+      <h2>Related topics</h2>
+      <p>Temperature sensors follow the same structure in their own topic: see the <a href="temperature-sensors.html">temperature sensor selection guide</a>. Beam angle and update rate are defined in the <a href="faq.html">FAQ</a>.</p>
+
+      <aside class="author" aria-label="About this page">
+        <h2>About this topic</h2>
+        <p>This is the cornerstone page for the distance topic. Supporting articles link upward to this page, and this page links downward to each of them.</p>
+        <p><a href="index.html">&larr; Back to all topics</a></p>
+      </aside>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Sensor Selection Guide &mdash; an educational resource. &copy; 2026</p>
+      <p><a href="index.html">Home</a> &middot; <a href="temperature-sensors.html">Temperature</a> &middot; <a href="tools.html">Tools</a> &middot; <a href="blog.html">Blog</a> &middot; <a href="checklist.html">Checklist</a> &middot; <a href="faq.html">FAQ</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

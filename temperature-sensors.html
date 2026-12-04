@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temperature Sensor Selection Guide: Types and Trade-offs</title>
+  <meta name="description" content="Thermocouples, RTDs, thermistors and digital sensors compared by range, accuracy, linearity and cost. The starting point for choosing a temperature sensor.">
+  <link rel="canonical" href="https://laundeisi.github.io/https-lbs.github.io/temperature-sensors.html">
+
+  <meta property="og:title" content="Temperature Sensor Selection Guide">
+  <meta property="og:description" content="The four temperature sensor families compared, and how to decide between them.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://laundeisi.github.io/https-lbs.github.io/temperature-sensors.html">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Temperature Sensor Selection Guide: Types and Trade-offs",
+    "description": "Thermocouples, RTDs, thermistors and digital sensors compared by range, accuracy, linearity and cost, as the cornerstone page for the temperature sensor topic.",
+    "datePublished": "2026-12-04",
+    "dateModified": "2026-12-04",
+    "author": { "@type": "Person", "name": "Course project author", "affiliation": { "@type": "Organization", "name": "Graduate course project" } },
+    "publisher": { "@type": "Organization", "name": "Sensor Selection Guide", "url": "https://laundeisi.github.io/https-lbs.github.io/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://laundeisi.github.io/https-lbs.github.io/temperature-sensors.html" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://laundeisi.github.io/https-lbs.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "Temperature Sensors", "item": "https://laundeisi.github.io/https-lbs.github.io/temperature-sensors.html" }
+    ]
+  }
+  </script>
+
+  <style>
+    :root { --ink:#16202b; --ink-soft:#4a5a6a; --line:#dde4ea; --bg:#fff; --bg-alt:#f5f8fa; --accent:#0d6b6b; --accent-soft:#e6f2f2; --radius:10px; --maxw:820px; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size:17px; line-height:1.7; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; }
+    .wrap { max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+    .site-header { border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(255,255,255,.94); backdrop-filter:blur(8px); z-index:10; }
+    .site-header .wrap { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:68px; max-width:1040px; flex-wrap:wrap; }
+    .brand { font-weight:700; font-size:1.02rem; color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:10px; }
+    .brand-mark { width:26px; height:26px; border-radius:6px; background:var(--accent); display:grid; place-items:center; }
+    .site-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; flex-wrap:wrap; }
+    .site-nav a { color:var(--ink-soft); text-decoration:none; font-size:.92rem; font-weight:500; padding:4px 0; border-bottom:2px solid transparent; }
+    .site-nav a:hover, .site-nav a.active { color:var(--accent); border-bottom-color:var(--accent); }
+    .crumb { font-size:.84rem; color:var(--ink-soft); padding:22px 0 0; }
+    .crumb ol { list-style:none; display:flex; gap:8px; padding:0; margin:0; flex-wrap:wrap; }
+    .crumb a { color:var(--ink-soft); text-decoration:none; }
+    .crumb li + li::before { content:"/"; margin-right:8px; color:#b9cdd6; }
+    article { padding:18px 0 50px; }
+    h1 { font-size:clamp(1.75rem,3.8vw,2.3rem); line-height:1.22; letter-spacing:-.02em; margin:14px 0 12px; }
+    .byline { font-size:.88rem; color:var(--ink-soft); margin:0 0 26px; padding-bottom:20px; border-bottom:1px solid var(--line); }
+    h2 { font-size:1.26rem; letter-spacing:-.015em; margin:36px 0 12px; }
+    h3 { font-size:1.03rem; margin:24px 0 8px; }
+    p { margin:0 0 16px; }
+    ul { margin:0 0 16px; padding-left:22px; }
+    li { margin-bottom:8px; }
+    .pyramid { background:var(--bg-alt); border:1px solid var(--line); border-radius:var(--radius); padding:24px 22px 20px; margin:24px 0 30px; }
+    .pyramid h2 { font-size:.86rem; text-transform:uppercase; letter-spacing:.09em; color:var(--ink-soft); margin:0 0 18px; }
+    .tier { text-align:center; margin:0 auto 10px; }
+    .tier a, .tier span { display:block; padding:11px 14px; border-radius:8px; text-decoration:none; font-size:.92rem; font-weight:600; }
+    .tier-1 a { background:var(--accent); color:#fff; max-width:100%; }
+    .tier-2 a { background:var(--accent-soft); color:var(--ink); max-width:86%; margin:0 auto; border:1px solid #cfe3e3; }
+    .tier-3 a { background:var(--bg); color:var(--ink-soft); max-width:72%; margin:0 auto; border:1px solid var(--line); }
+    .tier-3 a:hover, .tier-2 a:hover { border-color:var(--accent); }
+    .tier-note { display:block; font-size:.78rem; font-weight:500; color:var(--ink-soft); margin-top:6px; text-align:center; }
+    .table-scroll { overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); margin:20px 0 26px; }
+    table { width:100%; border-collapse:collapse; font-size:.9rem; min-width:620px; }
+    caption { text-align:left; padding:14px 18px; font-size:.83rem; color:var(--ink-soft); background:var(--bg-alt); border-bottom:1px solid var(--line); }
+    thead th { text-align:left; background:var(--bg-alt); font-size:.76rem; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft); padding:12px 15px; border-bottom:1px solid var(--line); }
+    tbody th { text-align:left; font-weight:600; padding:12px 15px; border-bottom:1px solid var(--line); width:22%; }
+    tbody td { padding:12px 15px; border-bottom:1px solid var(--line); color:var(--ink-soft); }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom:none; }
+    .children { list-style:none; padding:0; margin:18px 0 0; }
+    .children li { border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; margin-bottom:14px; }
+    .children a { color:var(--accent); font-weight:600; text-decoration:none; font-size:1rem; }
+    .children p { margin:6px 0 0; font-size:.92rem; color:var(--ink-soft); }
+    .author { background:var(--bg-alt); border:1px solid var(--line); border-radius:var(--radius); padding:22px 24px; margin:40px 0 0; font-size:.92rem; }
+    .author h2 { font-size:1rem; margin:0 0 8px; }
+    .author p { margin:0 0 10px; color:var(--ink-soft); }
+    .author a { color:var(--accent); }
+    .site-footer { background:var(--bg-alt); border-top:1px solid var(--line); padding:34px 0; font-size:.88rem; color:var(--ink-soft); text-align:center; }
+    .site-footer a { color:var(--accent); text-decoration:none; }
+    @media (max-width:600px){ body{font-size:16px;} .tier-2 a{max-width:100%;} .tier-3 a{max-width:100%;} }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark"></span>Sensor Selection Guide</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="temperature-sensors.html" class="active">Temperature</a></li>
+          <li><a href="distance-sensors.html">Distance</a></li>
+          <li><a href="tools.html">Tools</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="checklist.html">Checklist</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li aria-current="page">Temperature Sensors</li>
+      </ol>
+    </nav>
+
+    <article>
+      <h1>Temperature Sensor Selection Guide</h1>
+      <p class="byline">Topic overview &middot; Updated <time datetime="2026-12-04">4 December 2026</time> &middot; Start here</p>
+
+      <p>Four sensor families dominate temperature measurement, and the choice between them is decided by range, accuracy, linearity and how much support circuitry the design can absorb. This page is the entry point for the topic: it maps the families against each other and links to the detailed comparisons underneath.</p>
+
+      <div class="pyramid">
+        <h2>Topic structure</h2>
+        <div class="tier tier-1"><a href="temperature-sensors.html">Temperature Sensor Selection Guide</a><span class="tier-note">Cornerstone - you are here</span></div>
+        <div class="tier tier-2"><a href="post-ds18b20-vs-pt100.html">DS18B20 vs PT100 comparison</a></div>
+        <div class="tier tier-3"><a href="post-pt100-wiring.html">PT100 wiring: 2, 3 and 4 wire</a></div>
+      </div>
+
+      <h2>The four families</h2>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Temperature sensor families compared on the properties that decide a design</caption>
+          <thead>
+            <tr>
+              <th scope="col">Family</th>
+              <th scope="col">Range</th>
+              <th scope="col">Accuracy</th>
+              <th scope="col">Linearity</th>
+              <th scope="col">Support needed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Thermocouple</th><td>-200 to +1300 &deg;C</td><td>1 to 2 &deg;C typical</td><td>Non-linear, needs tables</td><td>Cold-junction compensation, amplifier</td></tr>
+            <tr><th scope="row">RTD (PT100)</th><td>-200 to +600 &deg;C</td><td>0.1 to 0.3 &deg;C</td><td>Nearly linear</td><td>Excitation, reference resistor, ADC</td></tr>
+            <tr><th scope="row">Thermistor</th><td>-50 to +150 &deg;C</td><td>0.2 &deg;C over a narrow band</td><td>Strongly non-linear</td><td>Divider, curve fit or lookup table</td></tr>
+            <tr><th scope="row">Digital IC</th><td>-55 to +125 &deg;C</td><td>0.5 to 1 &deg;C</td><td>Linear, already converted</td><td>None: bus and register read</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>How the decision usually goes</h2>
+
+      <h3>Start with the range</h3>
+      <p>Above roughly 150 &deg;C the semiconductor options are gone, which leaves thermocouples and RTDs. Below 0 &deg;C the thermistor options narrow quickly. Establishing the range first removes most of the field before any other criterion is considered.</p>
+
+      <h3>Then decide how much accuracy is justified</h3>
+      <p>Accuracy costs money in three places: the sensor itself, the conditioning circuit and the calibration procedure. If the requirement is &plusmn;1 &deg;C, a digital sensor with a two-wire interface will be cheaper and faster to design than an RTD front end. If it is &plusmn;0.2 &deg;C, the RTD is the only realistic option.</p>
+
+      <h3>Then count the analog work you can afford</h3>
+      <p>A digital sensor needs no analog design at all, which is why it dominates hobby and low-volume work. A thermistor needs a divider and a curve fit. An RTD needs a stable excitation and a differential measurement. A thermocouple needs cold-junction compensation, which is the most demanding of the four.</p>
+
+      <h2>Detailed comparisons</h2>
+
+      <ul class="children">
+        <li>
+          <a href="post-ds18b20-vs-pt100.html">DS18B20 vs PT100: Which Temperature Sensor Should You Use?</a>
+          <p>The most common decision point in practice: the cheap digital sensor against the accurate analog one. Accuracy classes, usable range, conditioning effort and cable-length behaviour, with the four cases where the answer is unambiguous.</p>
+        </li>
+        <li>
+          <a href="post-pt100-wiring.html">PT100 Wiring: 2-Wire, 3-Wire and 4-Wire Explained</a>
+          <p>Below the comparison: the wiring detail that decides whether the accuracy you paid for survives the cable. Lead resistance arithmetic, and when two-wire is acceptable.</p>
+        </li>
+      </ul>
+
+      <h2>Related topics</h2>
+      <p>Ranging and inertial sensors follow the same structure in their own topics: see the <a href="distance-sensors.html">ranging sensor selection guide</a>. For power budgeting, the <a href="tools.html">battery life estimator</a> uses the same average-current method described here.</p>
+
+      <aside class="author" aria-label="About this page">
+        <h2>About this topic</h2>
+        <p>This is the cornerstone page for the temperature topic. Supporting articles link upward to this page, and this page links downward to each of them, so the structure stays readable in both directions.</p>
+        <p><a href="index.html">&larr; Back to all topics</a></p>
+      </aside>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Sensor Selection Guide &mdash; an educational resource. &copy; 2026</p>
+      <p><a href="index.html">Home</a> &middot; <a href="distance-sensors.html">Distance</a> &middot; <a href="tools.html">Tools</a> &middot; <a href="blog.html">Blog</a> &middot; <a href="checklist.html">Checklist</a> &middot; <a href="faq.html">FAQ</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

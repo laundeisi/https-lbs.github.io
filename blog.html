@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Blog: Sensor Selection Notes | Sensor Selection Guide</title>
-  <meta name="description" content="Technical notes on sensor selection: datasheet comparisons, interface decisions, power budgeting and the mistakes that show up most often in real designs.">
+  <meta name="description" content="Technical notes on sensor selection, organised as two topic pyramids: temperature sensors and ranging sensors, each with a cornerstone guide and supporting articles.">
   <link rel="canonical" href="https://laundeisi.github.io/https-lbs.github.io/blog.html">
 
   <meta property="og:title" content="Blog: Sensor Selection Notes">
-  <meta property="og:description" content="Technical notes on sensor selection, datasheet comparisons and design trade-offs.">
+  <meta property="og:description" content="Two topic pyramids: temperature sensors and ranging sensors.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://laundeisi.github.io/https-lbs.github.io/blog.html">
 
@@ -18,24 +18,12 @@
     "@type": "Blog",
     "name": "Sensor Selection Notes",
     "url": "https://laundeisi.github.io/https-lbs.github.io/blog.html",
-    "description": "Technical notes on sensor selection, datasheet comparisons and design trade-offs.",
+    "description": "Technical notes on sensor selection, organised as topic pyramids.",
     "blogPost": [
-      {
-        "@type": "BlogPosting",
-        "headline": "DS18B20 vs PT100: Which Temperature Sensor Should You Use?",
-        "url": "https://laundeisi.github.io/https-lbs.github.io/post-ds18b20-vs-pt100.html",
-        "datePublished": "2026-11-28",
-        "dateModified": "2026-11-28",
-        "author": { "@type": "Person", "name": "Course project author" }
-      },
-      {
-        "@type": "BlogPosting",
-        "headline": "Ultrasonic vs Infrared vs Laser: Choosing a Ranging Sensor",
-        "url": "https://laundeisi.github.io/https-lbs.github.io/post-ranging-sensors.html",
-        "datePublished": "2026-11-28",
-        "dateModified": "2026-11-28",
-        "author": { "@type": "Person", "name": "Course project author" }
-      }
+      { "@type": "BlogPosting", "headline": "DS18B20 vs PT100: Which Temperature Sensor Should You Use?", "url": "https://laundeisi.github.io/https-lbs.github.io/post-ds18b20-vs-pt100.html", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "author": { "@type": "Person", "name": "Course project author" } },
+      { "@type": "BlogPosting", "headline": "PT100 Wiring: 2-Wire, 3-Wire and 4-Wire Explained", "url": "https://laundeisi.github.io/https-lbs.github.io/post-pt100-wiring.html", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": { "@type": "Person", "name": "Course project author" } },
+      { "@type": "BlogPosting", "headline": "Ultrasonic vs Infrared vs Laser: Choosing a Ranging Sensor", "url": "https://laundeisi.github.io/https-lbs.github.io/post-ranging-sensors.html", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "author": { "@type": "Person", "name": "Course project author" } },
+      { "@type": "BlogPosting", "headline": "Why Ultrasonic Distance Readings Drift", "url": "https://laundeisi.github.io/https-lbs.github.io/post-ultrasonic-accuracy.html", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": { "@type": "Person", "name": "Course project author" } }
     ]
   }
   </script>
@@ -46,22 +34,28 @@
     body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size:17px; line-height:1.65; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; }
     .wrap { max-width:var(--maxw); margin:0 auto; padding:0 24px; }
     .site-header { border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(255,255,255,.94); backdrop-filter:blur(8px); z-index:10; }
-    .site-header .wrap { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:68px; max-width:1040px; flex-wrap:wrap; }
+    .site-header .wrap { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:68px; max-width:1100px; flex-wrap:wrap; }
     .brand { font-weight:700; font-size:1.02rem; color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:10px; }
     .brand-mark { width:26px; height:26px; border-radius:6px; background:var(--accent); display:grid; place-items:center; }
-    .site-nav ul { display:flex; gap:20px; list-style:none; margin:0; padding:0; flex-wrap:wrap; }
+    .site-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; flex-wrap:wrap; }
     .site-nav a { color:var(--ink-soft); text-decoration:none; font-size:.92rem; font-weight:500; padding:4px 0; border-bottom:2px solid transparent; }
     .site-nav a:hover, .site-nav a.active { color:var(--accent); border-bottom-color:var(--accent); }
     .hero { background:var(--bg-alt); border-bottom:1px solid var(--line); padding:54px 0 44px; }
     h1 { font-size:clamp(1.8rem,4vw,2.4rem); line-height:1.2; letter-spacing:-.02em; margin:0 0 14px; }
     .lede { font-size:1.06rem; color:var(--ink-soft); max-width:64ch; margin:0; }
-    section { padding:46px 0; }
-    .post-card { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:var(--radius); padding:26px 26px 24px; margin-bottom:20px; transition:border-color .15s ease, box-shadow .15s ease; }
+    section { padding:44px 0; }
+    section + section { border-top:1px solid var(--line); }
+    .topic-head { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:6px; }
+    .topic-head h2 { font-size:1.15rem; color:var(--accent); margin:0; letter-spacing:-.01em; }
+    .level { font-size:.74rem; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft); background:var(--bg-alt); border:1px solid var(--line); border-radius:99px; padding:2px 9px; }
+    .topic-note { font-size:.9rem; color:var(--ink-soft); margin:0 0 20px; }
+    .post-card { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:var(--radius); padding:22px 24px; margin-bottom:14px; transition:border-color .15s ease, box-shadow .15s ease; }
     .post-card:hover { border-color:#b9cdd6; box-shadow:0 6px 20px rgba(22,32,43,.06); }
-    .post-meta { font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:8px; }
-    .post-card h2 { font-size:1.24rem; margin:0 0 8px; letter-spacing:-.015em; }
-    .post-card p { margin:0; color:var(--ink-soft); font-size:.96rem; }
-    .read { display:inline-block; margin-top:14px; font-size:.9rem; font-weight:600; color:var(--accent); }
+    .post-card.corner { border-left:4px solid var(--accent); }
+    .post-meta { font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:7px; }
+    .post-card h3 { font-size:1.16rem; margin:0 0 7px; letter-spacing:-.014em; }
+    .post-card p { margin:0; color:var(--ink-soft); font-size:.94rem; }
+    .read { display:inline-block; margin-top:12px; font-size:.89rem; font-weight:600; color:var(--accent); }
     .site-footer { background:var(--bg-alt); border-top:1px solid var(--line); padding:34px 0; font-size:.88rem; color:var(--ink-soft); text-align:center; }
     .site-footer a { color:var(--accent); text-decoration:none; }
     @media (max-width:600px){ body{font-size:16px;} }
@@ -75,6 +69,8 @@
       <nav class="site-nav" aria-label="Main navigation">
         <ul>
           <li><a href="index.html">Home</a></li>
+          <li><a href="temperature-sensors.html">Temperature</a></li>
+          <li><a href="distance-sensors.html">Distance</a></li>
           <li><a href="tools.html">Tools</a></li>
           <li><a href="blog.html" class="active">Blog</a></li>
           <li><a href="checklist.html">Checklist</a></li>
@@ -88,27 +84,69 @@
     <div class="hero">
       <div class="wrap">
         <h1>Sensor Selection Notes</h1>
-        <p class="lede">Datasheet-level comparisons written for the moment when two parts both look acceptable and one of them has to be chosen.</p>
+        <p class="lede">Two independent topic pyramids. Each has one cornerstone guide that covers the whole topic, then supporting articles that go deeper. Follow a pyramid from the top down, or jump straight to the level you need.</p>
       </div>
     </div>
 
     <section>
       <div class="wrap">
+        <div class="topic-head">
+          <h2>Temperature sensors</h2>
+          <span class="level">Pyramid 1</span>
+        </div>
+        <p class="topic-note">Cornerstone, then comparison, then wiring detail. Every supporting page links back up to the cornerstone.</p>
+
+        <a class="post-card corner" href="temperature-sensors.html">
+          <div class="post-meta">Cornerstone &middot; Topic overview</div>
+          <h3>Temperature Sensor Selection Guide</h3>
+          <p>Thermocouples, RTDs, thermistors and digital sensors compared by range, accuracy, linearity and support circuitry. The entry point for the topic.</p>
+          <span class="read">Start here &rarr;</span>
+        </a>
 
         <a class="post-card" href="post-ds18b20-vs-pt100.html">
-          <div class="post-meta">Temperature &middot; 28 November 2026</div>
-          <h2>DS18B20 vs PT100: Which Temperature Sensor Should You Use?</h2>
-          <p>The digital sensor and the platinum resistance thermometer solve the same problem in opposite ways. A specification-level comparison, and the four cases where the decision is actually easy.</p>
+          <div class="post-meta">Supporting &middot; Comparison</div>
+          <h3>DS18B20 vs PT100: Which Temperature Sensor Should You Use?</h3>
+          <p>The most common decision point in practice: the cheap digital sensor against the accurate analog one, with the four cases where the answer is unambiguous.</p>
           <span class="read">Read the comparison &rarr;</span>
+        </a>
+
+        <a class="post-card" href="post-pt100-wiring.html">
+          <div class="post-meta">Detail &middot; Implementation</div>
+          <h3>PT100 Wiring: 2-Wire, 3-Wire and 4-Wire Explained</h3>
+          <p>Lead resistance arithmetic, and the wiring decision that determines whether the accuracy you paid for survives the cable.</p>
+          <span class="read">Read the detail &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="topic-head">
+          <h2>Ranging sensors</h2>
+          <span class="level">Pyramid 2</span>
+        </div>
+        <p class="topic-note">An independent pyramid. It shares the site but not the structure of the temperature topic.</p>
+
+        <a class="post-card corner" href="distance-sensors.html">
+          <div class="post-meta">Cornerstone &middot; Topic overview</div>
+          <h3>Ranging Sensor Selection Guide</h3>
+          <p>Ultrasonic, infrared and laser compared by range, accuracy, beam width and surface dependence, organised around the failure mode of each.</p>
+          <span class="read">Start here &rarr;</span>
         </a>
 
         <a class="post-card" href="post-ranging-sensors.html">
-          <div class="post-meta">Distance &middot; 28 November 2026</div>
-          <h2>Ultrasonic vs Infrared vs Laser: Choosing a Ranging Sensor</h2>
-          <p>Range, beam angle and surface dependence decide more than price. What each technology fails at, and how that failure shows up in a real installation.</p>
+          <div class="post-meta">Supporting &middot; Comparison</div>
+          <h3>Ultrasonic vs Infrared vs Laser: Choosing a Ranging Sensor</h3>
+          <p>What each technology fails at, and how that failure shows up in a real installation.</p>
           <span class="read">Read the comparison &rarr;</span>
         </a>
 
+        <a class="post-card" href="post-ultrasonic-accuracy.html">
+          <div class="post-meta">Detail &middot; Implementation</div>
+          <h3>Why Ultrasonic Distance Readings Drift</h3>
+          <p>Speed of sound against temperature, echo timing, crosstalk and the surfaces that quietly return nothing.</p>
+          <span class="read">Read the detail &rarr;</span>
+        </a>
       </div>
     </section>
   </main>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why Ultrasonic Distance Readings Drift</title>
+  <meta name="description" content="Ultrasonic readings drift because the speed of sound depends on temperature. The arithmetic behind the error, echo timing, crosstalk, and the surfaces that return nothing.">
+  <link rel="canonical" href="https://laundeisi.github.io/https-lbs.github.io/post-ultrasonic-accuracy.html">
+
+  <meta property="og:title" content="Why Ultrasonic Distance Readings Drift">
+  <meta property="og:description" content="Temperature dependence, echo timing, crosstalk and dead surfaces in ultrasonic ranging.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://laundeisi.github.io/https-lbs.github.io/post-ultrasonic-accuracy.html">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Why Ultrasonic Distance Readings Drift",
+    "description": "The mechanism behind ultrasonic ranging error: the speed of sound against temperature, echo timing, crosstalk between sensors, and the surfaces that quietly return nothing.",
+    "datePublished": "2026-12-04",
+    "dateModified": "2026-12-04",
+    "author": { "@type": "Person", "name": "Course project author", "affiliation": { "@type": "Organization", "name": "Graduate course project" } },
+    "publisher": { "@type": "Organization", "name": "Sensor Selection Guide", "url": "https://laundeisi.github.io/https-lbs.github.io/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://laundeisi.github.io/https-lbs.github.io/post-ultrasonic-accuracy.html" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://laundeisi.github.io/https-lbs.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "Distance Sensors", "item": "https://laundeisi.github.io/https-lbs.github.io/distance-sensors.html" },
+      { "@type": "ListItem", "position": 3, "name": "Ultrasonic Accuracy", "item": "https://laundeisi.github.io/https-lbs.github.io/post-ultrasonic-accuracy.html" }
+    ]
+  }
+  </script>
+
+  <style>
+    :root { --ink:#16202b; --ink-soft:#4a5a6a; --line:#dde4ea; --bg:#fff; --bg-alt:#f5f8fa; --accent:#0d6b6b; --accent-soft:#e6f2f2; --radius:10px; --maxw:820px; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size:17px; line-height:1.7; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; }
+    .wrap { max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+    .site-header { border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(255,255,255,.94); backdrop-filter:blur(8px); z-index:10; }
+    .site-header .wrap { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:68px; max-width:1040px; flex-wrap:wrap; }
+    .brand { font-weight:700; font-size:1.02rem; color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:10px; }
+    .brand-mark { width:26px; height:26px; border-radius:6px; background:var(--accent); display:grid; place-items:center; }
+    .site-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; flex-wrap:wrap; }
+    .site-nav a { color:var(--ink-soft); text-decoration:none; font-size:.92rem; font-weight:500; padding:4px 0; border-bottom:2px solid transparent; }
+    .site-nav a:hover, .site-nav a.active { color:var(--accent); border-bottom-color:var(--accent); }
+    .crumb { font-size:.84rem; color:var(--ink-soft); padding:22px 0 0; }
+    .crumb ol { list-style:none; display:flex; gap:8px; padding:0; margin:0; flex-wrap:wrap; }
+    .crumb a { color:var(--ink-soft); text-decoration:none; }
+    .crumb li + li::before { content:"/"; margin-right:8px; color:#b9cdd6; }
+    article { padding:18px 0 50px; }
+    h1 { font-size:clamp(1.7rem,3.6vw,2.2rem); line-height:1.24; letter-spacing:-.02em; margin:14px 0 12px; }
+    .byline { font-size:.88rem; color:var(--ink-soft); margin:0 0 26px; padding-bottom:20px; border-bottom:1px solid var(--line); }
+    h2 { font-size:1.24rem; letter-spacing:-.015em; margin:36px 0 12px; }
+    h3 { font-size:1.02rem; margin:24px 0 8px; }
+    p { margin:0 0 16px; }
+    ul { margin:0 0 16px; padding-left:22px; }
+    li { margin-bottom:8px; }
+    .up { display:inline-block; font-size:.84rem; color:var(--accent); text-decoration:none; margin-bottom:6px; font-weight:600; }
+    .up:hover { text-decoration:underline; }
+    .calc { background:var(--bg-alt); border-left:3px solid var(--accent); border-radius:0 8px 8px 0; padding:16px 20px; margin:20px 0 24px; font-size:.94rem; }
+    .calc strong { display:block; margin-bottom:6px; }
+    code { background:var(--bg-alt); padding:1px 5px; border-radius:4px; font-size:.9em; }
+    .table-scroll { overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); margin:20px 0 26px; }
+    table { width:100%; border-collapse:collapse; font-size:.91rem; min-width:460px; }
+    caption { text-align:left; padding:14px 18px; font-size:.83rem; color:var(--ink-soft); background:var(--bg-alt); border-bottom:1px solid var(--line); }
+    thead th { text-align:left; background:var(--bg-alt); font-size:.76rem; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft); padding:12px 16px; border-bottom:1px solid var(--line); }
+    tbody th { text-align:left; font-weight:600; padding:12px 16px; border-bottom:1px solid var(--line); width:30%; }
+    tbody td { padding:12px 16px; border-bottom:1px solid var(--line); color:var(--ink-soft); }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom:none; }
+    .author { background:var(--bg-alt); border:1px solid var(--line); border-radius:var(--radius); padding:22px 24px; margin:40px 0 0; font-size:.92rem; }
+    .author h2 { font-size:1rem; margin:0 0 8px; }
+    .author p { margin:0 0 10px; color:var(--ink-soft); }
+    .author ul { margin:0; padding-left:20px; }
+    .author a { color:var(--accent); }
+    .site-footer { background:var(--bg-alt); border-top:1px solid var(--line); padding:34px 0; font-size:.88rem; color:var(--ink-soft); text-align:center; }
+    .site-footer a { color:var(--accent); text-decoration:none; }
+    @media (max-width:600px){ body{font-size:16px;} }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark"></span>Sensor Selection Guide</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="temperature-sensors.html">Temperature</a></li>
+          <li><a href="distance-sensors.html" class="active">Distance</a></li>
+          <li><a href="tools.html">Tools</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="checklist.html">Checklist</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="distance-sensors.html">Distance Sensors</a></li>
+        <li aria-current="page">Ultrasonic Accuracy</li>
+      </ol>
+    </nav>
+
+    <article>
+      <a class="up" href="distance-sensors.html">&uarr; Ranging Sensor Selection Guide</a>
+      <h1>Why Ultrasonic Distance Readings Drift</h1>
+      <p class="byline">Detail page &middot; Updated <time datetime="2026-12-04">4 December 2026</time> &middot; 5 min read</p>
+
+      <p>An ultrasonic module measures time and reports distance. Everything that makes the measurement unreliable is hidden inside that conversion, because the number it returns looks like a measurement rather than a calculation. There are four separate mechanisms behind the drift, and only one of them can be fixed in software.</p>
+
+      <h2>1. The speed of sound is not a constant</h2>
+
+      <p>Most modules assume a fixed speed of sound, usually 343 m/s, which is the value at about 20 &deg;C. The actual value changes roughly 0.6 m/s per degree Celsius, which is about 0.17% per degree.</p>
+
+      <div class="calc">
+        <strong>Error at a fixed 343 m/s assumption, 2 m target</strong>
+        At 0 &deg;C the true speed is about 331 m/s, so the error is roughly (343 - 331) / 343 &asymp; 3.5%.<br>
+        At 2 m that is about <strong>7 cm of apparent error</strong>, with no fault anywhere in the hardware.<br>
+        At 40 &deg;C the error goes the other way, by a similar amount.
+      </div>
+
+      <p>This is the one mechanism that can be corrected in software: measure the air temperature and adjust the assumed speed before converting time to distance. It is also the reason a sensor that reads perfectly in a laboratory reads badly outdoors, and why readings in a cold warehouse look systematically long.</p>
+
+      <h2>2. The echo is timed with limited resolution</h2>
+
+      <p>The module measures the interval between transmit and receive with a timer, and the resolution of that timer bounds the distance resolution. A 1 &micro;s timing granularity corresponds to about 0.17 mm of one-way distance, which is negligible. The practical limit is the detection threshold instead: the receiver has to decide when the returning amplitude crosses a fixed level, and that moment moves with the loudness of the echo.</p>
+
+      <p>A strong echo from a hard flat wall crosses the threshold early. A weak echo from a soft surface crosses it late. Both are reported as distances, and the difference shows up as a bias that depends on the target rather than on the distance.</p>
+
+      <h2>3. Crosstalk between sensors</h2>
+
+      <p>Several ultrasonic modules in one installation hear each other. A module can trigger on another module's pulse and report a distance derived from someone else's transmit time, which produces readings that are stable, plausible and completely wrong. It usually appears as occasional outliers rather than a constant offset, which makes it easy to dismiss as noise.</p>
+
+      <p>The fixes are all sequencing: trigger modules one at a time, add randomised delays between measurements, or aim adjacent modules so their cones do not overlap.</p>
+
+      <h2>4. Some surfaces return nothing</h2>
+
+      <table>
+        <caption>Target surfaces and their effect on an ultrasonic echo</caption>
+        <thead>
+          <tr><th scope="col">Target</th><th scope="col">Behaviour</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Hard flat wall, normal incidence</th><td>Strong echo, most reliable case</td></tr>
+          <tr><th scope="row">Surface angled away</th><td>Echo deflects away; reading is missing or long</td></tr>
+          <tr><th scope="row">Curtain, foam, clothing</th><td>Absorbed; sensor reports no target</td></tr>
+          <tr><th scope="row">Thin rod or wire</th><td>Echo too weak to cross the threshold</td></tr>
+          <tr><th scope="row">Person</th><td>Variable, depends on clothing and pose</td></tr>
+        </tbody>
+      </table>
+
+      <p>The failure is silent. Most modules return a timeout value rather than an error, and a timeout that is not handled in code becomes a distance of zero or a distance of maximum range, depending on the library.</p>
+
+      <h2>What can and cannot be fixed</h2>
+      <ul>
+        <li><strong>Temperature compensation:</strong> fixable in software, and usually the largest single improvement.</li>
+        <li><strong>Crosstalk:</strong> fixable by sequencing the triggers, at the cost of update rate.</li>
+        <li><strong>Threshold bias:</strong> partially fixable by filtering, but the bias depends on the target, so a filter only averages it.</li>
+        <li><strong>Dead surfaces:</strong> not fixable. This is a limitation of the physics, and the reason ultrasonic is the wrong technology for soft or angled targets.</li>
+      </ul>
+
+      <p>For whether ultrasonic is the right choice at all, see the <a href="post-ranging-sensors.html">ultrasonic vs infrared vs laser comparison</a>, or return to the <a href="distance-sensors.html">ranging sensor selection guide</a>.</p>
+
+      <aside class="author" aria-label="About the author and sources">
+        <h2>About this article</h2>
+        <p>Detail page in the distance topic. The speed-of-sound figures are standard values for dry air at atmospheric pressure; humidity shifts them by a smaller amount and is omitted here deliberately.</p>
+        <h3>Sources</h3>
+        <ul>
+          <li><a href="https://www.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf" target="_blank" rel="nofollow noopener">HC-SR04 ultrasonic module datasheet</a></li>
+          <li><a href="https://www.st.com/resource/en/datasheet/vl53l0x.pdf" target="_blank" rel="nofollow noopener">STMicroelectronics VL53L0X time-of-flight ranging datasheet</a></li>
+        </ul>
+        <p style="margin-top:14px"><a href="distance-sensors.html">&uarr; Back to the distance topic</a></p>
+      </aside>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Sensor Selection Guide &mdash; an educational resource. &copy; 2026</p>
+      <p><a href="index.html">Home</a> &middot; <a href="temperature-sensors.html">Temperature</a> &middot; <a href="tools.html">Tools</a> &middot; <a href="blog.html">Blog</a> &middot; <a href="checklist.html">Checklist</a> &middot; <a href="faq.html">FAQ</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
