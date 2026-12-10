@@ -180,6 +180,8 @@
 
       <p>Technically the blocks carry a <code>data-order</code> attribute listing a position per region, and the script moves real DOM nodes rather than applying a CSS <code>order</code> property. Moving the nodes keeps the existing section styling valid; a CSS-only approach would leave borders and margins attached to positions rather than to blocks.</p>
 
+      <p>The script is referenced with a version query string, <code>geo.js?v=20261205</code>. Without it, a browser that has already loaded the file keeps serving the cached copy for up to ten minutes and an updated reordering rule appears not to work. Versioning the reference makes each deployment take effect immediately, at the cost of having to bump the string when the file changes.</p>
+
       <div class="callout">
         <h3>Known cost: layout shift</h3>
         <p>Because the reorder runs after the page has already rendered, the first visit can show a small vertical jump. That is a real Core Web Vitals cost, measured as CLS, and it is the same architectural trade-off as the crawler limitation below: a server that rendered the order per country would remove the shift and make the order visible to crawlers. The jump is reduced here by fading the container through the change, but it is not eliminated.</p>
@@ -312,6 +314,6 @@
     </div>
   </footer>
 
-  <script src="geo.js" defer></script>
+  <script src="geo.js?v=20261205" defer></script>
 </body>
 </html>
