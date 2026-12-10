@@ -140,6 +140,59 @@
     }
   }
 
+  /* ---------- section order per region ----------
+     Each reorderable element carries data-order="EAEU:1,EU:1,US:2,...".
+     Lower numbers render first. Elements without a rule for the active region
+     fall back to DEFAULT, then to 99 so they keep their place at the end.
+     Reordering moves real DOM nodes, so the CSS that styles these sections
+     keeps working; only the sequence changes. */
+  function orderValueFor(el, region) {
+    var spec = el.getAttribute('data-order') || '';
+    var map = {};
+    spec.split(',').forEach(function (pair) {
+      var bits = pair.split(':');
+      if (bits.length === 2) {
+        var key = bits[0].trim();
+        var val = parseInt(bits[1], 10);
+        if (key && !isNaN(val)) { map[key] = val; }
+      }
+    });
+    if (typeof map[region] === 'number') { return map[region]; }
+    if (typeof map.DEFAULT === 'number') { return map.DEFAULT; }
+    return 99;
+  }
+
+  function applyRegionOrder(region) {
+    var host = document.querySelector('[data-region-order-host]');
+    if (!host) { return; }
+
+    var items = Array.prototype.filter.call(host.children, function (el) {
+      return el.nodeType === 1 && el.hasAttribute('data-order');
+    });
+    if (items.length < 2) { return; }
+
+    var sorted = items.slice().sort(function (a, b) {
+      var va = orderValueFor(a, region);
+      var vb = orderValueFor(b, region);
+      if (va === vb) { return items.indexOf(a) - items.indexOf(b); }
+      return va - vb;
+    });
+
+    var alreadyOrdered = sorted.every(function (el, i) { return el === items[i]; });
+    if (alreadyOrdered) { return; }
+
+    /* Fade through the change rather than snapping, so the shift reads as
+       deliberate instead of as a rendering fault. */
+    host.style.transition = 'opacity 140ms ease';
+    host.style.opacity = '0.45';
+
+    sorted.forEach(function (el) { host.appendChild(el); });
+
+    window.requestAnimationFrame(function () {
+      host.style.opacity = '1';
+    });
+  }
+
   /* ---------- region notes ---------- */
   function applyNotes(region) {
     var host = document.getElementById('geo-region-notes');
@@ -202,6 +255,7 @@
     document.documentElement.setAttribute('data-region', region);
     applyUnits(region);
     applyNotes(region);
+    applyRegionOrder(region);
 
     /* Publish the result so page-level scripts can react to it.
        window.GeoRegion is available immediately; the event covers scripts
@@ -265,6 +319,7 @@
          page scripts do not wait forever for a region that will not arrive. */
       applyUnits('OTHER');
       applyNotes('OTHER');
+      applyRegionOrder('OTHER');
       try {
         window.GeoRegion = { region: 'OTHER', imperial: false, country: null, source: 'fallback' };
         document.dispatchEvent(new CustomEvent('geo:region', { detail: window.GeoRegion }));

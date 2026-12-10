@@ -154,6 +154,37 @@
 
       <p>The five-region model is a deliberate loss of resolution in exchange for being correct where it matters. Two countries in the same region can still differ — the APAC row is honest about that, because the marks genuinely do differ — but the model never claims a precision it does not have. A coarse answer that is labelled as coarse is more useful than a precise answer that is stale.</p>
 
+      <h2>Section order changes by region</h2>
+
+      <p>Beyond the units and the certification text, the home page presents its sections in a different sequence depending on the region. The reasoning is that the first question a visitor asks differs by market.</p>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Home page section order per region</caption>
+          <thead>
+            <tr>
+              <th scope="col">Region</th>
+              <th scope="col">Order</th>
+              <th scope="col">Why</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">EAEU</th><td>Certification &rarr; criteria &rarr; topics</td><td>EAC documentation is checked at customs, so it is a purchase blocker before the part choice matters.</td></tr>
+            <tr><th scope="row">EU</th><td>Certification &rarr; criteria &rarr; topics</td><td>The same logic: CE and RoHS obligations fall on the integrator and are decided early.</td></tr>
+            <tr><th scope="row">US</th><td>Criteria &rarr; certification &rarr; topics</td><td>Parts are available without import friction, so the technical comparison is the first question; FCC comes second.</td></tr>
+            <tr><th scope="row">APAC</th><td>Topics &rarr; criteria &rarr; certification</td><td>Marks diverge per country and cannot be summarised in one block, so browsing the topic comes first.</td></tr>
+            <tr><th scope="row">OTHER</th><td>Topics &rarr; criteria &rarr; certification</td><td>No generalisation is possible, so the site leads with the content that is the same everywhere.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Technically the blocks carry a <code>data-order</code> attribute listing a position per region, and the script moves real DOM nodes rather than applying a CSS <code>order</code> property. Moving the nodes keeps the existing section styling valid; a CSS-only approach would leave borders and margins attached to positions rather than to blocks.</p>
+
+      <div class="callout">
+        <h3>Known cost: layout shift</h3>
+        <p>Because the reorder runs after the page has already rendered, the first visit can show a small vertical jump. That is a real Core Web Vitals cost, measured as CLS, and it is the same architectural trade-off as the crawler limitation below: a server that rendered the order per country would remove the shift and make the order visible to crawlers. The jump is reduced here by fading the container through the change, but it is not eliminated.</p>
+      </div>
+
       <h2>How the country is detected</h2>
 
       <ol class="flow">
@@ -253,6 +284,7 @@
             <tr><th scope="row">Open the site from the EAEU</th><td>Bar shows the detected country, region EAEU, metric units, EAC note filled in</td></tr>
             <tr><th scope="row">Switch the selector to US</th><td>Marked values become &deg;F, the note becomes FCC Part 15, the tools converter switches to &deg;F and inches</td></tr>
             <tr><th scope="row">Reload the page</th><td>The manual choice persists</td></tr>
+            <tr><th scope="row">Compare US with EAEU</th><td>On the home page the certification block moves from first to second, and the topic cards move to the end</td></tr>
             <tr><th scope="row">Block both endpoints</th><td>No region is claimed, metric stays, page is otherwise complete</td></tr>
             <tr><th scope="row">Inspect the page source</th><td>Metric values appear in the HTML; imperial appears only after the script runs</td></tr>
           </tbody>
