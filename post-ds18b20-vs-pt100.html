@@ -154,8 +154,8 @@
           </thead>
           <tbody>
             <tr><th scope="row">Output</th><td>Digital, one-wire bus</td><td>Resistance change</td></tr>
-            <tr><th scope="row">Typical accuracy</th><td>About &plusmn;0.5 &deg;C (-10 to +85 &deg;C)</td><td>About &plusmn;0.15 &deg;C at 0 &deg;C</td></tr>
-            <tr><th scope="row">Usable range</th><td>-55 to +125 &deg;C</td><td>-200 to +600 &deg;C depending on probe</td></tr>
+            <tr><th scope="row">Typical accuracy</th><td><span data-c="About &plusmn;0.5 &deg;C (-10 to +85 &deg;C)" data-f="About &plusmn;0.9 &deg;F (14 to 185 &deg;F)">About &plusmn;0.5 &deg;C (-10 to +85 &deg;C)</span></td><td><span data-c="About &plusmn;0.15 &deg;C at 0 &deg;C" data-f="About &plusmn;0.27 &deg;F at 32 &deg;F">About &plusmn;0.15 &deg;C at 0 &deg;C</span></td></tr>
+            <tr><th scope="row">Usable range</th><td><span data-c="-55 to +125 &deg;C" data-f="-67 to +257 &deg;F">-55 to +125 &deg;C</span></td><td><span data-c="-200 to +600 &deg;C depending on probe" data-f="-328 to +1112 &deg;F depending on probe">-200 to +600 &deg;C depending on probe</span></td></tr>
             <tr><th scope="row">Signal conditioning</th><td>None required</td><td>Excitation current, reference resistor, amplifier or dedicated ADC</td></tr>
             <tr><th scope="row">Long cable runs</th><td>Tolerant, digital signalling</td><td>Requires 3-wire or 4-wire compensation</td></tr>
             <tr><th scope="row">Multi-point sensing</th><td>Many devices on one bus, each with a unique ID</td><td>One converter channel per probe</td></tr>
@@ -186,7 +186,7 @@
       <h2>Frequently asked questions</h2>
 
       <h3>Is the DS18B20 more accurate than a PT100?</h3>
-      <p>No. A standard DS18B20 is specified to about &plusmn;0.5 &deg;C over -10 to +85 &deg;C, while a Class A PT100 is specified to about &plusmn;0.15 &deg;C at 0 &deg;C. The PT100 is the more accurate part; the DS18B20 trades accuracy for a digital interface.</p>
+      <p>No. <span data-c="A standard DS18B20 is specified to about &plusmn;0.5 &deg;C over -10 to +85 &deg;C, while a Class A PT100 is specified to about &plusmn;0.15 &deg;C at 0 &deg;C." data-f="A standard DS18B20 is specified to about &plusmn;0.9 &deg;F over 14 to 185 &deg;F, while a Class A PT100 is specified to about &plusmn;0.27 &deg;F at 32 &deg;F.">A standard DS18B20 is specified to about &plusmn;0.5 &deg;C over -10 to +85 &deg;C, while a Class A PT100 is specified to about &plusmn;0.15 &deg;C at 0 &deg;C.</span> The PT100 is the more accurate part; the DS18B20 trades accuracy for a digital interface.</p>
 
       <h3>Can a PT100 be connected directly to a microcontroller?</h3>
       <p>Not directly. A PT100 changes resistance with temperature, so it needs an excitation current, a precision reference resistor and an amplifier or a dedicated converter such as the MAX31865.</p>
@@ -221,5 +221,6 @@
     </div>
   </footer>
 
+  <script src="geo.js" defer></script>
 </body>
 </html>

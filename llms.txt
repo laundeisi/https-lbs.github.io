@@ -61,6 +61,16 @@ The site is organised as two independent topic pyramids. Each pyramid has one co
 - [FAQ and Feedback](https://laundeisi.github.io/https-lbs.github.io/faq.html): Ten questions on measurement, part selection, wiring and the site itself, plus a feedback form. Published with FAQPage structured data.
 - [Sensor Selection Checklist](https://laundeisi.github.io/https-lbs.github.io/checklist.html): A 32-point engineering checklist for choosing a sensor, grouped into requirement definition, measurement performance, interface and electrical, environment, power and lifecycle, and verification before committing. Checkbox state is stored in the visitor's browser only.
 
+## Regional adaptation
+
+The site detects the visitor's country from the IP address and adjusts content automatically. Three things change:
+
+- Units: visitors in the United States see marked values converted to degrees Fahrenheit and inches; other regions see metric.
+- Certification notes: the EU, the United States, the EAEU and Asia-Pacific each get a region-specific paragraph on CE, FCC Part 15, EAC (TR CU 004/2011 and TR CU 020/2011) and the APAC marks, injected into the topic cornerstone pages.
+- Supply notes: distribution channels described per region.
+
+Detection uses an IP geolocation lookup at page load and caches the result in the browser. No cookie is set, and the visitor can override the region with a selector in the region bar; the override is stored in localStorage.
+
 ## Optional
 
 - [robots.txt](https://laundeisi.github.io/https-lbs.github.io/robots.txt): Crawl policy, including the AI crawler tiers.
