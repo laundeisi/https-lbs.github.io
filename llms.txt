@@ -14,7 +14,7 @@ Key questions the site answers:
 ## Core pages
 
 - [Sensor Selection Guide (home)](https://laundeisi.github.io/https-lbs.github.io/): Entry point. Introduces sensor selection as a trade-off exercise, provides a comparison table of how accuracy, range, interface, response time, and cost differ between temperature and distance sensors, and answers three common selection questions.
-- [Sensor Engineering Calculators](https://laundeisi.github.io/https-lbs.github.io/tools.html): Two interactive browser-based tools for early-stage design decisions.
+- [Sensor Calculators](https://laundeisi.github.io/https-lbs.github.io/tools.html): Three interactive browser-based tools: battery life, ADC resolution, and a datasheet unit converter that handles temperature points, temperature tolerances and lengths.
 
 ## Interactive tools
 
@@ -69,9 +69,15 @@ The site detects the visitor's country from the IP address and adjusts content a
 - Certification notes: the EU, the United States, the EAEU and Asia-Pacific each get a region-specific paragraph on CE, FCC Part 15, EAC (TR CU 004/2011 and TR CU 020/2011) and the APAC marks, injected into the topic cornerstone pages.
 - Supply notes: distribution channels described per region.
 
+The tools page carries the same logic in an interactive form. Its unit converter starts in degrees Fahrenheit and inches for visitors in the United States and in degrees Celsius and millimetres elsewhere, and it states explicitly that electrical units have no imperial counterpart, so the battery and ADC calculators are unit-neutral.
+
 Detection uses an IP geolocation lookup at page load and caches the result in the browser. No cookie is set, and the visitor can override the region with a selector in the region bar; the override is stored in localStorage.
+
+The full method is documented on the site, including why five regions rather than one per country, the failure behaviour at each step of the detection pipeline, the difference between converting a temperature value and a temperature tolerance, and the architectural limitation that client-side adaptation is invisible to crawlers.
+
+- [Regional Adaptation: How This Site Changes by Country](https://laundeisi.github.io/https-lbs.github.io/regions.html): Method note covering the five-region model, the detection pipeline and its fallbacks, unit conversion arithmetic, the privacy position, geographic ambiguities such as EFTA, the United Kingdom and Canada, and why the site has no translated versions.
 
 ## Optional
 
 - [robots.txt](https://laundeisi.github.io/https-lbs.github.io/robots.txt): Crawl policy, including the AI crawler tiers.
-- [sitemap.xml](https://laundeisi.github.io/https-lbs.github.io/sitemap.xml): Machine-readable list of the eleven published pages.
+- [sitemap.xml](https://laundeisi.github.io/https-lbs.github.io/sitemap.xml): Machine-readable list of the twelve published pages.

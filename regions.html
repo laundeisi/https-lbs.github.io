@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regional Adaptation: How This Site Changes by Country</title>
+  <meta name="description" content="How this site detects a visitor's country, which content changes by region, why five regions rather than one per country, and where the approach fails.">
+  <link rel="canonical" href="https://laundeisi.github.io/https-lbs.github.io/regions.html">
+
+  <meta property="og:title" content="Regional Adaptation: How This Site Changes by Country">
+  <meta property="og:description" content="The detection pipeline, the region model, unit conversion pitfalls and the limits of client-side geo-targeting.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://laundeisi.github.io/https-lbs.github.io/regions.html">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Regional Adaptation: How This Site Changes Content by Country",
+    "description": "The detection pipeline, the five-region model, unit conversion pitfalls including point versus delta, privacy handling, and the limits of client-side IP geolocation.",
+    "datePublished": "2026-12-04",
+    "dateModified": "2026-12-04",
+    "author": { "@type": "Person", "name": "Course project author", "affiliation": { "@type": "Organization", "name": "Graduate course project" } },
+    "publisher": { "@type": "Organization", "name": "Sensor Selection Guide", "url": "https://laundeisi.github.io/https-lbs.github.io/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://laundeisi.github.io/https-lbs.github.io/regions.html" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://laundeisi.github.io/https-lbs.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "Regional Adaptation", "item": "https://laundeisi.github.io/https-lbs.github.io/regions.html" }
+    ]
+  }
+  </script>
+
+  <style>
+    :root { --ink:#16202b; --ink-soft:#4a5a6a; --line:#dde4ea; --bg:#fff; --bg-alt:#f5f8fa; --accent:#0d6b6b; --accent-soft:#e6f2f2; --radius:10px; --maxw:840px; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size:17px; line-height:1.7; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; }
+    .wrap { max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+    .site-header { border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(255,255,255,.94); backdrop-filter:blur(8px); z-index:10; }
+    .site-header .wrap { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:68px; max-width:1120px; flex-wrap:wrap; }
+    .brand { font-weight:700; font-size:1.02rem; color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:10px; }
+    .brand-mark { width:26px; height:26px; border-radius:6px; background:var(--accent); display:grid; place-items:center; }
+    .site-nav ul { display:flex; gap:17px; list-style:none; margin:0; padding:0; flex-wrap:wrap; }
+    .site-nav a { color:var(--ink-soft); text-decoration:none; font-size:.9rem; font-weight:500; padding:4px 0; border-bottom:2px solid transparent; }
+    .site-nav a:hover, .site-nav a.active { color:var(--accent); border-bottom-color:var(--accent); }
+    .crumb { font-size:.84rem; color:var(--ink-soft); padding:22px 0 0; }
+    .crumb ol { list-style:none; display:flex; gap:8px; padding:0; margin:0; flex-wrap:wrap; }
+    .crumb a { color:var(--ink-soft); text-decoration:none; }
+    .crumb li + li::before { content:"/"; margin-right:8px; color:#b9cdd6; }
+    article { padding:18px 0 50px; }
+    h1 { font-size:clamp(1.7rem,3.6vw,2.2rem); line-height:1.24; letter-spacing:-.02em; margin:14px 0 12px; }
+    .byline { font-size:.88rem; color:var(--ink-soft); margin:0 0 26px; padding-bottom:20px; border-bottom:1px solid var(--line); }
+    h2 { font-size:1.24rem; letter-spacing:-.015em; margin:36px 0 12px; }
+    h3 { font-size:1.02rem; margin:24px 0 8px; }
+    p { margin:0 0 16px; }
+    ul, ol { margin:0 0 16px; padding-left:22px; }
+    li { margin-bottom:8px; }
+    code { background:var(--bg-alt); padding:1px 5px; border-radius:4px; font-size:.88em; }
+    .table-scroll { overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); margin:20px 0 26px; }
+    table { width:100%; border-collapse:collapse; font-size:.88rem; min-width:660px; }
+    caption { text-align:left; padding:14px 18px; font-size:.83rem; color:var(--ink-soft); background:var(--bg-alt); border-bottom:1px solid var(--line); }
+    thead th { text-align:left; background:var(--bg-alt); font-size:.75rem; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft); padding:11px 15px; border-bottom:1px solid var(--line); }
+    tbody th { text-align:left; font-weight:600; padding:11px 15px; border-bottom:1px solid var(--line); }
+    tbody td { padding:11px 15px; border-bottom:1px solid var(--line); color:var(--ink-soft); }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom:none; }
+    .calc { background:var(--bg-alt); border-left:3px solid var(--accent); border-radius:0 8px 8px 0; padding:16px 20px; margin:20px 0 24px; font-size:.94rem; }
+    .calc strong { display:block; margin-bottom:6px; }
+    .flow { list-style:none; padding:0; margin:18px 0 24px; counter-reset:step; }
+    .flow li { position:relative; padding:0 0 18px 42px; border-left:2px solid var(--line); margin-left:12px; }
+    .flow li:last-child { border-left-color:transparent; padding-bottom:0; }
+    .flow li::before { counter-increment:step; content:counter(step); position:absolute; left:-13px; top:0; width:24px; height:24px; border-radius:50%; background:var(--accent); color:#fff; font-size:.78rem; font-weight:700; display:grid; place-items:center; }
+    .flow strong { display:block; margin-bottom:2px; }
+    .flow span { font-size:.9rem; color:var(--ink-soft); }
+    .callout { border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; margin:22px 0; background:var(--bg-alt); font-size:.94rem; }
+    .callout h3 { margin:0 0 8px; font-size:.98rem; }
+    .callout p:last-child { margin-bottom:0; }
+    .site-footer { background:var(--bg-alt); border-top:1px solid var(--line); padding:34px 0; font-size:.88rem; color:var(--ink-soft); text-align:center; }
+    .site-footer a { color:var(--accent); text-decoration:none; }
+    @media (max-width:600px){ body{font-size:16px;} }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark"></span>Sensor Selection Guide</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="temperature-sensors.html">Temperature</a></li>
+          <li><a href="distance-sensors.html">Distance</a></li>
+          <li><a href="tools.html">Tools</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="checklist.html">Checklist</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="regions.html" class="active">Regions</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li aria-current="page">Regional Adaptation</li>
+      </ol>
+    </nav>
+
+    <article>
+      <h1>Regional Adaptation: How This Site Changes by Country</h1>
+      <p class="byline">Method note &middot; Updated <time datetime="2026-12-04">4 December 2026</time> &middot; 6 min read</p>
+
+      <p>Three things about a sensor change when you cross a border: the unit the specification is written in, the certification mark the product needs, and where you can buy it. Everything else — accuracy, range, interface, drift — is physics and does not care about geography. This page documents which content is adapted, how the country is detected, and where the approach breaks down.</p>
+
+      <div class="callout">
+        <h3>What you should see at the top of every page</h3>
+        <p>A region bar showing the country detected from your IP address and the region it maps to, with a selector to override it. If detection fails entirely, no region is claimed and the site stays in its default metric state.</p>
+      </div>
+
+      <h2>The five-region model</h2>
+
+      <p>Countries are mapped to five regions. The grouping is not geographical convenience: each region corresponds to a distinct certification regime, which is the only difference that changes what an engineer actually has to do.</p>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Regions, their unit convention, and the certification regime that defines them</caption>
+          <thead>
+            <tr>
+              <th scope="col">Region</th>
+              <th scope="col">Includes</th>
+              <th scope="col">Units</th>
+              <th scope="col">Certification</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">EU</th><td>27 member states plus EFTA (IS, LI, NO, CH)</td><td>Metric</td><td>CE marking, EMC Directive 2014/30/EU, RoHS, REACH</td></tr>
+            <tr><th scope="row">US</th><td>United States</td><td>Imperial where marked</td><td>FCC Part 15, UL for mains equipment</td></tr>
+            <tr><th scope="row">EAEU</th><td>BY, RU, KZ, AM, KG</td><td>Metric</td><td>EAC, TR CU 004/2011 and TR CU 020/2011</td></tr>
+            <tr><th scope="row">APAC</th><td>CN, JP, KR, IN, SG, MY, TH, VN, ID, PH, AU, NZ, TW, HK</td><td>Metric</td><td>Divergent per country: CCC, SRRC, VCCI, PSE, KC, BIS, WPC</td></tr>
+            <tr><th scope="row">OTHER</th><td>Everywhere else</td><td>Metric</td><td>Not generalised; datasheet plus local authority</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Why five regions and not one per country</h2>
+
+      <p>A per-country model needs roughly 190 branches, and 190 paragraphs of certification text that somebody has to verify and keep current. That maintenance cost is paid every time a regulation changes, and regulations change often.</p>
+
+      <p>The five-region model is a deliberate loss of resolution in exchange for being correct where it matters. Two countries in the same region can still differ — the APAC row is honest about that, because the marks genuinely do differ — but the model never claims a precision it does not have. A coarse answer that is labelled as coarse is more useful than a precise answer that is stale.</p>
+
+      <h2>How the country is detected</h2>
+
+      <ol class="flow">
+        <li><strong>Primary lookup</strong><span>A request to a geolocation endpoint returns the ISO country code and country name. Three-second timeout.</span></li>
+        <li><strong>Fallback lookup</strong><span>If the primary fails, times out or returns no country, a second endpoint is tried with the same timeout.</span></li>
+        <li><strong>Country to region</strong><span>A lookup table maps the ISO code to one of the five regions. Unknown codes fall through to OTHER.</span></li>
+        <li><strong>Apply and publish</strong><span>Units, certification note and supply note are applied, and the result is published to the page so any script can react to it.</span></li>
+        <li><strong>Cache</strong><span>The detected region is stored in the browser so the lookup does not repeat on every page load.</span></li>
+      </ol>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Failure behaviour at each step</caption>
+          <thead>
+            <tr><th scope="col">Failure</th><th scope="col">Behaviour</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Primary endpoint times out</th><td>Fallback endpoint is used; the visitor sees no error.</td></tr>
+            <tr><th scope="row">Both endpoints fail</th><td>Region is published as OTHER, page stays metric, no region is claimed in the bar.</td></tr>
+            <tr><th scope="row">Visitor is on a VPN</th><td>The detected country is the exit node's, not the visitor's. The override exists for this reason.</td></tr>
+            <tr><th scope="row">Visitor overrides manually</th><td>The choice is stored and takes priority over detection on later visits.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>What is converted and what is not</h2>
+
+      <p>Marked temperature and length values are swapped between metric and imperial for visitors in the United States. Everything else is left alone, and the reason is worth stating explicitly.</p>
+
+      <h3>Point values convert, tolerances convert differently</h3>
+
+      <p>This is the mistake that appears in real specifications. A temperature <em>point</em> converts with the full formula, because the offset matters. A temperature <em>tolerance</em> is a difference, so the offset cancels and only the ratio 9/5 applies.</p>
+
+      <div class="calc">
+        <strong>Worked example</strong>
+        A reading of 25 &deg;C is 77 &deg;F. The offset is applied.<br>
+        A tolerance of &plusmn;1 &deg;C is &plusmn;1.8 &deg;F, <em>not</em> &plusmn;33.8 &deg;F.<br>
+        Applying the point formula to a tolerance overstates the error by a factor of nearly 20.
+      </div>
+
+      <h3>Electrical units have no imperial counterpart</h3>
+
+      <p>Volts, milliamps, millivolts per bit and milliampere-hours are SI in every datasheet, in every country. There is no imperial volt. The battery-life and ADC calculators on the <a href="tools.html">tools page</a> are therefore unit-neutral, and the page says so rather than silently omitting the conversion.</p>
+
+      <h3>Conversions are precomputed, not calculated live</h3>
+
+      <p>Each marked value carries both of its forms in the markup, written by hand and checked. The script swaps text rather than performing arithmetic. This removes a whole class of defect — rounding drift, wrong significant figures, a formula applied in the wrong direction — at the cost of having to write both values for every marked figure.</p>
+
+      <h2>Privacy</h2>
+
+      <ul>
+        <li><strong>No cookie is set.</strong> The region bar states this on the page itself.</li>
+        <li><strong>The lookup sends your IP address</strong> to the geolocation endpoint, which returns a country code. That is inherent to any IP-based method; there is no way to detect a country without revealing the address.</li>
+        <li><strong>Two keys are stored locally:</strong> the detected region and an optional override. Both live in <code>localStorage</code> on your device and are never transmitted.</li>
+        <li><strong>Nothing is logged server-side,</strong> because there is no server. The site is static files on a hosting platform.</li>
+      </ul>
+
+      <h2>Limitations</h2>
+
+      <h3>Crawlers see the default state</h3>
+
+      <p>This is the most important limitation, and it is architectural rather than a bug. The adaptation runs in the browser, so a search engine fetching the HTML receives the default metric content and never executes the region logic. Server-side geolocation would return different HTML per country — but that requires a server, which a static host does not provide.</p>
+
+      <p>For this site the trade-off is acceptable, because the adapted content is supplementary: certification notes and unit convenience. The primary content — the comparisons, the calculators, the silo structure — is identical for every visitor and fully crawlable. If the certification text were the main content of the site, client-side adaptation would be the wrong architecture.</p>
+
+      <h3>Geographic ambiguity is real</h3>
+
+      <ul>
+        <li><strong>EFTA is grouped with the EU</strong> because CE marking applies there in practice, even though those countries are not members.</li>
+        <li><strong>The United Kingdom sits in OTHER.</strong> It is metric by statute but uses miles, and its post-Brexit UKCA mark means neither CE nor EU text is strictly correct.</li>
+        <li><strong>Canada sits in OTHER</strong> and is metric officially, despite sharing a border and an industry with the United States.</li>
+      </ul>
+
+      <p>Each of these is a case where a per-country model would be more accurate and the five-region model is knowingly approximate. Naming them is more honest than pretending the model is exact.</p>
+
+      <h2>Why there are no translated versions</h2>
+
+      <p>Detecting a country and serving a translated page are different problems, and only the first is solved here. Publishing a second language would need:</p>
+
+      <ul>
+        <li><strong>Separate URLs</strong> per language, not one page that rewrites itself, because a single URL cannot be indexed twice.</li>
+        <li><strong>Reciprocal <code>hreflang</code> annotations</strong> on every page, including an <code>x-default</code>, so a search engine knows which version to serve to which audience.</li>
+        <li><strong>Self-referencing canonicals</strong> on each language version, never pointing at the other.</li>
+      </ul>
+
+      <p>A single-language site with client-side adaptation avoids duplicate content entirely, which is why that is the shape chosen here. If the content were translated, the correct implementation would be server-rendered directories with hreflang, not a script.</p>
+
+      <h2>How to verify the behaviour</h2>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Test matrix: expected outcome per action</caption>
+          <thead>
+            <tr><th scope="col">Action</th><th scope="col">Expected result</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Open the site from the EAEU</th><td>Bar shows the detected country, region EAEU, metric units, EAC note filled in</td></tr>
+            <tr><th scope="row">Switch the selector to US</th><td>Marked values become &deg;F, the note becomes FCC Part 15, the tools converter switches to &deg;F and inches</td></tr>
+            <tr><th scope="row">Reload the page</th><td>The manual choice persists</td></tr>
+            <tr><th scope="row">Block both endpoints</th><td>No region is claimed, metric stays, page is otherwise complete</td></tr>
+            <tr><th scope="row">Inspect the page source</th><td>Metric values appear in the HTML; imperial appears only after the script runs</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>What this page is meant to show</h2>
+
+      <ul>
+        <li>A feature built on a stated model, with the model's granularity justified rather than assumed.</li>
+        <li>Failure behaviour defined for every step, including the case where detection does not work at all.</li>
+        <li>The difference between converting a value and converting a tolerance, with the arithmetic shown.</li>
+        <li>An architectural limitation stated plainly, together with the condition under which the opposite choice would be correct.</li>
+        <li>The distinction between geo-targeting and internationalisation, and why the second was not attempted.</li>
+      </ul>
+
+      <p>Related: the <a href="tools.html">engineering calculators</a>, the <a href="checklist.html">sensor selection checklist</a>, and the <a href="faq.html">FAQ</a>.</p>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Sensor Selection Guide &mdash; an educational resource. &copy; 2026</p>
+      <p><a href="index.html">Home</a> &middot; <a href="temperature-sensors.html">Temperature</a> &middot; <a href="distance-sensors.html">Distance</a> &middot; <a href="tools.html">Tools</a> &middot; <a href="blog.html">Blog</a> &middot; <a href="checklist.html">Checklist</a> &middot; <a href="faq.html">FAQ</a></p>
+    </div>
+  </footer>
+
+  <script src="geo.js" defer></script>
+</body>
+</html>

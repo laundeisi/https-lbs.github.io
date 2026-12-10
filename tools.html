@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sensor Compatibility & Power Tools | Sensor Selection Guide</title>
-  <meta name="description" content="Use our interactive engineering tools to calculate sensor battery life and evaluate ADC resolution for your hardware projects.">
+  <title>Sensor Calculators: Battery, ADC and Unit Conversion</title>
+  <meta name="description" content="Free sensor calculators: estimate battery life from active and sleep current, evaluate ADC resolution in LSB, and convert datasheet units including tolerances.">
   <link rel="canonical" href="https://laundeisi.github.io/https-lbs.github.io/tools.html">
 
   <!-- Yandex.Metrika counter -->
@@ -55,6 +55,12 @@
     .result-box p { margin: 5px 0; font-size: 0.95rem; }
     .highlight-val { font-size: 1.5rem; font-weight: bold; color: var(--accent); }
 
+    .unit-note { margin: 14px 0 0; font-size: .84rem; color: var(--ink-soft); }
+    .region-hint { margin: 0 0 20px; font-size: .84rem; color: var(--accent); font-weight: 600; }
+    .conv-line { display: flex; justify-content: space-between; gap: 14px; padding: 5px 0; font-size: .93rem; }
+    .conv-line span:first-child { color: var(--ink-soft); }
+    .conv-line span:last-child { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .conv-note { font-size: .82rem; color: var(--ink-soft); margin: 10px 0 0; }
     .site-footer { background: var(--bg-alt); border-top: 1px solid var(--line); padding: 40px 0; font-size: 0.88rem; color: var(--ink-soft); text-align: center; }
   </style>
 </head>
@@ -74,6 +80,7 @@
           <li><a href="blog.html">Blog</a></li>
           <li><a href="checklist.html">Checklist</a></li>
           <li><a href="faq.html">FAQ</a></li>
+          <li><a href="regions.html">Regions</a></li>
         </ul>
       </nav>
     </div>
@@ -147,6 +154,62 @@
             <div class="result-box" id="adc-result">
               <!-- 结果由 JS 动态生成 -->
             </div>
+            <p class="unit-note" id="adc-unit-note" hidden></p>
+          </div>
+
+          <!-- 工具三：数据手册单位换算（受地区影响） -->
+          <div class="tool-card" id="unit-tool">
+            <h2>Datasheet Unit Converter</h2>
+            <p class="tool-desc">Datasheets are written in SI units. If your spec, drawing or customer asks for imperial, convert here instead of rounding in your head. The starting unit follows the region detected for your visit.</p>
+
+            <p class="region-hint" id="region-hint">Detecting your region…</p>
+
+            <div class="input-row">
+              <div class="input-group">
+                <label for="conv-temp-value">Temperature</label>
+                <input type="number" id="conv-temp-value" value="25" step="0.1">
+              </div>
+              <div class="input-group">
+                <label for="conv-temp-unit">Unit in</label>
+                <select id="conv-temp-unit">
+                  <option value="C">degrees Celsius (&#176;C)</option>
+                  <option value="F">degrees Fahrenheit (&#176;F)</option>
+                </select>
+              </div>
+            </div>
+            <div class="result-box" id="conv-temp-result"></div>
+
+            <div class="input-row" style="margin-top:20px">
+              <div class="input-group">
+                <label for="conv-delta-value">Tolerance (a difference, not a reading)</label>
+                <input type="number" id="conv-delta-value" value="1" step="0.1">
+              </div>
+              <div class="input-group">
+                <label for="conv-delta-unit">Unit in</label>
+                <select id="conv-delta-unit">
+                  <option value="C">&#177; &#176;C</option>
+                  <option value="F">&#177; &#176;F</option>
+                </select>
+              </div>
+            </div>
+            <div class="result-box" id="conv-delta-result"></div>
+
+            <div class="input-row" style="margin-top:20px">
+              <div class="input-group">
+                <label for="conv-len-value">Length</label>
+                <input type="number" id="conv-len-value" value="25" step="0.01">
+              </div>
+              <div class="input-group">
+                <label for="conv-len-unit">Unit in</label>
+                <select id="conv-len-unit">
+                  <option value="mm">millimetres (mm)</option>
+                  <option value="cm">centimetres (cm)</option>
+                  <option value="in">inches (in)</option>
+                  <option value="mil">thousandths of an inch (mil)</option>
+                </select>
+              </div>
+            </div>
+            <div class="result-box" id="conv-len-result"></div>
           </div>
 
         </div>
@@ -241,6 +304,116 @@
       });
     </script>
   </footer>
+  <script>
+    (function () {
+      'use strict';
+
+      var tVal = document.getElementById('conv-temp-value');
+      var tUnit = document.getElementById('conv-temp-unit');
+      var tOut = document.getElementById('conv-temp-result');
+      var lVal = document.getElementById('conv-len-value');
+      var lUnit = document.getElementById('conv-len-unit');
+      var lOut = document.getElementById('conv-len-result');
+      var hint = document.getElementById('region-hint');
+      var adcNote = document.getElementById('adc-unit-note');
+
+      var MM_PER_IN = 25.4;
+
+      function line(label, value) {
+        return '<div class="conv-line"><span>' + label + '</span><span>' + value + '</span></div>';
+      }
+
+      function convertTemp() {
+        var v = parseFloat(tVal.value);
+        if (isNaN(v)) { tOut.innerHTML = '<p>Enter a number.</p>'; return; }
+        var c, f;
+        if (tUnit.value === 'C') { c = v; f = v * 9 / 5 + 32; }
+        else { f = v; c = (v - 32) * 5 / 9; }
+        var html = line('Celsius', c.toFixed(1) + ' °C') + line('Fahrenheit', f.toFixed(1) + ' °F');
+        html += line('Kelvin', (c + 273.15).toFixed(1) + ' K');
+        html += '<p class="conv-note">Sensor accuracy is usually specified as a delta, not a value: a ±1 °C tolerance equals a ±1.8 °F tolerance, not a ±33.8 °F one. Convert deltas by the ratio 9/5 only.</p>';
+        tOut.innerHTML = html;
+      }
+
+      function convertLength() {
+        var v = parseFloat(lVal.value);
+        if (isNaN(v)) { lOut.innerHTML = '<p>Enter a number.</p>'; return; }
+        var mm;
+        switch (lUnit.value) {
+          case 'mm': mm = v; break;
+          case 'cm': mm = v * 10; break;
+          case 'in': mm = v * MM_PER_IN; break;
+          case 'mil': mm = v * MM_PER_IN / 1000; break;
+          default: mm = v;
+        }
+        var html = line('Millimetres', mm.toFixed(3) + ' mm');
+        html += line('Centimetres', (mm / 10).toFixed(3) + ' cm');
+        html += line('Inches', (mm / MM_PER_IN).toFixed(4) + ' in');
+        html += line('Thousandths of an inch', (mm / MM_PER_IN * 1000).toFixed(1) + ' mil');
+        if (mm >= 1000) { html += line('Metres', (mm / 1000).toFixed(3) + ' m'); }
+        lOut.innerHTML = html;
+      }
+
+      var dVal = document.getElementById('conv-delta-value');
+      var dUnit = document.getElementById('conv-delta-unit');
+      var dOut = document.getElementById('conv-delta-result');
+
+      function convertDelta() {
+        var v = parseFloat(dVal.value);
+        if (isNaN(v)) { dOut.innerHTML = '<p>Enter a number.</p>'; return; }
+        var c, f;
+        if (dUnit.value === 'C') { c = v; f = v * 9 / 5; }
+        else { f = v; c = v * 5 / 9; }
+        var html = '';
+        html += line('Tolerance in ± °C', '± ' + c.toFixed(2) + ' °C');
+        html += line('Tolerance in ± °F', '± ' + f.toFixed(2) + ' °F');
+        html += '<p class="conv-note">A tolerance is a difference, so the 32 °F offset does not apply. Only the ratio 9/5 does. Converting ±1 °C with the point formula would give ±33.8 °F, which overstates the error by a factor of nearly twenty.</p>';
+        dOut.innerHTML = html;
+      }
+
+      function applyRegion(info) {
+        var imperial = info && info.imperial;
+        hint.textContent = imperial
+          ? 'Your region was detected as ' + info.region + ', which uses imperial units in specifications. The converter starts in °F and inches.'
+          : 'Your region was detected as ' + (info ? info.region : 'OTHER') + ', which uses metric units. The converter starts in °C and millimetres.';
+        if (imperial) {
+          tUnit.value = 'F';
+          lUnit.value = 'in';
+          dUnit.value = 'F';
+          tVal.value = '77';
+          lVal.value = '1';
+          dVal.value = '1.8';
+        } else {
+          tUnit.value = 'C';
+          lUnit.value = 'mm';
+          dUnit.value = 'C';
+          tVal.value = '25';
+          lVal.value = '25';
+          dVal.value = '1';
+        }
+        convertTemp();
+        convertLength();
+        convertDelta();
+        if (adcNote) {
+          adcNote.hidden = false;
+          adcNote.textContent = imperial
+            ? 'Electrical units have no imperial counterpart: volts, milliamps and millivolt-per-bit are SI in every datasheet, so this calculator is unaffected by region.'
+            : 'This calculator is unit-neutral: volts and milliamps are SI in every datasheet, so region does not change the result.';
+        }
+      }
+
+      [tVal, tUnit].forEach(function (el) { el.addEventListener('input', convertTemp); });
+      [dVal, dUnit].forEach(function (el) { el.addEventListener('input', convertDelta); });
+      [lVal, lUnit].forEach(function (el) { el.addEventListener('input', convertLength); });
+      convertTemp();
+      convertLength();
+      convertDelta();
+
+      document.addEventListener('geo:region', function (e) { applyRegion(e.detail); });
+      if (window.GeoRegion) { applyRegion(window.GeoRegion); }
+    })();
+  </script>
+
   <script src="geo.js" defer></script>
 </body>
 </html>

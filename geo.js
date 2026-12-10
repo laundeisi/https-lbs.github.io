@@ -202,6 +202,20 @@
     document.documentElement.setAttribute('data-region', region);
     applyUnits(region);
     applyNotes(region);
+
+    /* Publish the result so page-level scripts can react to it.
+       window.GeoRegion is available immediately; the event covers scripts
+       that attached their listener before geo.js ran. */
+    try {
+      window.GeoRegion = {
+        region: region,
+        imperial: REGIONS[region].units === 'imperial',
+        country: country || null,
+        source: source
+      };
+      document.dispatchEvent(new CustomEvent('geo:region', { detail: window.GeoRegion }));
+    } catch (e) { /* older browsers without CustomEvent: window.GeoRegion still works */ }
+
     var hidden = false;
     try { hidden = sessionStorage.getItem('geoBarHidden') === '1'; } catch (e) {}
     if (!hidden) { buildBar(region, country, source); }
@@ -247,9 +261,14 @@
       store(COUNTRY_KEY, info.country || info.code);
       apply(region, info.country || info.code, 'detected');
     }).catch(function () {
-      /* Every endpoint failed: keep the default state, say nothing about region. */
+      /* Every endpoint failed: keep the default state and publish OTHER, so
+         page scripts do not wait forever for a region that will not arrive. */
       applyUnits('OTHER');
       applyNotes('OTHER');
+      try {
+        window.GeoRegion = { region: 'OTHER', imperial: false, country: null, source: 'fallback' };
+        document.dispatchEvent(new CustomEvent('geo:region', { detail: window.GeoRegion }));
+      } catch (e) {}
     });
   }
 
