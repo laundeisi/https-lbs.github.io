@@ -77,6 +77,14 @@ The full method is documented on the site, including why five regions rather tha
 
 - [Regional Adaptation: How This Site Changes by Country](https://laundeisi.github.io/https-lbs.github.io/regions.html): Method note covering the five-region model, the detection pipeline and its fallbacks, unit conversion arithmetic, the privacy position, geographic ambiguities such as EFTA, the United Kingdom and Canada, and why the site has no translated versions.
 
+## Languages
+
+The site is available in English, Chinese and Russian. A selector in the main navigation switches the interface, and the choice is stored in the browser; a first visit follows the browser language.
+
+Translations are held in two JSON files keyed by the exact English source text, so adding a language means adding a data file rather than editing pages. Fully translated: interface, home page, tools page, blog index, FAQ page and the checklist including all thirty-two items. The six long-form technical articles remain in English with translated navigation and headings.
+
+Because the switch happens in the browser, all three languages share one URL per page and only the English text is indexable. A properly multilingual implementation would need per-language URLs, reciprocal hreflang including x-default, and self-referencing canonicals. That trade-off is documented on the site.
+
 ## Optional
 
 - [robots.txt](https://laundeisi.github.io/https-lbs.github.io/robots.txt): Crawl policy, including the AI crawler tiers.

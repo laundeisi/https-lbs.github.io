@@ -180,7 +180,7 @@
 
       <p>Technically the blocks carry a <code>data-order</code> attribute listing a position per region, and the script moves real DOM nodes rather than applying a CSS <code>order</code> property. Moving the nodes keeps the existing section styling valid; a CSS-only approach would leave borders and margins attached to positions rather than to blocks.</p>
 
-      <p>The script is referenced with a version query string, <code>geo.js?v=20261205</code>. Without it, a browser that has already loaded the file keeps serving the cached copy for up to ten minutes and an updated reordering rule appears not to work. Versioning the reference makes each deployment take effect immediately, at the cost of having to bump the string when the file changes.</p>
+      <p>The script is referenced with a version query string, <code>geo.js?v=20261206</code>. Without it, a browser that has already loaded the file keeps serving the cached copy for up to ten minutes and an updated reordering rule appears not to work. Versioning the reference makes each deployment take effect immediately, at the cost of having to bump the string when the file changes.</p>
 
       <div class="callout">
         <h3>Known cost: layout shift</h3>
@@ -206,6 +206,7 @@
           <tbody>
             <tr><th scope="row">Primary endpoint times out</th><td>Fallback endpoint is used; the visitor sees no error.</td></tr>
             <tr><th scope="row">Both endpoints fail</th><td>Region is published as OTHER, page stays metric, no region is claimed in the bar.</td></tr>
+            <tr><th scope="row">Fallback endpoint rate-limits</th><td>Detection fails entirely and the page stays default. Free endpoints have quotas, which is why the primary is a service with a permissive limit and the fallback is a different provider rather than a second path to the same one.</td></tr>
             <tr><th scope="row">Visitor is on a VPN</th><td>The detected country is the exit node's, not the visitor's. The override exists for this reason.</td></tr>
             <tr><th scope="row">Visitor overrides manually</th><td>The choice is stored and takes priority over detection on later visits.</td></tr>
           </tbody>
@@ -262,17 +263,36 @@
 
       <p>Each of these is a case where a per-country model would be more accurate and the five-region model is knowingly approximate. Naming them is more honest than pretending the model is exact.</p>
 
-      <h2>Why there are no translated versions</h2>
+      <h2>Three languages, and what that costs</h2>
 
-      <p>Detecting a country and serving a translated page are different problems, and only the first is solved here. Publishing a second language would need:</p>
+      <p>The site is available in English, Chinese and Russian. A selector in the main navigation switches between them and the choice is remembered; a first-time visitor whose browser reports <code>zh</code> or <code>ru</code> starts in that language, and anyone can override it.</p>
+
+      <h3>How the switch is built</h3>
 
       <ul>
-        <li><strong>Separate URLs</strong> per language, not one page that rewrites itself, because a single URL cannot be indexed twice.</li>
-        <li><strong>Reciprocal <code>hreflang</code> annotations</strong> on every page, including an <code>x-default</code>, so a search engine knows which version to serve to which audience.</li>
-        <li><strong>Self-referencing canonicals</strong> on each language version, never pointing at the other.</li>
+        <li><strong>Translations are data, not code.</strong> Two JSON files hold every string, keyed by the exact English text they replace. Adding a fourth language means adding one file and one entry in the language list, not editing the pages.</li>
+        <li><strong>Keys are the English source text</strong> rather than made-up identifiers. That avoids threading <code>data-i18n</code> attributes through twelve pages by hand, at the price of an exact match requirement: change an English sentence and its translation silently stops applying.</li>
+        <li><strong>The original text of every node is remembered</strong> the first time it is seen, so switching back to English restores the markup instead of translating an already-translated string.</li>
+        <li><strong>A <code>MutationObserver</code></strong> re-applies the dictionary when the page inserts content after load: the region bar, calculator results, the checklist progress counter. Without it, dynamically generated text would stay English.</li>
+        <li><strong>Numbers inside strings</strong> are handled by a small pattern rule rather than by the dictionary, because the text changes on every interaction.</li>
       </ul>
 
-      <p>A single-language site with client-side adaptation avoids duplicate content entirely, which is why that is the shape chosen here. If the content were translated, the correct implementation would be server-rendered directories with hreflang, not a script.</p>
+      <h3>Scope, stated plainly</h3>
+
+      <p>Fully translated: the interface, the home page, the tools page, the blog index, the FAQ page and the checklist including all thirty-two items. The six long-form technical articles remain in English, with their navigation, headings and interface translated. That boundary is a decision, not an oversight: translating a datasheet-level article requires someone who can check the terminology, and a machine translation of a comparison table would be worse than an honest English original.</p>
+
+      <h3>The SEO cost, which is real</h3>
+
+      <p>All three languages share one URL per page, because the translation happens in the browser. A search engine fetching <code>/faq.html</code> receives the English text and never runs the switch, so only one language is indexable. For a genuinely multilingual site the correct structure is different:</p>
+
+      <ul>
+        <li><strong>Separate URLs per language</strong>, such as <code>/zh/faq.html</code> and <code>/ru/faq.html</code>, because one URL cannot be indexed as three documents.</li>
+        <li><strong>Reciprocal <code>hreflang</code> annotations</strong> on every page, including an <code>x-default</code> entry, so a search engine knows which version to serve to which audience.</li>
+        <li><strong>Self-referencing canonicals</strong> on each language version, never pointing at another language.</li>
+        <li><strong>Server-rendered or pre-generated files</strong> per language, so the translated text is in the HTML rather than applied afterwards.</li>
+      </ul>
+
+      <p>This implementation therefore delivers a working multilingual interface, not multilingual indexing. The gap is deliberate and is the same architectural limitation as client-side geo-targeting: anything decided in the browser is invisible to a crawler.</p>
 
       <h2>How to verify the behaviour</h2>
 
@@ -288,7 +308,8 @@
             <tr><th scope="row">Reload the page</th><td>The manual choice persists</td></tr>
             <tr><th scope="row">Compare US with EAEU</th><td>On the home page the certification block moves from first to second, and the topic cards move to the end</td></tr>
             <tr><th scope="row">Block both endpoints</th><td>No region is claimed, metric stays, page is otherwise complete</td></tr>
-            <tr><th scope="row">Inspect the page source</th><td>Metric values appear in the HTML; imperial appears only after the script runs</td></tr>
+            <tr><th scope="row">Inspect the page source</th><td>Metric values and English text appear in the HTML; imperial and translated text appear only after the scripts run</td></tr>
+            <tr><th scope="row">Switch language to Chinese or Russian</th><td>Navigation, headings, table cells and page text change; the choice persists across pages</td></tr>
           </tbody>
         </table>
       </div>
@@ -300,7 +321,7 @@
         <li>Failure behaviour defined for every step, including the case where detection does not work at all.</li>
         <li>The difference between converting a value and converting a tolerance, with the arithmetic shown.</li>
         <li>An architectural limitation stated plainly, together with the condition under which the opposite choice would be correct.</li>
-        <li>The distinction between geo-targeting and internationalisation, and why the second was not attempted.</li>
+        <li>The distinction between geo-targeting and internationalisation, and the exact price paid for implementing the second in the browser.</li>
       </ul>
 
       <p>Related: the <a href="tools.html">engineering calculators</a>, the <a href="checklist.html">sensor selection checklist</a>, and the <a href="faq.html">FAQ</a>.</p>
@@ -314,6 +335,7 @@
     </div>
   </footer>
 
-  <script src="geo.js?v=20261205" defer></script>
+  <script src="geo.js?v=20261206" defer></script>
+  <script src="i18n.js?v=1" defer></script>
 </body>
 </html>

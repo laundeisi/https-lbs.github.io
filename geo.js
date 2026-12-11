@@ -2,7 +2,8 @@
  * Used by Sensor Selection Guide.
  *
  * Behaviour:
- *   1. Detects the visitor's country from an IP geolocation endpoint.
+ *   1. Detects the visitor's country from an IP geolocation endpoint, with a
+ *      second endpoint as fallback and a defined behaviour if both fail.
  *   2. Maps the country to a region: EU, US, EAEU, APAC, OTHER.
  *   3. Adapts the page: shows a region bar, converts marked values between
  *      metric and imperial, and fills any element with id="geo-region-notes"
@@ -122,9 +123,11 @@
         return { code: d.country_code, country: d.country };
       })
       .catch(function () {
-        return fetchJson('https://ipapi.co/json/', 3000).then(function (d) {
-          if (!d || !d.country_code) { throw new Error('no data'); }
-          return { code: d.country_code, country: d.country_name };
+        /* Fallback: ipinfo.io. It returns a two-letter code without a country
+           name, so the name is left empty rather than repeating the code. */
+        return fetchJson('https://ipinfo.io/json', 3000).then(function (d) {
+          if (!d || !d.country || d.country.length !== 2) { throw new Error('no data'); }
+          return { code: d.country, country: null };
         });
       });
   }
