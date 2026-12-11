@@ -269,13 +269,15 @@
               displayTime = `${days.toFixed(1)} days`;
             }
 
+            var T = window.i18nText || function (x) { return x; };
             battResult.innerHTML = `
-              <h4>Estimated Battery Life:</h4>
+              <h4>${T('Estimated Battery Life:')}</h4>
               <p class="highlight-val">${displayTime}</p>
-              <p style="font-size: 0.85rem; color: var(--ink-soft); margin-top: 10px;">Average Current: ${avgCurrent.toFixed(3)} mA</p>
+              <p style="font-size: 0.85rem; color: var(--ink-soft); margin-top: 10px;">${T('Average current')}: ${avgCurrent.toFixed(3)} mA</p>
             `;
           } else {
-            battResult.innerHTML = `<p style="color: var(--danger);">Please enter valid positive numbers.</p>`;
+            var T = window.i18nText || function (x) { return x; };
+            battResult.innerHTML = `<p style="color: var(--danger);">${T('Please enter valid positive numbers.')}</p>`;
           }
         }
 
@@ -292,10 +294,11 @@
           const bits = parseInt(adcBits.value);
           if (vref > 0) {
             const lsbMv = ((vref / (Math.pow(2, bits) - 1)) * 1000).toFixed(3);
+            var T = window.i18nText || function (x) { return x; };
             adcResult.innerHTML = `
-              <h4>Evaluation Result:</h4>
-              <p>Your ADC has <strong>${Math.pow(2, bits)}</strong> discrete steps.</p>
-              <p>The minimum detectable voltage change (1 LSB) is <strong>${lsbMv} mV</strong>.</p>
+              <h4>${T('Evaluation Result:')}</h4>
+              <p>${T('Your ADC has')} <strong>${Math.pow(2, bits)}</strong> ${T('discrete steps.')}</p>
+              <p>${T('The minimum detectable voltage change (1 LSB) is')} <strong>${lsbMv} mV</strong>.</p>
             `;
           }
         }
@@ -320,7 +323,8 @@
       var MM_PER_IN = 25.4;
 
       function line(label, value) {
-        return '<div class="conv-line"><span>' + label + '</span><span>' + value + '</span></div>';
+        var T = window.i18nText ? window.i18nText(label) : label;
+        return '<div class="conv-line"><span>' + T + '</span><span>' + value + '</span></div>';
       }
 
       function convertTemp() {
@@ -373,9 +377,10 @@
 
       function applyRegion(info) {
         var imperial = info && info.imperial;
-        hint.textContent = imperial
-          ? 'Your region was detected as ' + info.region + ', which uses imperial units in specifications. The converter starts in °F and inches.'
-          : 'Your region was detected as ' + (info ? info.region : 'OTHER') + ', which uses metric units. The converter starts in °C and millimetres.';
+        var T = window.i18nText || function (x) { return x; };
+        hint.textContent = T(imperial
+          ? 'Imperial units detected for your region. The converter starts in °F and inches.'
+          : 'Metric units detected for your region. The converter starts in °C and millimetres.');
         if (imperial) {
           tUnit.value = 'F';
           lUnit.value = 'in';
@@ -396,9 +401,10 @@
         convertDelta();
         if (adcNote) {
           adcNote.hidden = false;
-          adcNote.textContent = imperial
+          var T2 = window.i18nText || function (x) { return x; };
+          adcNote.textContent = T2(imperial
             ? 'Electrical units have no imperial counterpart: volts, milliamps and millivolt-per-bit are SI in every datasheet, so this calculator is unaffected by region.'
-            : 'This calculator is unit-neutral: volts and milliamps are SI in every datasheet, so region does not change the result.';
+            : 'This calculator is unit-neutral: volts and milliamps are SI in every datasheet, so region does not change the result.');
         }
       }
 
@@ -408,6 +414,13 @@
       convertTemp();
       convertLength();
       convertDelta();
+
+      var langSel = document.getElementById('lang-select');
+      if (langSel) {
+        langSel.addEventListener('change', function () {
+          window.setTimeout(function () { convertTemp(); convertLength(); convertDelta(); }, 350);
+        });
+      }
 
       document.addEventListener('geo:region', function (e) { applyRegion(e.detail); });
       if (window.GeoRegion) { applyRegion(window.GeoRegion); }

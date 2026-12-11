@@ -29,6 +29,14 @@
 
   function norm(s) { return String(s).replace(/\s+/g, ' ').trim(); }
 
+  /* Exposed so page scripts can translate strings they build at runtime,
+     where a text-node walker cannot help because the text never exists in
+     the served HTML. */
+  window.i18nText = function (s) {
+    var d = dicts[current] || {};
+    return d[norm(s)] || s;
+  };
+
   function read(key) {
     try { return localStorage.getItem(key); } catch (e) { return null; }
   }
