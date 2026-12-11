@@ -17,7 +17,7 @@
   'use strict';
 
   var LANGS = ['en', 'zh', 'ru'];
-  var LABELS = { en: 'EN', zh: '\u4e2d\u6587', ru: '\u0420\u0423' };
+  var LABELS = { en: 'EN', zh: 'CN', ru: 'РУ' };
   var STORE = 'i18nLang';
   var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, CODE: 1, PRE: 1 };
   var ATTRS = ['placeholder', 'title', 'aria-label'];
