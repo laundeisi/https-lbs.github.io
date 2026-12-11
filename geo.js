@@ -20,6 +20,7 @@
   var OVERRIDE_KEY = 'geoRegionOverride';
   var DETECTED_KEY = 'geoRegionDetected';
   var COUNTRY_KEY = 'geoCountryDetected';
+  var CODE_KEY = 'geoCountryCode';
 
   var REGIONS = {
     EU: {
@@ -305,25 +306,47 @@
 
   function start() {
     injectStyles();
+
     var override = read(OVERRIDE_KEY);
-    if (override && REGIONS[override]) {
-      apply(override, read(COUNTRY_KEY), 'manual');
-      return;
-    }
     var cachedRegion = read(DETECTED_KEY);
-    if (cachedRegion && REGIONS[cachedRegion]) {
-      apply(cachedRegion, read(COUNTRY_KEY), 'detected');
+    var cachedCode = read(CODE_KEY);
+    var cachedCountry = read(COUNTRY_KEY);
+
+    lastCode = cachedCode || null;
+
+    /* Fast path: region, country name and country code are all cached, so no
+       request is needed. The country code is stored as well because the
+       language layer needs it, and a region alone (EAEU, APAC) is too coarse
+       to tell Russian from Chinese. */
+    if (override && REGIONS[override] && cachedCode) {
+      apply(override, cachedCountry, 'manual');
       return;
     }
+    if (!override && cachedRegion && REGIONS[cachedRegion] && cachedCode) {
+      apply(cachedRegion, cachedCountry, 'detected');
+      return;
+    }
+
+    /* Otherwise detect once. This covers three cases: no cache at all, a cache
+       written before the country code was stored, and a manual override that
+       still needs a country code for the language layer. */
     detect().then(function (info) {
-      var region = regionFor(info.code);
       lastCode = info.code;
-      store(DETECTED_KEY, region);
+      store(CODE_KEY, info.code);
       store(COUNTRY_KEY, info.country || info.code);
-      apply(region, info.country || info.code, 'detected');
+
+      var region = (override && REGIONS[override]) ? override : regionFor(info.code);
+      if (!(override && REGIONS[override])) {
+        store(DETECTED_KEY, region);
+      }
+      apply(region, info.country || info.code, override ? 'manual' : 'detected');
     }).catch(function () {
-      /* Every endpoint failed: keep the default state and publish OTHER, so
+      /* Every endpoint failed: keep the default state and publish OTHER so
          page scripts do not wait forever for a region that will not arrive. */
+      if (override && REGIONS[override]) {
+        apply(override, cachedCountry, 'manual');
+        return;
+      }
       applyUnits('OTHER');
       applyNotes('OTHER');
       applyRegionOrder('OTHER');

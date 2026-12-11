@@ -180,7 +180,7 @@
 
       <p>Technically the blocks carry a <code>data-order</code> attribute listing a position per region, and the script moves real DOM nodes rather than applying a CSS <code>order</code> property. Moving the nodes keeps the existing section styling valid; a CSS-only approach would leave borders and margins attached to positions rather than to blocks.</p>
 
-      <p>The script is referenced with a version query string, <code>geo.js?v=20261207</code>. Without it, a browser that has already loaded the file keeps serving the cached copy for up to ten minutes and an updated reordering rule appears not to work. Versioning the reference makes each deployment take effect immediately, at the cost of having to bump the string when the file changes.</p>
+      <p>The script is referenced with a version query string, <code>geo.js?v=20261208</code>. Without it, a browser that has already loaded the file keeps serving the cached copy for up to ten minutes and an updated reordering rule appears not to work. Versioning the reference makes each deployment take effect immediately, at the cost of having to bump the string when the file changes.</p>
 
       <div class="callout">
         <h3>Known cost: layout shift</h3>
@@ -337,7 +337,7 @@
     </div>
   </footer>
 
-  <script src="geo.js?v=20261207" defer></script>
+  <script src="geo.js?v=20261208" defer></script>
   <script src="i18n.js?v=2" defer></script>
 </body>
 </html>
