@@ -79,7 +79,7 @@ The full method is documented on the site, including why five regions rather tha
 
 ## Languages
 
-The site is available in English, Chinese and Russian. A selector in the main navigation switches the interface, and the choice is stored in the browser; a first visit follows the browser language.
+The site is available in English, Chinese and Russian. English is the default. The language is switched automatically when the IP address maps to a country whose language the site supports (Chinese for CN, TW, HK, MO, SG; Russian for RU, BY, KZ, KG, AM), and a selector in the main navigation overrides the automatic choice and is remembered. The browser language setting is ignored on purpose.
 
 Translations are held in two JSON files keyed by the exact English source text, so adding a language means adding a data file rather than editing pages. Fully translated: interface, home page, tools page, blog index, FAQ page and the checklist including all thirty-two items. The six long-form technical articles remain in English with translated navigation and headings.
 

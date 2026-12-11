@@ -69,6 +69,8 @@
   var EAEU = ['BY','RU','KZ','AM','KG'];
   var APAC = ['CN','JP','KR','IN','SG','MY','TH','VN','ID','PH','AU','NZ','TW','HK'];
 
+  var lastCode = null;
+
   function regionFor(code) {
     if (!code) { return 'OTHER'; }
     code = String(code).toUpperCase();
@@ -268,6 +270,7 @@
         region: region,
         imperial: REGIONS[region].units === 'imperial',
         country: country || null,
+        code: lastCode || null,
         source: source
       };
       document.dispatchEvent(new CustomEvent('geo:region', { detail: window.GeoRegion }));
@@ -314,6 +317,7 @@
     }
     detect().then(function (info) {
       var region = regionFor(info.code);
+      lastCode = info.code;
       store(DETECTED_KEY, region);
       store(COUNTRY_KEY, info.country || info.code);
       apply(region, info.country || info.code, 'detected');
@@ -324,7 +328,7 @@
       applyNotes('OTHER');
       applyRegionOrder('OTHER');
       try {
-        window.GeoRegion = { region: 'OTHER', imperial: false, country: null, source: 'fallback' };
+        window.GeoRegion = { region: 'OTHER', imperial: false, country: null, code: null, source: 'fallback' };
         document.dispatchEvent(new CustomEvent('geo:region', { detail: window.GeoRegion }));
       } catch (e) {}
     });

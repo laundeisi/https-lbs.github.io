@@ -466,5 +466,7 @@
  "tools page": "странице инструментов",
  "and": "и",
  ", the": ",",
- ", and the": ", а также"
+ ", and the": ", а также",
+ "The site is available in English, Chinese and Russian, and the language is chosen in three steps. English is the default and is what the served HTML contains. If the IP address maps to a country with an official language the site supports, that language replaces English automatically. A selector in the main navigation overrides both, and the override is remembered across pages.": "Сайт доступен на английском, китайском и русском, и язык выбирается в три шага. Английский — значение по умолчанию, именно он содержится в отдаваемом HTML. Если IP-адрес соответствует стране, чей язык сайт поддерживает, этот язык автоматически заменяет английский. Переключатель в главном меню перекрывает оба варианта, и выбор запоминается между страницами.",
+ "The browser's own language setting is deliberately ignored. A visitor whose operating system is in German does not get German, because the site has no German content; a visitor in Minsk gets Russian because the country says so, even if their browser is set to English. Following the country rather than the browser keeps the choice consistent with the rest of the regional adaptation on this site.": "Языковая настройка браузера намеренно игнорируется. Посетитель с немецкой системой не получит немецкий, потому что немецкого контента на сайте нет; посетитель в Минске получит русский, потому что так говорит страна, даже если браузер настроен на английский. Следование стране, а не браузеру, сохраняет согласованность с остальной региональной адаптацией сайта."
 }

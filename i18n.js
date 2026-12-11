@@ -44,13 +44,27 @@
     try { localStorage.setItem(key, value); } catch (e) {}
   }
 
-  function initialLang() {
+  /* Language is decided in this order:
+       1. an explicit choice the visitor made, stored in localStorage;
+       2. the country detected from the IP address;
+       3. English.
+     The browser's own language setting is deliberately not used: the site is
+     written in English, so a visitor whose browser happens to be in another
+     language still gets English unless their country says otherwise. */
+  var ZH_COUNTRIES = { CN: 1, TW: 1, HK: 1, MO: 1, SG: 1 };
+  var RU_COUNTRIES = { RU: 1, BY: 1, KZ: 1, KG: 1, AM: 1 };
+
+  function langForCountry(code) {
+    if (!code) { return null; }
+    var c = String(code).toUpperCase();
+    if (ZH_COUNTRIES[c]) { return 'zh'; }
+    if (RU_COUNTRIES[c]) { return 'ru'; }
+    return null;
+  }
+
+  function manualLang() {
     var saved = read(STORE);
-    if (saved && LANGS.indexOf(saved) !== -1) { return saved; }
-    var nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
-    if (nav.indexOf('zh') === 0) { return 'zh'; }
-    if (nav.indexOf('ru') === 0) { return 'ru'; }
-    return 'en';
+    return (saved && LANGS.indexOf(saved) !== -1) ? saved : null;
   }
 
   function loadDict(lang) {
@@ -224,23 +238,36 @@
     observer.observe(document.body, { childList: true, subtree: true });
   }
 
+  function switchTo(lang) {
+    if (!lang || lang === current) { return; }
+    loadDict(lang).then(function () { render(lang); }).catch(function () {});
+  }
+
   function start() {
     injectStyles();
     buildSwitcher();
 
-    var lang = initialLang();
-    if (lang === 'en') {
-      render('en');
-      observe();
-      return;
-    }
-    loadDict(lang).then(function () {
-      render(lang);
-      observe();
-    }).catch(function () {
-      render('en');
-      observe();
+    /* English is what the HTML already contains, so there is nothing to do
+       until the region script announces a country. */
+    render('en');
+    observe();
+
+    var manual = manualLang();
+    if (manual) { switchTo(manual); }
+
+    document.addEventListener('geo:region', function (e) {
+      if (manualLang()) { return; }
+      var lang = langForCountry(e.detail && e.detail.code);
+      if (lang) { switchTo(lang); }
     });
+
+    /* The region script may have finished before this file ran. */
+    if (window.GeoRegion) {
+      if (!manualLang()) {
+        var early = langForCountry(window.GeoRegion.code);
+        if (early) { switchTo(early); }
+      }
+    }
   }
 
   if (document.readyState === 'loading') {

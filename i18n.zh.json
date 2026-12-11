@@ -466,5 +466,7 @@
  "tools page": "工具页",
  "and": "和",
  ", the": "，",
- ", and the": "，以及"
+ ", and the": "，以及",
+ "The site is available in English, Chinese and Russian, and the language is chosen in three steps. English is the default and is what the served HTML contains. If the IP address maps to a country with an official language the site supports, that language replaces English automatically. A selector in the main navigation overrides both, and the override is remembered across pages.": "本站提供英语、中文和俄语，语言的选择分三步。英语是默认值，也是服务器返回的 HTML 里实际存在的内容。若 IP 地址映射到的国家使用本站支持的语言，该语言会自动替换英语。主导航里的选择器可覆盖以上两者，且该覆盖在页面之间保持不变。",
+ "The browser's own language setting is deliberately ignored. A visitor whose operating system is in German does not get German, because the site has no German content; a visitor in Minsk gets Russian because the country says so, even if their browser is set to English. Following the country rather than the browser keeps the choice consistent with the rest of the regional adaptation on this site.": "浏览器自身的语言设置被有意忽略。操作系统为德语的访客不会得到德语，因为本站没有德语内容；身处明斯克的访客会得到俄语，因为国家如此，即使他的浏览器设为英语。跟随国家而不是浏览器，能让语言选择与本站其余的地区适配保持一致。"
 }
