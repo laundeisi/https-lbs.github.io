@@ -81,7 +81,7 @@ The full method is documented on the site, including why five regions rather tha
 
 The site is available in English, Chinese and Russian. English is the default. The language is switched automatically when the IP address maps to a country whose language the site supports (Chinese for CN, TW, HK, MO, SG; Russian for RU, BY, KZ, KG, AM), and a selector in the main navigation overrides the automatic choice and is remembered. The browser language setting is ignored on purpose.
 
-Translations are held in two JSON files keyed by the exact English source text, so adding a language means adding a data file rather than editing pages. Fully translated: interface, home page, tools page, blog index, FAQ page and the checklist including all thirty-two items. The six long-form technical articles remain in English with translated navigation and headings.
+Translations are held in two JSON files keyed by the exact English source text, so adding a language means adding a data file rather than editing pages. Every page is translated, including both topic cornerstone pages, the four long-form comparison and detail articles, and all thirty-two checklist items. Technical identifiers (property names, API names, file paths, region codes, part numbers) are deliberately left in English.
 
 Because the switch happens in the browser, all three languages share one URL per page and only the English text is indexable. A properly multilingual implementation would need per-language URLs, reciprocal hreflang including x-default, and self-referencing canonicals. That trade-off is documented on the site.
 
